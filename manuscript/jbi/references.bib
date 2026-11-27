@@ -646,8 +646,16 @@
   volume  = {40},
   number  = {3},
   doi     = {10.1093/bioinformatics/btae135},
-  annote  = {Literature-survey row: uniform-random 1:1 negatives, no model-free
-             baseline; test-edge removal unclear.}
+  annote  = {Literature-survey row: graph-free (nested GNN over drug and
+             AlphaFold-predicted protein graphs, plus pretrained embeddings), so
+             test-edge removal does not apply; BIOSNAP negatives are random unseen
+             pairs, 1:1, Davis and KIBA are threshold-labelled measured pairs
+             (imbalanced); 7:1:2 split, five runs; compares only against learned
+             baselines (DeepDTA, ML-DTI, MolTrans, DGraphDTA), no model-free
+             baseline. AUROC 0.931 (Davis), 0.934 (BIOSNAP), 0.915 (KIBA). Released
+             code (github.com/syan1992/iNGNN-DTI @ 06dd4f3) selects the epoch on
+             validation AUROC but reads its splits, contact maps and pretrained
+             features from unreleased local paths.}
 }
 
 @article{jia2024modulepred,
