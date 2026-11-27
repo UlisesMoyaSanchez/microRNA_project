@@ -2285,3 +2285,6 @@ de barajar y partir en 5 folds: ~80% de los positivos de prueba son, invertidos,
 con ambas etiquetas. Las configuraciones publicadas son las de mejor F1 medio de prueba (load_best_configs). Última
 época reportada. AUROC del artículo: E 0.926, GPCR 0.743, IC 0.854, Davis 0.947. E4: corrible (torch>=2.1.2,
 PyG>=2.4) → rerun pendiente de DGX.
+PENDIENTE (decisión del usuario 2026-11-27): SaeGraphDTI queda en espera hasta tener acceso a la DGX — nota del bib,
+‡ de la Tabla 3 y rerun E4 (released / par en un solo fold / similitud solo con entrenamiento / validación /
+emparejados, en E, GPCR, IC y Davis). El script del rerun todavía no está escrito.
