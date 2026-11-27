@@ -1,4 +1,4 @@
-\begin{table}[h!]
+\begin{table}[!htbp]
 \caption{NIMGSA~\cite{jin2022nimgsa} rerun with its own code on its own matrix (canonical HMDD~\cite{li2014hmdd}, 495 $\times$ 383), AUROC as the mean over five seeds of the five-fold mean (seed SD $\le 0.0024$, fold SD 0.004--0.013). Columns move from the published evaluation to the corrected one; the recomputed rows replace, in each fold, the entries of the miRNA and disease similarity that equal a Gaussian interaction-profile kernel of the full matrix (73.6\% and 17.3\%) with the same kernel on the fold's training rows. Model-free rows use no training. The similarity vote (similarity times the training matrix) scoring above the model with the recomputed similarity is not explained: the functional-similarity part it keeps may carry signal or residual leakage.}
 \label{tab:nimgsa_rerun}
 \footnotesize

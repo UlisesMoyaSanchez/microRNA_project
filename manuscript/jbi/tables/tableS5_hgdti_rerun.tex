@@ -1,4 +1,4 @@
-\begin{table}[h!]
+\begin{table}[!htbp]
 \caption{HGDTI~\cite{yu2022hgdti} rerun with its own released pipeline (model module rebuilt from the released bytecode), AUROC as the mean over three seeds of the ten-fold mean (seed SD $\le 0.008$). Each step adds one correction to the previous one; steps 3--4 score the step-2 model. Floor: best model-free score on the same test pairs (\texttt{protocheck} 0.2.0; in step 1 the propagated adjacency holds every test edge, so the floor is the input handed back; steps 2--3 protein degree, step 4 Adamic--Adar). Random-trained: the same folds, positives and test sets, with training and validation negatives drawn uniformly from unknown pairs instead of the paper's similarity-filtered ``reliable'' ones. The released pipeline run with uniform negatives, the ``random sampling'' bar of the paper's Fig.~8 (0.953), gives 0.9976.}
 \label{tab:hgdti_rerun}
 \footnotesize

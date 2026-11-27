@@ -1,4 +1,4 @@
-\begin{table}[h!]
+\begin{table}[!htbp]
 \caption{kmerPMTF~\cite{zhang2024kmerpmtf} rerun with its own released code (spectral layer with $K=2$, the README's configuration), AUROC as the mean over three seeds of the five-fold mean (seed SD $\le 0.013$, except 0.042 for tomato on the released graph with matched negatives), with the model-free floor in parentheses (\texttt{protocheck} 0.2.0). Released graph: the evaluation graph of the released code, every edge except the fold's training pairs, so every test positive is an input edge and the floor is the input handed back (1.000). Training graph: the same model evaluated over the fold's training graph. Negatives: the code's 1:1 draw among genes and miRNAs with a positive (as released), degree-matched ones, and every remaining unlabeled pair (the paper's text; sub-sampled to 100 per positive). $K=1$: the paper's stated simplification, under which the spectral layer does not propagate and the two graphs give the same score (difference $<10^{-5}$). Paper: its Table~2 (AUROC; its text calls the same values AUPRC).}
 \label{tab:kmerpmtf_rerun}
 \footnotesize

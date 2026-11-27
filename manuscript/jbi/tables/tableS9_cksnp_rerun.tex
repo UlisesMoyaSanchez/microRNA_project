@@ -1,4 +1,4 @@
-\begin{table}[h!]
+\begin{table}[!htbp]
 \caption{CKSNP-GNN~\cite{li2022cksnpgnn} rerun with its own released code (GAEMDA's model with CKSNAP miRNA features, HMDD v3.2, 901 $\times$ 877, 16,427 associations), AUROC as the mean $\pm$ SD over three seeds (its own, 2008, and two more) of its five folds, last epoch as released, scored on its own uniform 1:1 test negatives (rows 1--4) and on degree-matched ones (rows 5--6). In two of the 15 released runs (seed 2008 fold 3, seed 2 fold 5) training collapsed (AUROC 0.609 and 0.500 over the full graph); rows 1--2 average the other 13, and with them the mean is 0.884. ``Full graph'': every sampled pair, test positives and negatives alike, is an edge at test time, as released; ``training graph'': only the training pairs. Floor: best model-free score on the same pairs (\texttt{protocheck} 0.2.0, the higher of the two orientations). The paper reports 0.9371.}
 \label{tab:cksnp_rerun}
 \footnotesize

@@ -1,4 +1,4 @@
-\begin{table}[h!]
+\begin{table}[!htbp]
 \caption{\texttt{protocheck} 0.2.0 on seven published evaluations, ranges over five folds (HybridGNN: 25 audits, five seeds of its released data; HGDTI: 30 audits, three seeds of ten folds; NGCN: five seeds of its single split per negative ratio; CoupleMDA: three seeds of its fixed test set, the higher-floor orientation; kmerPMTF: 60 audits, four species by three seeds of five folds, $K=2$). ``Model'' is the AUROC given to the tool: MGCNSS's reported five-fold mean; the other six papers' per-fold values from the reruns (Tables~\ref{tab:nimgsa_rerun}, \ref{tab:hybridgnn_rerun}, \ref{tab:hgdti_rerun}, \ref{tab:ngcn_rerun}, \ref{tab:couplemda_rerun} and~\ref{tab:kmerpmtf_rerun}), with NIMGSA's similarity rebuilt in its corrected row. TV: total-variation distance between degree-bin histograms of the evaluation negatives and the held-out positives (train neg.: training against evaluation negatives). Floor: best model-free score the tool compares against; ``input'' is the encoder's input handed back. Status: ok / warn / fail / unchecked.}
 \label{tab:protocheck_cases}
 \footnotesize

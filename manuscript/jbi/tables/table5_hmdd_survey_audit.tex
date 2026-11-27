@@ -1,4 +1,4 @@
-\begin{table}[h!]
+\begin{table}[!htbp]
 \caption{Model-free baselines on all ten cases. ``Best reported'' is the paper's own model under its own protocol; ``Model-free'' is the best of the four heuristics with test edges held out, scored on the paper's split where it is published (MGCNSS, with its own negatives, averaged over its five published folds as its headline is; CoupleMDA's positives) and otherwise on a random 90/10 split, with uniform negatives drawn as the paper's released code draws them (over every unknown pair; for CoupleMDA, keeping each positive's disease), heuristics scored in both orientations and averaged over four splits; for OGB, its official negatives \cite{hu2020ogb}. The own-graph row uses the corrected protocol and is excluded from the means. AUROC and Hits@$K$ rows are not comparable.}
 \label{tab:validation_cases}
 \footnotesize

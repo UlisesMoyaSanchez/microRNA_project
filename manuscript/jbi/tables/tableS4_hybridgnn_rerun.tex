@@ -1,4 +1,4 @@
-\begin{table}[h!]
+\begin{table}[!htbp]
 \caption{HybridGNN~\cite{ahmad2026hybridgnn} rerun with its own released code and the paper's hyper-parameters, AUROC as the mean over five seeds of the five-fold mean (seed SD $\le 0.0076$). Each step adds one correction to the previous one; step 4 scores the step-3 model. Floor: best model-free score on the same test pairs (\texttt{protocheck} 0.2.0); in steps 1--2 the graph holds every test edge, so the floor is the encoder's input handed back. Released data: the HMDD v4.0 file in the repository (1,911 $\times$ 2,360, 31,461 associations); canonical: the HMDD matrix of Table~\ref{tab:datasets} (495 $\times$ 383), on which the paper also reports results (0.9625).}
 \label{tab:hybridgnn_rerun}
 \footnotesize
