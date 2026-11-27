@@ -208,7 +208,12 @@ NOTES = {
                        'negatives; annote rewritten (the old one called negatives and baseline unclear).',
     'yu2022hlgnnmda': 'Code read 2026-11-16 (repo e3ac824): annote was stale (said removal unclear, no baseline; '
                       'Table 3 says yes and BNPMDA). Code masks test links both ways, last epoch reported; single 90/10 '
-                      'split, not the tenfold CV of the text. Table 3 note added; rerun with matched negatives.',
+                      'split, not the tenfold CV of the text. Table 3 note added; rerun with matched negatives. 2026-11-27: hop-4 rerun '
+                      'shows the model reads pair order (0.968 vs 0.783 flipped); annote and note extended.',
+    'tian2024mgcnss': 'Code read 2026-11-16 (f8a87e6; Utils.py from bytecode): full-matrix network and GIP layers, '
+                      'RWR features with association edges, negatives read one index off, test-epoch selection. '
+                      'Rerun: 0.985 reproduced; validation-selected 0.945 vs floor 0.906 on its own negatives, '
+                      '0.871 vs 0.889 uniform, matched at floor. Annote rewritten (said only the headline).',
     'huang2022meahne': 'Code read 2026-11-16 (repo 96f3faa): metapath adjlists and split files unreleased, no '
                        'preprocessing script; released adjM holds all associations, 2 gene-gene edges (text 105,171); '
                        'training uses no target masks; 0.9520 = mean of 3 repeats on one split. Not rerunnable. Table 3 note added.',

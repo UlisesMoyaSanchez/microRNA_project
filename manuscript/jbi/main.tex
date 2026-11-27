@@ -952,7 +952,7 @@ corrected protocol is within the seed spread and is not read as an ordering.
 
 \input{tables/tableS1_architecture_grid.tex}
 
-\section{Six surveyed papers rerun with their own code}
+\section{Surveyed papers rerun with their own code}
 \label{app:nimgsa}
 \setcounter{table}{0}
 NIMGSA's code (github.com/zhanglabNKU/NIMGSA, commit \texttt{5bf10a9}) carries no licence, so it is not
@@ -1073,6 +1073,35 @@ chance on two species (0.396 on \emph{A.\ thaliana}), as one would expect of a m
 query edge from its input and is then shown queries whose edge is absent; we did not test that explanation.
 
 \input{tables/tableS8_kmerpmtf_rerun.tex}
+
+CKSNP-GNN's code (the archive linked from the article; GAEMDA's model with CKSNAP miRNA features) carries no
+licence. It runs under Python 3.7, MXNet 1.6 and DGL 0.4.3; \texttt{analysis/cksnp\_rerun.py} calls its model and
+training loop unmodified (100 epochs of ten full-batch steps, the last epoch reported) on three seeds of its five
+folds. The code draws 16,427 uniform negatives from all unknown pairs once, pools them with the positives and
+splits the pairs by $k$-fold; every sampled pair, positive or negative, is an edge of the graph the test pairs
+are scored over, so the graph does not separate test positives from test negatives. Its disease features are
+the MeSH semantic similarity where that is non-zero (3.9\% of the entries) and otherwise a Gaussian
+interaction-profile kernel computed once from the full association matrix, test associations included. Neither
+correction moves the model: the released run scores 0.935, and with the kernel recomputed from each fold's
+training positives and only the training pairs as edges it scores 0.935 against a floor of 0.923, a
+1.2-point margin, close to the 1.4 points E3 measured from its reported number (Table~\ref{tab:validation_cases}). Against degree-matched
+negatives it falls to 0.516--0.520, under the floor on both sides (Table~\ref{tab:cksnp_rerun}).
+
+\input{tables/tableS9_cksnp_rerun.tex}
+
+HMCDA's code (github.com/shiyangl/HMCDA, commit \texttt{4d9e8bb}) carries no licence. It runs under Python 3.6,
+PyTorch 1.2 and DGL 0.3.1; \texttt{analysis/hmcda\_rerun.py} ports its preprocessing notebook and calls its model
+and training loop unmodified (Adam, learning rate $10^{-3}$, early stopping on validation loss with a patience
+of five). Its metapath graph is built from the training associations only, but its association file holds 168
+duplicate rows, and because the split is over rows, 56 of the 432 test positives in its one released split are
+also training rows. It trains on one uniform negative per positive (the text says five) and scores 1:1 uniform test
+negatives; the ``fivefold cross-validation'' is five 70/10/20 rotations of its split script, of which only one
+is released. The rerun does not reproduce the paper's 0.9135: its own early stopping keeps the first epoch's
+checkpoint in seven of ten runs, and the model scores 0.832 on the released split and 0.835 over the rotations,
+at or under the floor. Removing the duplicates changes nothing measurable, and against degree-matched negatives
+the model scores 0.503--0.531, within two points of the floor (Table~\ref{tab:hmcda_rerun}).
+
+\input{tables/tableS10_hmcda_rerun.tex}
 
 \section{\texttt{protocheck} on seven published evaluations}
 \label{app:protocheck_cases}

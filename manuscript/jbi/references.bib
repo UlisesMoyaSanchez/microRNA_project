@@ -140,9 +140,15 @@
   pages   = {bbae168},
   year    = {2024},
   doi     = {10.1093/bib/bbae168},
-  annote  = {Headline AUROC 0.9874. One of the seven papers in this study's pilot
-             literature survey (Table~\ref{tab:literature_survey}); verified by fetching
-             the publisher page directly, 2026-08-06.}
+  annote  = {Headline AUROC 0.9874 (fivefold CV). One of the seven papers in this
+             study's pilot literature survey (Table~\ref{tab:literature_survey});
+             verified by fetching the publisher page directly, 2026-08-06. Released
+             code (github.com/15136943622/MGCNSS @ f8a87e6; src/Utils.py ships only
+             as bytecode): the GCN propagates over all 5,430 associations, test
+             included; its miRNA and disease Gaussian interaction-profile layers are
+             those of the full matrix; its random-walk features were computed with
+             association edges; negatives stored 0-based are read as 1-based; the
+             best test-epoch AUROC is reported.}
 }
 
 @article{jin2022nimgsa,
@@ -493,7 +499,11 @@
              directions and reports the last epoch), uniform-random 1:1 negatives,
              BNPMDA as baseline. Topology-only SEAL model over HMDD v2.0 (5,430
              associations). Headline 0.9309 AUROC is from tenfold CV; the released
-             script runs a single 90/10 split.}
+             script runs a single 90/10 split. Its negatives are drawn as (disease,
+             miRNA) pairs and its positives as (miRNA, disease); at four hops the
+             model separates them by that order (rerun: 0.968 as released, 0.783
+             with the same negatives in the positives' order), at one hop it does
+             not (0.926 and 0.924).}
 }
 
 @article{huang2022meahne,

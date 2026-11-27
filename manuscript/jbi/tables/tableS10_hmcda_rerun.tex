@@ -1,0 +1,18 @@
+\begin{table}[h!]
+\caption{HMCDA~\cite{liang2023hmcda} rerun with its own released code (a MAGNN adaptation; 1,556 circRNAs, 243 diseases), AUROC as the mean $\pm$ SD over five seeds of its one released 70/10/20 split, and over the five rotations of its split script with one seed each; checkpoint chosen by validation loss as released. ``De-duplicated'': distinct pairs only, a pair held out for test or validation removed from training, validation and test negatives drawn from true non-positives. Floor: best model-free score on the same pairs (\texttt{protocheck} 0.2.0, the higher of the two orientations); in row 1 it includes the 56 test positives that duplicate rows leave as training edges. The paper reports 0.9135.}
+\label{tab:hmcda_rerun}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{Released split} & \multicolumn{2}{c}{Five rotations} \\
+Step & HMCDA & Floor & HMCDA & Floor \\
+\hline
+1. As released (uniform 1:1 test negatives) & $0.832 \pm 0.040$ & 0.849 & $0.835 \pm 0.065$ & 0.834 \\
+2. De-duplicated & $0.862 \pm 0.044$ & 0.853 & $0.819 \pm 0.042$ & 0.841 \\
+3. Step 2, circRNA kept, disease degree-matched & $0.506 \pm 0.007$ & 0.521 & $0.503 \pm 0.008$ & 0.515 \\
+4. Step 2, disease kept, circRNA degree-matched & $0.531 \pm 0.009$ & 0.510 & $0.521 \pm 0.013$ & 0.507 \\
+\hline
+\end{tabular}
+}
+\end{table}

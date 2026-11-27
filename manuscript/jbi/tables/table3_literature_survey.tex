@@ -8,7 +8,7 @@
 Paper & Task & Held-out edges & Negative sampling & Model-free \\
  & & removed from graph? & & baseline \\
 \hline
-MGCNSS \cite{tian2024mgcnss} & miRNA-disease & no & distance-based selection (paper's own contribution) & no \\
+MGCNSS \cite{tian2024mgcnss} & miRNA-disease & no$^{\ddagger}$ & distance-based selection (paper's own contribution) & no \\
 NIMGSA \cite{jin2022nimgsa} & miRNA-disease & unclear$^{\ddagger}$ & all unlabeled pairs (implicit: full-matrix loss) & SPM~\cite{lu2015spm} \\
 HybridGNN \cite{ahmad2026hybridgnn} & miRNA-disease & yes$^{\ddagger}$ & uniform random from unknown pairs & no \\
 HGDTI \cite{yu2022hgdti} & drug-target & unclear$^{\ddagger}$ & reliable score-filtered (non-uniform) & no \\
@@ -49,12 +49,12 @@ held-out positives as edges. CoupleMDA's released code confirms its row, except 
 positives are also training edges; its negatives keep each positive's disease and draw the miRNA at random, not
 uniform pairs as its text says (\ref{app:nimgsa}). HLGNN-MDA's released code confirms its row: it masks the test
 positives in both directions and reports the last epoch, though its script runs one 90/10 split, not the
-tenfold cross-validation its text reports. MEAHNE's released code cannot settle its row: it reads metapath
+tenfold cross-validation its text reports, and it draws its negatives as (disease, miRNA) pairs and its positives as (miRNA, disease); at four hops the model separates them by that order, and the same negatives in the positives' order lower it from 0.968 to 0.783. MEAHNE's released code cannot settle its row: it reads metapath
 neighbour lists and splits that it does not release, and the adjacency it does release holds every association. CKSNP-GNN's released code propagates at test time over every sampled pair,
 test positives and negatives alike, so the graph does not separate them, but its disease features are 96\% a
 Gaussian interaction-profile kernel of the full association matrix. HMCDA's released code removes test
 associations from its metapath graph, but 168 duplicate rows in its association file leave 56 of its 432 test
-positives (13\%) as training edges, and it trains on one negative per positive, not the five its text reports. HiGLDP's released code keeps test pairs out of its pair graph, but one of the four lncRNA similarity networks behind its features is a Gaussian interaction-profile kernel of the full association matrix, test associations included; its negatives are a fixed uniform draw from unknown pairs, and it reports each fold's best test-epoch AUROC.
+positives (13\%) as training edges, and it trains on one negative per positive, not the five its text reports. HiGLDP's released code keeps test pairs out of its pair graph, but one of the four lncRNA similarity networks behind its features is a Gaussian interaction-profile kernel of the full association matrix, test associations included; its negatives are a fixed uniform draw from unknown pairs, and it reports each fold's best test-epoch AUROC. MGCNSS's released code confirms its row: the network it propagates over and two of its similarity layers are built from all associations, test included; it reads its negatives one index off, and it reports the best test epoch.
 $^{\S}$Orro~\cite{orro2026mirnadisease} holds out whole miRNAs, the strongest split in the survey, but removes
 ``all associations involving training miRNAs \ldots{} from the validation graph'' and builds its
 pattern--disease edges ``symmetrically for the validation graph'', so the graph it validates on may
