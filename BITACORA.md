@@ -2265,3 +2265,12 @@ HLGNN-MDA hop 4, 5 semillas: sus negativos 0.968 (piso 0.891) pero 0.783 con los
 (miRNA, enfermedad): a hop 4 el modelo aprende el orden del par (positivos miRNA-primero, negativos
 enfermedad-primero, en sample_neg), un artefacto de ~19 pts; a hop 1 no (0.926 vs 0.924). Emparejados 0.500/0.513
 (pisos 0.539/0.524). JSON d6cc68e.
+
+## 2026-11-27 — GPS-DTI (ref. 18): código no disponible
+
+El enlace de Disponibilidad de datos (github.com/xa-123955/GPS-DTI) da 404 (API de GitHub, 2026-11-27); el usuario
+solo tiene GoMA-DTA, sin relación. Los siete archivos adicionales son docx/fig, sin código. Regla 2 de E4: excluido
+(código no publicado). Texto releído (PMC12659342): modelo sin grafo (grafo molecular + secuencia), benchmarks de
+DrugBAN/MolTrans/Tsubaki/DrugBank con negativos de sus curadores, 1–20× solo en el brazo COVID-19; comparadores
+aprendidos (SVM, RF, GraphDTA, DeepConvDTI, TransformerCPI, MolTrans, HyperAttDTI, DrugBAN, CAT-DTI). La fila de la
+Tabla 3 se sostiene; el annote dice "test-edge removal unclear" donde la tabla dice n/a†.
