@@ -2288,3 +2288,14 @@ PyG>=2.4) → rerun pendiente de DGX.
 PENDIENTE (decisión del usuario 2026-11-27): SaeGraphDTI queda en espera hasta tener acceso a la DGX — nota del bib,
 ‡ de la Tabla 3 y rerun E4 (released / par en un solo fold / similitud solo con entrenamiento / validación /
 emparejados, en E, GPCR, IC y Davis). El script del rerun todavía no está escrito.
+
+## 2026-11-27 — DTI-MHAPR (ref. 20): código leído
+
+Repo Yang06092/MHAPR-DTI @ e595e9b (MIT). get_data() construye el grafo HAN con TODAS las interacciones positivas
+(edge_index_pos de d_t completo): los positivos de prueba son aristas de paso de mensajes. d_gs/t_gs son exactamente
+el GIP de la matriz completa (max|diff| 1e-16, DC y FSL) y entran como features (media con la similitud de
+secuencia). Negativos: torch.randint con reemplazo sobre todas las celdas cero, 1:1 (grados medios uniformes 2.7/1.3
+vs positivos 7.6/15.8 en DC). Los embeddings que alimentan PCA+RF se guardan en la época de mejor AUROC de PRUEBA
+(concat_same_m_d_all); el RF final se evalúa en el mismo fold. main.py publicado trae epochs=2 (el texto dice 500).
+AUROC del artículo: DC 0.9950, FSL 0.9890. Fila de la Tabla 3 ("unclear", uniforme 1:1, FSI sin resultado) se
+sostiene desde el texto. E4: corrible (torch 1.13.1, PyG 2.4) → rerun pendiente de DGX.
