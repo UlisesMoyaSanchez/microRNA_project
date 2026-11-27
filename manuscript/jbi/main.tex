@@ -436,7 +436,7 @@ redundant.
 
 \subsection{Datasets}
 \label{sec:data}
-The claims in this paper rest on eight distinct graphs (Table~\ref{tab:datasets}).
+The claims of E1--E3 and E5--E8 rest on eight distinct graphs (Table~\ref{tab:datasets}); E4 uses each rerun paper's own released data, described with its rerun in \ref{app:nimgsa}.
 The OGB counts are nodes and edges rather than matrix dimensions and positives, so those
 columns are not comparable across groups. ``Retrained'' means our architecture is trained
 under both protocol arms and ``heuristics'' that the model-free baselines are applied;
@@ -543,10 +543,10 @@ from the nearest bin that is not. On our graph the bins never run out, but on th
 graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
 raises the model-free floor by 0.016--0.046 AUROC (\texttt{analysis/test\_fallback\_policy.py}).
 Within any single reported number the same type of negative, uniform or degree-matched, is used
-at training and at evaluation;
+at training and at evaluation; mixing the two produces the ``mismatch
 %% STAGE (2026-11-03): evaluation sampler changed to the exact, nearest-bin one after the
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
-%%   (BITACORA 2026-11-02/03; jobs 566-659, 670). Own graph unaffected (fallback 0%). mixing the two produces the ``mismatch
+%%   (BITACORA 2026-11-02/03; jobs 566-659, 670). Own graph unaffected (fallback 0%).
 trap'', an apparent difficulty measurement that is in fact an artifact of the distribution
 mismatch (Figure~\ref{fig:neg_sampling_mechanism}). In the headline grid
 (Figure~\ref{fig:protocol_grid}), the edges-seen row reports the uniform-negative-trained model
@@ -590,7 +590,10 @@ runs but is not rerun in this version, and ModulePred's~\cite{jia2024modulepred}
 steps: the code as released; each leak the code holds removed in turn (test edges or test-derived kernels
 recomputed from the training pairs only); the epoch chosen on a validation split cut from the training pairs
 where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
-with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. Three to five seeds per paper;
+with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as
+its code trains it, so it asks whether what the published model learned goes beyond popularity, not how well the
+architecture could do if trained on matched negatives; where we tested the latter (HLGNN-MDA, HGDTI),
+\ref{app:nimgsa} reports it. Three to five seeds per paper;
 every scored set is audited by \texttt{protocheck} 0.2.0, and its best model-free score on the same pairs is the
 floor. The code runs from separate clones and is not redistributed, since most of it carries no licence.
 
