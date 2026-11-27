@@ -2311,3 +2311,38 @@ BIOSNAP con negativos aleatorios 1:1 de pares no vistos; Davis y KIBA etiquetado
 1,506/28,550 y 22,729/95,525); 7:1:2, cinco corridas; comparadores DeepDTA, ML-DTI, MolTrans, DGraphDTA (entrenados).
 AUROC 0.931 Davis, 0.934 BIOSNAP, 0.915 KIBA. El annote dice "test-edge removal unclear" (la tabla dice n/a†) y
 "uniform 1:1" (solo vale para BIOSNAP).
+
+## 2026-11-27 — E4 armado; revisión del manuscrito desde la Introducción
+
+**Notas del bib y Tabla 3:** MGCNSS (nota reescrita, ‡ "no"), HLGNN-MDA (‡ y nota: a 4 saltos el modelo lee el orden
+del par, 0.968 → 0.783), GPS-DTI (sin código, 404), iNGNN-DTI (nota y celda de negativos por conjunto). SaeGraphDTI y
+DTI-MHAPR: código leído, nota/‡/rerun EN ESPERA de la DGX (decisión del usuario). ModulePred: código existe
+(qdu-bioinfo/ModulePred), sin auditar.
+
+**E4 propio (decisión del usuario):** las reejecuciones con el código de cada artículo salen de E3 y son E4
+(§4.3, Tabla 10 compacta por dominio, 12 artículos). OGB pasa a E5 (§4.4), columnas vacías E6, fuentes E7, tipo
+celular E8. Métodos §3.3: párrafo con reglas de inclusión, exclusiones (Orro, DGNMDA, GONNMDA, GPS-DTI, MEAHNE,
+iNGNN-DTI), pasos comunes y cómo leer la columna emparejada (modelo tal como su código lo entrena). Tablas de
+experimentos y de resultados, resumen, Discusión, Conclusión y Limitaciones (iv) actualizados a "twelve".
+Apéndice B: párrafo de entrada + DiGAMN, HLGNN-MDA, MGCNSS, HiGLDP (Tablas B.9–B.12); CKSNP-GNN y HMCDA (B.7, B.8).
+Resultado E4: 11/12 reproducen o superan su número (7 a <0.5 pts; HMCDA no); 11/12 códigos con una falla que el
+texto no describe (NGCN limpio); corregidos: 4 bajo el piso, 4 a <1 pt, 4 arriba por 1.2–3.9 (MGCNSS con sus
+propios negativos; −1.9 con uniformes); emparejados: ninguno más de 2.8 pts sobre su piso.
+
+**Formato:** todas las tablas tenían [h!] y una atorada empujaba el resto tras las referencias (pp. 50–63);
+ahora [!htbp] y cada tabla queda junto a su texto (61 pp.). Apéndice A: título "AUROC behind Figure 7", sin
+texto (repetía el del cuerpo), con \FloatBarrier para que la Tabla A.1 no pase al Apéndice B.
+
+**Revisión del texto:** Introducción (apertura, E4 en el resumen y en la contribución 3, "our own graph");
+Related Work (§2.1 sin repetir la Intro; §2.2 reducida de 474 a 230 palabras, con la lectura del código de los
+seis artículos de partición "limpia"; corregido "the seventh" → "the sixth"); Métodos (oración de la
+"mismatch trap" que se había perdido dentro de un comentario %% y salía rota en el PDF; alcance de los datasets
+con E4).
+
+**Pendiente:** (1) cuatro cambios propuestos en Resultados sin aplicar: E4 "Twelve… release code that runs"
+contradice a Métodos (son 14 con código que corre); E1 "no node types" es falso (los 5 externos son
+miRNA–enfermedad); E6 0.9848 vs E3 0.9838 de MEAHNE (muestreadores distintos, sin aclarar); E5 sin oración de
+entrada. (2) El dato de MGCNSS 0.9874 → 0.9437 (sus autores, selección de negativos solo en entrenamiento)
+salió de §2.2 y ya no está en el manuscrito; propuesto llevarlo al Apéndice B. (3) Revisar Discusión y lo que
+sigue. (4) Highlights sin E4. (5) Apéndice B en orden histórico, la Tabla 10 va por dominio. (6) Al volver la
+DGX: SaeGraphDTI, DTI-MHAPR; luego ModulePred; actualizar la frase provisional de Métodos.
