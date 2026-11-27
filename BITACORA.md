@@ -2274,3 +2274,14 @@ solo tiene GoMA-DTA, sin relación. Los siete archivos adicionales son docx/fig,
 DrugBAN/MolTrans/Tsubaki/DrugBank con negativos de sus curadores, 1–20× solo en el brazo COVID-19; comparadores
 aprendidos (SVM, RF, GraphDTA, DeepConvDTI, TransformerCPI, MolTrans, HyperAttDTI, DrugBAN, CAT-DTI). La fila de la
 Tabla 3 se sostiene; el annote dice "test-edge removal unclear" donde la tabla dice n/a†.
+
+## 2026-11-27 — SaeGraphDTI (ref. 19): código leído
+
+Repo SaltySugar-404/SaeGraphDTI @ 7c46710 (sin licencia). El texto dice que las redes D–D y T–T se construyen con un
+subconjunto B de interacciones "para no inflar"; el código (utils.py) calcula la similitud topológica (Pearson de
+filas) sobre interactions.csv = todas las interacciones. Además main.py duplica cada par en ambos sentidos ANTES
+de barajar y partir en 5 folds: ~80% de los positivos de prueba son, invertidos, aristas y etiquetas de entrenamiento
+(E 80.6%, GPCR 79.4%, IC 79.1%, Davis 80.4%; decoder simétrico, producto punto). E/GPCR/IC traen 286/811/210 pares
+con ambas etiquetas. Las configuraciones publicadas son las de mejor F1 medio de prueba (load_best_configs). Última
+época reportada. AUROC del artículo: E 0.926, GPCR 0.743, IC 0.854, Davis 0.947. E4: corrible (torch>=2.1.2,
+PyG>=2.4) → rerun pendiente de DGX.
