@@ -2299,3 +2299,15 @@ vs positivos 7.6/15.8 en DC). Los embeddings que alimentan PCA+RF se guardan en 
 (concat_same_m_d_all); el RF final se evalúa en el mismo fold. main.py publicado trae epochs=2 (el texto dice 500).
 AUROC del artículo: DC 0.9950, FSL 0.9890. Fila de la Tabla 3 ("unclear", uniforme 1:1, FSI sin resultado) se
 sostiene desde el texto. E4: corrible (torch 1.13.1, PyG 2.4) → rerun pendiente de DGX.
+PENDIENTE (usuario 2026-11-27): DTI-MHAPR — nota del bib, ‡ y rerun E4 esperan a la DGX; script no escrito.
+
+## 2026-11-27 — iNGNN-DTI (ref. 21): código leído, excluido de E4
+
+Repo syan1992/iNGNN-DTI @ 06dd4f3 (sin licencia). Solo código: los folds (datasetDTI/*/5 fold/train|val|test*.csv),
+los mapas de contacto de AlphaFold, los MSA y las features preentrenadas se leen de rutas del autor
+(/home/yan/code/DTI/datasetDTI/...) y no están publicados → regla 2: excluido de E4. Lo que sí muestra el código:
+la época se elige por AUROC de validación (correcto). Texto (PMC10957515): modelo sin grafo de asociaciones (n/a);
+BIOSNAP con negativos aleatorios 1:1 de pares no vistos; Davis y KIBA etiquetados por umbral (desbalanceados,
+1,506/28,550 y 22,729/95,525); 7:1:2, cinco corridas; comparadores DeepDTA, ML-DTI, MolTrans, DGraphDTA (entrenados).
+AUROC 0.931 Davis, 0.934 BIOSNAP, 0.915 KIBA. El annote dice "test-edge removal unclear" (la tabla dice n/a†) y
+"uniform 1:1" (solo vale para BIOSNAP).
