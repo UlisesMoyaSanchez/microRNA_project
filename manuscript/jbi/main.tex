@@ -296,7 +296,7 @@ whether their data are ready before reporting a number.
 \label{sec:related}
 
 \subsection{Known evaluation pitfalls in link prediction}
-Neither failure mode we quantify in this paper is novel to machine learning in general.
+Both failure modes have a history outside this subfield.
 Transductive edge leakage, where a held-out edge stays in the graph the encoder propagates over (Figure~\ref{fig:edge_split}), traces at least to the inverse-relation leak documented
 in FB15k, a knowledge-graph benchmark derived from Freebase \cite{toutanova2015observed}, and is actively
 being re-examined in the broader link-prediction literature
@@ -411,14 +411,18 @@ Third, in 12 of the 19 papers where the question applies, it is unclear from the
 section whether held-out edges are removed from the encoder's input. This is a reporting
 gap, not confirmed leakage: after adjudication only MGCNSS~\cite{tian2024mgcnss} clearly leaks and 6 clearly strip
 test edges correctly, and our own project's original split was worse than the norm we
-observed. MGCNSS's~\cite{tian2024mgcnss} headline is inflated by its own protocol: its authors
+observed. Read from the released code instead of the text, the picture is worse
+(Section~\ref{sec:own_code}). Of the six papers whose text strips the held-out edges, we reran five:
+HybridGNN's and DiGAMN's code leave the test edges in the graph, CoupleMDA's leaves 2.8\% of them,
+and HLGNN-MDA's draws its negatives in a different pair order from its positives; only NGCN's does
+what its text says. MGCNSS's~\cite{tian2024mgcnss} headline is inflated by its own protocol: its authors
 report that applying their negative selection to the training set only, not to the test set,
 lowers AUROC (reported as AUC) from 0.9874 to 0.9437, and its public code also leaves the
 test associations in the graph the encoder propagates over and keeps the epoch with the best
 test AUROC.
 
-Getting the split right is not protective on its own. Five of the six papers that strip held-out
-edges still draw their negatives from unlabeled pairs and the seventh, SaeGraphDTI~\cite{zhang2025saegraphdti},
+Getting the split right is not protective on its own. Five of the six papers whose text strips
+held-out edges still draw their negatives from unlabeled pairs and the sixth, SaeGraphDTI~\cite{zhang2025saegraphdti},
 does not say how it draws them; none is degree-matched, and four
 of the six report no model-free baseline. The two failure modes are independent, so fixing
 the split is not evidence against the popularity-biased negative sampling this paper
