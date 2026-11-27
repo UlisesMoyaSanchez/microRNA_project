@@ -953,12 +953,13 @@ on biomedical interaction graphs can audit before reporting a headline number.
 
 \appendix
 \setcounter{table}{0}
-\section{Results for each architecture under the four protocol cells}
+\section{\texorpdfstring{AUROC behind Figure~\ref{fig:architecture_inflation}}{AUROC behind the architecture comparison}}
 \label{app:grid}
-Every row is trained by the same driver on one GPU, so the rows are comparable with one another but not with
-the headline numbers: the HGT row is a single-GPU retraining, which explains 0.9222 against 0.9867 in the
-conventional cell. Each row is a single run, so the 0.016 between the GCN and the transformer under the
-corrected protocol is within the seed spread and is not read as an ordering.
+Figure~\ref{fig:architecture_inflation} shows one number per architecture, its inflation. Table~\ref{tab:architecture_grid}
+gives the AUROC behind it under each combination of the two protocol choices (test edges seen or held out;
+uniform or degree-matched negatives), plus the transformer and the GCN left untrained, which show that on our
+graph the inflation comes with training. The rows are single runs on one GPU, comparable with one another but
+not with the headline model (the HGT row is a single-GPU retraining, hence 0.9222 rather than 0.9867).
 
 \input{tables/tableS1_architecture_grid.tex}
 
