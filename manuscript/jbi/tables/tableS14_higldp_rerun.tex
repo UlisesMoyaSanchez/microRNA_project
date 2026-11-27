@@ -1,0 +1,19 @@
+\begin{table}[h!]
+\caption{HiGLDP~\cite{wang2026higldp} rerun with its own released code (1,821 lncRNAs $\times$ 185 diseases; 11,311 associations and as many negatives, classified as pair nodes; its five released folds, 200 epochs), AUROC as the mean $\pm$ SD over three seeds (its own, 123, and two more). ``Best test epoch'': the maximum test AUROC over the epochs, as released. Floor: best model-free score on the same pairs (\texttt{protocheck} 0.2.0, the higher of the two orientations). The paper reports 0.9696.}
+\label{tab:higldp_rerun}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\hline
+Step & HiGLDP, best test epoch & HiGLDP, last & Floor \\
+\hline
+1. As released (its shipped features, graphs and folds) & $0.966 \pm 0.004$ & $0.952 \pm 0.017$ & 1.000 \\
+2. Its preprocessing ported to Python, full matrix & $0.932 \pm 0.019$ & $0.925 \pm 0.021$ & 1.000 \\
+3. lncRNA interaction-profile kernel from training pairs only & $0.890 \pm 0.018$ & $0.887 \pm 0.019$ & 0.905 \\
+4. Epoch chosen on a validation split & \multicolumn{2}{c}{$0.875 \pm 0.021$} & 0.903 \\
+5. Step 4, lncRNA kept, disease degree-matched & \multicolumn{2}{c}{$0.627 \pm 0.074$} & 0.671 \\
+6. Step 4, disease kept, lncRNA degree-matched & \multicolumn{2}{c}{$0.654 \pm 0.050$} & 0.651 \\
+\hline
+\end{tabular}
+}
+\end{table}

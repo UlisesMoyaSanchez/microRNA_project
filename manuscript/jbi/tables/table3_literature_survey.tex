@@ -40,9 +40,9 @@ question does not apply to them.
 $^{\ddagger}$Every row is classified from the paper's text. NIMGSA's released code shows what its text
 does not: its folds remove the held-out miRNAs' rows from the model's input, but it scores the whole
 matrix, training rows included, over a similarity graph built from all associations
-(Section~\ref{sec:generalization}). HybridGNN's text describes a held-out edge split, but its released
+(Section~\ref{sec:own_code}). HybridGNN's text describes a held-out edge split, but its released
 code builds the message-passing graph and its features from the full matrix, test edges included
-(Section~\ref{sec:generalization}). HGDTI's released code propagates at test time over an adjacency built from
+(Section~\ref{sec:own_code}). HGDTI's released code propagates at test time over an adjacency built from
 the test labels (\ref{app:nimgsa}). NGCN's released code confirms its row: its model reads no
 drug--target edge (\ref{app:nimgsa}). kmerPMTF's released code evaluates over a graph that holds the
 held-out positives as edges. CoupleMDA's released code confirms its row, except that 42 of its 1,523 test

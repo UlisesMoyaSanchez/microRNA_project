@@ -1,0 +1,21 @@
+\begin{table}[h!]
+\caption{MGCNSS~\cite{tian2024mgcnss} rerun with its own released code (canonical HMDD, 495 $\times$ 383, 5,430 associations; its five released folds, 2,000 epochs), AUROC as the mean $\pm$ SD over three seeds of the five folds. Each step adds one correction to the previous one; steps 6--8 score the step-5 model. ``Test-selected'': the epoch with the best test AUROC, as released. Floor: best model-free score on the same pairs (\texttt{protocheck} 0.2.0, the higher of the two orientations). The paper reports 0.9874.}
+\label{tab:mgcnss_rerun}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\hline
+Step & MGCNSS, test-selected & MGCNSS, last & Floor \\
+\hline
+1. As released (its selected negatives) & $0.985 \pm 0.002$ & $0.982 \pm 0.002$ & 1.000 \\
+2. Negatives read with their real indices & $0.975 \pm 0.003$ & $0.973 \pm 0.004$ & 1.000 \\
+3. Test positives removed from the propagated network & $0.954 \pm 0.006$ & $0.926 \pm 0.008$ & 0.909 \\
+4. Interaction-profile kernels recomputed per fold & $0.948 \pm 0.006$ & $0.915 \pm 0.010$ & 0.909 \\
+5. Epoch chosen on a validation split & \multicolumn{2}{c}{$0.945 \pm 0.007$} & 0.906 \\
+6. Uniform test negatives over every unknown pair & \multicolumn{2}{c}{$0.870 \pm 0.013$} & 0.889 \\
+7. miRNA kept, disease degree-matched & \multicolumn{2}{c}{$0.522 \pm 0.008$} & 0.534 \\
+8. Disease kept, miRNA degree-matched & \multicolumn{2}{c}{$0.531 \pm 0.009$} & 0.524 \\
+\hline
+\end{tabular}
+}
+\end{table}

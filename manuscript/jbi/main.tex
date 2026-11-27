@@ -124,7 +124,7 @@ Biomedical Interaction Graphs}
 
 \textbf{Methods:} We compared a conventional protocol (edges seen during message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five from published papers) and scored four model-free heuristics (parameter-free topology scores) on ten cases: those graphs, two Open Graph Benchmark (OGB) datasets and seven papers from a 21-paper survey. We also added empty candidate columns to a matrix that had none, compared four trained models and a cell-typing task on our graph, and validated the tool, protocheck, on 80 audits with known ground truth.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five published graphs, a sixth or more of it label noise on the one graph we could check; on ours the two failures compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, and the heuristic won on the sparsest graph; rerun with their own code, eight papers' models fell from 0.83--1.00 to 0.50--0.75, at most 2.8 points above the floor. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five published graphs, a sixth or more of it label noise on the one graph we could check; on ours the two failures compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, and the heuristic won on the sparsest graph; rerun with their own code, twelve papers' models fell from 0.83--1.00 to 0.50--0.75, at most 2.8 points above the floor. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a minimum reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -560,15 +560,32 @@ comparability limit the driver difference imposes.
 
 \subsection{Experimental design}
 \label{sec:comparison_design}
-The protocol defined above is applied in seven experiments (Table~\ref{tab:experiments}),
-ordered as Results reports them. E1--E4 compare graphs and papers, so that whether the
+The protocol defined above is applied in eight experiments (Table~\ref{tab:experiments}),
+ordered as Results reports them. E1--E5 compare graphs and papers, so that whether the
 inflation is a property of the protocol rather than of any single graph or model can be
 measured rather than assumed; our own graph (\S\ref{sec:data}) is one case among them, not
-the case they are built around. Together they cover ten cases (our graph, seven surveyed
+the case they are built around. E1--E3 and E5 cover ten cases (our graph, seven surveyed
 papers and two OGB benchmarks) on eight distinct graphs, because three of the papers
-share one matrix. E5 asks what separates the graphs, and E6 and E7 use the one graph whose
-construction and training we control: E6 asks why the inflation arises, and E7 asks whether the
+share one matrix; E4 reruns twelve surveyed papers' own code. E6 asks what separates the graphs, and E7 and E8 use the one graph whose
+construction and training we control: E7 asks why the inflation arises, and E8 asks whether the
 audit also deflates a different task on that graph, cell typing, which is not link prediction.
+
+\paragraph{Reruns with the papers' own code (E4)}
+\label{sec:methods_own_code}
+Every surveyed paper whose released code runs is rerun. ``Runs'' means it runs in the environment it pins, with
+only compatibility fixes (a missing import bridged, a module rebuilt from its released bytecode, MATLAB
+preprocessing ported line by line); the model and the training loop are imported unmodified. A paper is excluded,
+with the reason stated, when it releases no code (Orro~\cite{orro2026mirnadisease}, DGNMDA~\cite{lu2024dgnmda}),
+when its code link is empty or broken (GONNMDA~\cite{zeng2025gonnmda}, GPS-DTI~\cite{xiong2025gpsdti}), or when the code needs
+inputs it does not release (MEAHNE's~\cite{huang2022meahne} metapath lists and splits, iNGNN-DTI's~\cite{sun2024ingnndti} splits and
+contact maps). Twelve papers qualify; the code of two more (SaeGraphDTI~\cite{zhang2025saegraphdti}, DTI-MHAPR~\cite{yang2025dtimhapr})
+runs but is not rerun in this version, and ModulePred's~\cite{jia2024modulepred} has not been audited. Each rerun follows the same
+steps: the code as released; each leak the code holds removed in turn (test edges or test-derived kernels
+recomputed from the training pairs only); the epoch chosen on a validation split cut from the training pairs
+where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
+with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. Three to five seeds per paper;
+every scored set is audited by \texttt{protocheck} 0.2.0, and its best model-free score on the same pairs is the
+floor. The code runs from separate clones and is not redistributed, since most of it carries no licence.
 
 \input{tables/table_experiments.tex}
 
@@ -599,7 +616,7 @@ random-score reference that ignores its input and marks chance level.
 
 \section{Results}
 \label{sec:results}
-Table~\ref{tab:results_summary} gives the main result of each of the seven experiments; the
+Table~\ref{tab:results_summary} gives the main result of each of the eight experiments; the
 subsections below follow the same order.
 
 \input{tables/table_results_summary.tex}
@@ -614,7 +631,7 @@ that share no data, no node types and no size land in the same 0.022-wide band. 
 graph's $+0.359$ is inside that range, near its upper end: it is a member of the
 distribution, not an outlier. The trained arm is our architecture on their graphs, not each
 paper's own model, so the table is evidence about the protocol, not about their reported
-numbers (Discussion); the eight papers whose own models we reran are NIMGSA, HybridGNN, HGDTI, kmerPMTF, NGCN, CoupleMDA, CKSNP-GNN and HMCDA (Section~\ref{sec:generalization}).
+numbers (Discussion); twelve papers' own models are rerun in E4 (Section~\ref{sec:own_code}).
 
 \begin{figure}[h!]
 \includegraphics[width=\textwidth]{../../results/figures/manuscript/fig4_cross_graph_collapse.pdf}
@@ -650,9 +667,9 @@ open observation, like the candidate-space correlation in \S\ref{sec:dead_column
 not affect the figures, since every checkpoint is selected at peak validation AUROC, before
 that divergence begins.
 
-\subsection{Published results against a model-free floor (E3, E4)}
+\subsection{Published results against a model-free floor (E3)}
 \label{sec:generalization}
-Table~\ref{tab:validation_cases} gives the ten cases, and four results stand out. First, on
+Table~\ref{tab:validation_cases} gives the ten cases: the seven surveyed papers are E3, the two OGB benchmarks E5 (\S\ref{sec:ogb}). Two results stand out for the papers. First, on
 the seven surveyed papers' own matrices the trained models beat the model-free floor by 2.5
 AUROC points on average per paper (1.6 per distinct graph), but the gap runs from $-7.0$
 points (MGCNSS~\cite{tian2024mgcnss}) to $+3.2$: on MEAHNE's~\cite{huang2022meahne} graph the heuristic beats the paper's own model
@@ -664,77 +681,43 @@ floor is 2.9--4.7 points lower on the three graphs with no empty candidate colum
 replicates. The untrained comparators that NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}
 and CKSNP-GNN~\cite{li2022cksnpgnn} report (0.8960, 0.8565 and 0.9190) sit at or below the 0.897 and 0.924 that our
 best heuristic reaches on their matrices with test edges held out, and CKSNP-GNN's
-is a number transferred from other papers, not measured on its own data. Third, on OGB the
+is a number transferred from other papers, not measured on its own data. 
+
+\input{tables/table5_hmdd_survey_audit.tex}
+
+\subsection{The papers' own models, with their protocols corrected (E4)}
+\label{sec:own_code}
+E3 sets a published number against a floor; it cannot say what the paper's model does once its protocol is
+corrected. Twelve of the 21 surveyed papers release code that runs (\S\ref{sec:methods_own_code}), and
+Table~\ref{tab:own_code} reruns each: as released, with its leak removed, and against degree-matched negatives.
+Three results follow. First, the released code reproduces or exceeds the published number in eleven of the
+twelve, within 0.5 points in seven; HMCDA's~\cite{liang2023hmcda} does not (0.832 against 0.9135), because its
+own early stopping keeps the first epoch in seven of ten runs. Second, eleven of the twelve codes hold a
+flaw their text does not describe (a leak, an epoch chosen on the test set, or, in HLGNN-MDA, negatives
+oriented differently from the positives); NGCN's~\cite{cao2024ngcn} alone is clean. Removing it costs 8 to 46 points where the evaluation graph or the features carry the test positives
+(NIMGSA, HGDTI, kmerPMTF, HiGLDP) and 18.5 where HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order
+of the pair's two nodes, which its sampler sets differently for positives and negatives. Once corrected, four models fall under
+their floor, four sit within a point of it, and four clear it by 1.2 to 3.9 points; the widest margin,
+MGCNSS's~\cite{tian2024mgcnss}, is measured on the negatives its own selector picks, and against uniform ones it
+falls 1.9 points under its floor. Third, with degree-matched negatives ten of the twelve end under or within a
+point of their floor, and the other two clear it by at most 2.8 points (NGCN with ten negatives per positive,
+HMCDA on one side). Measured on the papers' own models, then, what survives the correction is at most a few
+points above what popularity gives for free. Four figures are
+approximate: NIMGSA's functional similarity could not be rebuilt without the held-out rows, HybridGNN's released
+data differ from the dataset its paper describes, HGDTI's model module is rebuilt from bytecode, and HiGLDP's
+MATLAB preprocessing is ported to Python, which by itself costs 3.4 points (\ref{app:nimgsa}).
+
+\input{tables/table_own_code.tex}
+
+\subsection{The floor outside this literature (E5)}
+\label{sec:ogb}
+On OGB the
 heuristics reproduce the leaderboards exactly and the floor is not uniform: on ogbl-ddi the
 best heuristic ranks 30th of 32~\cite{ogb2026leaderboard}, while on ogbl-ppa a zero-parameter formula ranks 14th of 27,
 essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy} (0.4933 vs.\
 0.4934 Hits@100).
 
-Fourth, for eight papers we could measure the inflation of their own models rather than ours, because all eight
-released their code, and in each the code shows what the text does not (Table~\ref{tab:literature_survey}).
-NIMGSA's~\cite{jin2022nimgsa} folds remove held-out miRNAs' rows from the model's input, but the reported
-AUROC is computed over the whole matrix, training rows included, over a miRNA similarity graph that is fixed
-across folds and 73.6\% a Gaussian interaction-profile kernel of the full association matrix. Its released
-code reproduces the paper's 0.9354 exactly (first fold, published seed; 0.9366 over five seeds) and,
-corrected one step at a time (Table~\ref{tab:nimgsa_rerun}), falls to 0.921 when only held-out rows are
-scored, to 0.856 when the kernel is recomputed without them, and to 0.526 with degree-matched negatives,
-0.1 points above a disease's training degree. HybridGNN's~\cite{ahmad2026hybridgnn} text describes an
-80/10/10 edge split with a validation set, but its code builds the message-passing graph, the similarity
-features and a matrix-factorisation feature from the full association matrix, test edges included, and
-keeps the epoch with the best test AUROC. With the paper's hyper-parameters it reproduces the 0.9765 of
-the paper's ablation table and repository (0.976; Table~\ref{tab:hybridgnn_rerun}; its abstract gives 0.9715). Selecting the epoch on a
-validation split costs almost nothing, building the graph and features from training edges costs 4.6
-points (0.930, 0.8 above the floor), and degree-matched negatives bring it to 0.518, below the 0.523 that
-disease degree reaches; on the canonical HMDD matrix it ends 2.8 points under the floor without leakage
-and at the floor with matched negatives. HGDTI~\cite{yu2022hgdti}, a drug--target model whose module is released
-only compiled (we rebuilt it from its bytecode), scores 0.9995 with its own pipeline, which propagates over an
-adjacency built from the test labels and samples similarity-filtered ``reliable'' negatives before the split.
-Propagating over training edges, then uniform and degree-matched test negatives give 0.946, 0.880 and 0.573
-(Table~\ref{tab:hgdti_rerun}); the last is 17 points under a three-path heuristic (0.740) that tracks target
-families, and the same model trained on random negatives scores higher on both corrected tests.
-kmerPMTF~\cite{zhang2024kmerpmtf}, a plant miRNA--target model, removes each fold's test pairs from its training
-graph but is evaluated over a second graph, every edge except the training pairs, so the held-out positives are
-edges of the graph its spectral layer propagates over at test time. With the configuration its README gives,
-its code scores 0.855--0.909 on the paper's four species (the paper reports 0.80--0.91;
-Table~\ref{tab:kmerpmtf_rerun}); evaluated over the training graph, the same models score 0.40--0.64, under a
-common-neighbour or Adamic--Adar floor on every species, and 0.50--0.52 with degree-matched negatives. Against
-every remaining unlabeled pair, the negatives its text describes, they clear the floor by 5 to 20 points, so
-there is signal beyond popularity on that easier test, but not on the 1:1 negatives its code draws. Under these
-four published evaluations, handing the input back unchanged scores more than the model (0.970 for NIMGSA, 1.000
-for HybridGNN, HGDTI and kmerPMTF). NGCN~\cite{cao2024ngcn}, on the same drug--target data as HGDTI, does not leak: its model
-never sees a drug--target edge, and features built without any (DTINet's~\cite{luo2017dtinet}) score the same.
-It reproduces 0.924 (the paper reports 0.910; Table~\ref{tab:ngcn_rerun}), but 74\% of its uniform negatives sit
-on proteins with no interaction, so protein degree alone reaches 0.886. Degree-matched negatives alone, with no
-leak to remove, cost it 17 to 25 points: trained on as many negatives as positives it ends 5.3 points under the
-three-path floor (0.671 against 0.725), and trained on ten times as many it clears it by 2.8 (0.753).
-CoupleMDA~\cite{li2025couplemda} holds out a fixed test set that its graph never sees (42 of its 1,523 test
-positives, 2.8\%, are nonetheless also training edges), but its negatives, for training and test alike, keep
-each positive's disease and replace the miRNA by a random one, which leaves miRNA popularity free. Its code
-reproduces the paper's 0.954 (0.949 over three seeds; Table~\ref{tab:couplemda_rerun}), and miRNA degree
-alone scores 0.946 on the same pairs; with the uniform negatives its text describes, it scores 0.950 against
-preferential attachment's 0.970, and with negatives matched on the degree of either side, 0.515--0.525, under
-floors of 0.537--0.538. CKSNP-GNN~\cite{li2022cksnpgnn} scores its test pairs over a graph that holds every sampled
-pair, positive or negative, so the graph does not separate them, but its disease features are mostly a Gaussian
-interaction-profile kernel of the full matrix; recomputing the kernel per fold and propagating over training
-pairs only leaves it at 0.935, 1.2 points above preferential attachment, and degree-matched negatives bring it to
-0.516--0.520, under floors of 0.525--0.528 (Table~\ref{tab:cksnp_rerun}). HMCDA's~\cite{liang2023hmcda} code does not
-reproduce its paper's 0.9135: its own early stopping keeps the first epoch in seven of ten runs, and it scores
-0.832--0.835, at or under the floor, already as released; duplicate rows leave 13\% of its test positives as
-training edges, but removing them changes nothing measurable, and degree-matched negatives give 0.503--0.531
-(Table~\ref{tab:hmcda_rerun}). Two caveats bound these
-figures: NIMGSA's functional similarity is derived from disease annotations and could not be rebuilt
-without the held-out rows, so its corrected figures may still be optimistic; and HybridGNN's released data
-(31,461 associations) are not the dataset its paper describes (18,738), so what is measured is its released
-code on its released data. Measured with the papers' own models, the four figures whose evaluations leak land at
-or below a model-free floor once the leak is removed and negatives are matched; CoupleMDA's, whose leak is
-marginal, sits 0.3 points above miRNA degree as published and under the floor with matched negatives;
-CKSNP-GNN's keeps 1.2 points once its leak is removed and falls under the floor with matched negatives; HMCDA's
-sits at the floor as released; and NGCN's, which does not leak, keeps a margin of at most 2.8 points once its
-negatives are matched.
-
-\input{tables/table5_hmdd_survey_audit.tex}
-
-\subsection{Why the floor is high on some graphs: empty columns (E5)}
+\subsection{Why the floor is high on some graphs: empty columns (E6)}
 \label{sec:dead_columns}
 In a miRNA--disease matrix the columns are the diseases a miRNA can be paired with, and a
 column is \emph{empty} when no association is known for it, so it can never be a positive.
@@ -755,7 +738,7 @@ else, raises its model-free floor from $0.859 \pm 0.014$ to $0.982 \pm 0.006$. A
 empty columns, close to MEAHNE's 92.4\%, it reaches $0.979$, reproducing MEAHNE's outlying $0.9848$
 from a graph that shares none of its data.
 
-\subsection{Sources of the inflation on our graph (E6)}
+\subsection{Sources of the inflation on our graph (E7)}
 \label{sec:mechanism}
 The two corrections are not redundant. From the conventional 0.9867, matched negatives alone
 lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while together they
@@ -806,7 +789,7 @@ so the levels are comparable with one another but not with Figure~\ref{fig:proto
 \label{fig:architecture_inflation}
 \end{figure}
 
-\subsection{Cell-type classification control (E7)}
+\subsection{Cell-type classification control (E8)}
 \label{sec:celltype}
 The audit does not deflate every number it touches. This control moves from link prediction to a
 different task on the same graph: classifying the cell type of each cell (node classification). The
@@ -845,13 +828,8 @@ beat the floor by 2.5 points on average, from 7.0 points above it (MGCNSS~\cite{
 ogbl-ppa a zero-parameter formula ranks 14th of 27, tied with BUDDY~\cite{chamberlain2023buddy}. OGB's leaderboards already list such heuristics~\cite{ogb2026leaderboard}, and the
 gap persists, so reporting a baseline does not by itself raise the bar. A headline within a few points of the
 floor is hard to read as evidence of learning. Where a paper releases its code, the gap can be measured on
-its own model: NIMGSA's~\cite{jin2022nimgsa} 0.937 and HybridGNN's~\cite{ahmad2026hybridgnn} 0.976 fall to
-0.526 and 0.518, at the level of disease popularity, and HGDTI's~\cite{yu2022hgdti} 0.9995 to 0.573, under a
-model-free floor of 0.740, once their leaks are removed and negatives are
-degree-matched; NGCN's~\cite{cao2024ngcn} 0.924, which does not leak, falls to 0.671--0.753 with matched negatives
-alone, against a floor of 0.725; kmerPMTF's~\cite{zhang2024kmerpmtf} 0.86--0.91 falls to 0.50--0.52; and
-CoupleMDA's~\cite{li2025couplemda} 0.949, 0.3 points above miRNA degree as published, to 0.515--0.525, both under
-their floors (Section~\ref{sec:generalization}).
+its own model: of the twelve we reran, eleven hold a flaw their text does not describe, and
+with degree-matched negatives none clears its floor by more than 2.8 points (Section~\ref{sec:own_code}).
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
@@ -890,7 +868,7 @@ NIMGSA~\cite{jin2022nimgsa} scores its training rows together with its held-out 
 positives it scores are in the input. Handing that input back then matches or beats both reported figures
 (1.000 against 0.9874; 0.966--0.974 against 0.934--0.938), so neither margin can be read. On NIMGSA,
 scoring only the held-out rows passes every edge check with a margin of 6.1--8.8 points, yet rebuilding its
-similarity graph without those rows removes 6.5 of them (Section~\ref{sec:generalization}): that leak runs
+similarity graph without those rows removes 6.5 of them (Section~\ref{sec:own_code}): that leak runs
 through a node feature, which the tool cannot see. A leak-free claim therefore needs the encoder's edges
 and its features, not only the split.
 %% STAGE (2026-11-14): this paragraph condensed the MGCNSS-only one into both cases; the detail
@@ -908,11 +886,11 @@ PageRank \cite{liben2007link}) may sit higher, so the 3.6-point margin is an upp
 (iii) None of the four trained models encodes pairwise structure as SEAL \cite{zhang2018seal}, NBFNet
 \cite{zhu2021nbfnet} or BUDDY \cite{chamberlain2023buddy} do, so 3.6 points is not a ceiling for trained models,
 and whether a structure-aware architecture closes it is open. (iv) The six-graph experiment retrains our
-architecture on each paper's graph, not each paper's model (NIMGSA's, HybridGNN's, HGDTI's, kmerPMTF's, NGCN's, CoupleMDA's, CKSNP-GNN's and HMCDA's released code are the
-exceptions, Section~\ref{sec:generalization}), and six of the seven audited protocols are
+architecture on each paper's graph, not each paper's model (the twelve papers of E4 are the
+exceptions, Section~\ref{sec:own_code}), and six of the seven audited protocols are
 reconstructed from the paper's matrix and stated negative ratio; it shows that the conventional protocol inflates
 a trained model on those graphs, not that those papers' figures are inflated by that amount; a paper's own
-figure we measured only for these eight, NIMGSA's only approximately, since part of its similarity
+figure we measured only for these twelve, NIMGSA's only approximately, since part of its similarity
 input could not be rebuilt without the held-out miRNAs, HybridGNN's on released data that differ from
 the dataset its paper describes, and HGDTI's with a model module rebuilt from bytecode, since only a compiled
 one is released; NGCN's released model omits the graph convolution its paper describes, and kmerPMTF's spectral layer is run with the $K=2$ of its README rather than the $K=1$ of its text and code default (Table~\ref{tab:kmerpmtf_rerun} gives both), so in both what is measured is the released code. (v) The survey that
@@ -939,9 +917,9 @@ biomedical interaction graphs. Correcting both conventions drops every one into 
 one dataset. The two failures compound on our graph, negative sampling carries most of the loss on the five
 surveyed graphs, part of it label noise, and candidate columns that can never be positive raise the model-free floor on their own.
 Against the surveyed papers' own numbers, trained models beat that floor by 2.5 points on average and the
-heuristic wins outright on MEAHNE's graph; rerun with their own released code, NIMGSA's 0.937 and
-HybridGNN's 0.976 fall to 0.526 and 0.518, the level of disease popularity, and HGDTI's 0.9995 to 0.573, under
-a 0.740 floor, NGCN's 0.924, without any leak, to 0.671--0.753 against 0.725, kmerPMTF's 0.86--0.91, CoupleMDA's 0.949 and CKSNP-GNN's 0.935 to 0.50--0.52, under their floors, and HMCDA's reproduces only 0.83, at its floor; on OGB the heuristic ranks 30th of 32 on ogbl-ddi and 14th of 27 on ogbl-ppa.
+heuristic wins outright on MEAHNE's graph; rerun with their own released code, twelve papers' models fall from
+0.83--1.00 to 0.50--0.75 once their leaks are removed and negatives are matched, none more than 2.8 points
+above its floor, and eleven of the twelve codes hold a flaw their text does not describe; on OGB the heuristic ranks 30th of 32 on ogbl-ddi and 14th of 27 on ogbl-ppa.
 On our graph the inflation recurs across four trained models, a graph-free MLP included, and
 cell typing survives the same audit by 32 points, so the effect follows the evaluation protocol, not the model.
 Under the corrected protocol our model exceeds its model-free floor by 3.6 points.
@@ -966,6 +944,13 @@ not with the headline model (the HGT row is a single-GPU retraining, hence 0.922
 \section{Surveyed papers rerun with their own code}
 \label{app:nimgsa}
 \setcounter{table}{0}
+This appendix gives, for each paper of E4 (\S\ref{sec:methods_own_code}, Table~\ref{tab:own_code}), what its
+released code does that its text does not say, what had to be bridged for it to run, and every step of the
+correction. Steps are cumulative unless a table says otherwise; ``as released'' is the code's own split,
+negatives and epoch choice; degree-matched negatives use the exact sampler (\S\ref{sec:methods_negatives}); and the
+floor is \texttt{protocheck}'s best model-free score on the same pairs, which under leakage includes the input
+handed back. None of these codes is redistributed: each runs from a separate clone at the commit given.
+
 NIMGSA's code (github.com/zhanglabNKU/NIMGSA, commit \texttt{5bf10a9}) carries no licence, so it is not
 redistributed: \texttt{analysis/nimgsa\_rerun.py} imports its model module unmodified from a separate clone
 and reproduces its cross-validation script, with the same random-number order, before applying each
@@ -1113,6 +1098,72 @@ at or under the floor. Removing the duplicates changes nothing measurable, and a
 the model scores 0.503--0.531, within two points of the floor (Table~\ref{tab:hmcda_rerun}).
 
 \input{tables/tableS10_hmcda_rerun.tex}
+
+DiGAMN's code (github.com/yinboliu-git/GAMN, commit \texttt{6695f4e}) carries no licence; its data are in the
+repository. It does not import as published (three modules import \texttt{global\_args}, the file is
+\texttt{globel\_args.py}); \texttt{analysis/digamn\_rerun.py} provides that module in memory and runs its graph
+builder, model and training loop unmodified, on three seeds of its five folds in the paper's case-study setting.
+The paper says it masks the test associations to prevent leakage. The code tries: for each test positive it
+calls DGL's \texttt{remove\_edges} with the pair's two node indices, but that function takes edge identifiers, so
+it deletes the two edges whose identifiers equal those indices, about 40\% of the miRNA-to-disease edges from
+the front of the list, test and training alike, and leaves every test positive's disease-to-miRNA edge in the
+graph. It reports the checkpoint with the best fold-mean test AUPR, after a grid of 448 settings on the same
+folds. Removing the test edges properly costs 1.8 points and leaves the model 2.3 above its floor; choosing the
+checkpoint on validation changes nothing; degree-matched negatives bring it to 0.517, under a floor of 0.526
+(Table~\ref{tab:digamn_rerun}).
+
+\input{tables/tableS11_digamn_rerun.tex}
+
+HLGNN-MDA's code (github.com/LiangYu-Xidian/HLGNN-MDA, commit \texttt{e3ac824}) carries no licence.
+\texttt{analysis/hlgnn\_rerun.py} imports its sampler, subgraph extraction, classifier and training loop
+unmodified, with three compatibility shims (a stubbed embedding library its default path does not use, a
+NetworkX function renamed in version 3, a PyTorch attribute removed in version 2). The code masks the test
+links in both directions before extracting any subgraph and reports the last epoch, so its split is clean; it
+runs one 90/10 split, not the tenfold cross-validation of the text. Its sampler draws the negatives as
+(disease, miRNA) pairs while the positives are (miRNA, disease). At one hop, the README's command, that order
+carries no signal: the same test negatives scored in the positives' order give the same AUROC. At four hops,
+the paper's headline, the model separates the classes by it: as released it scores 0.968, above the paper's
+0.9309, and with the same negatives in the positives' order 0.783, 10.8 points under its floor. With
+degree-matched negatives it scores 0.500--0.535 at either depth, under its floors (Table~\ref{tab:hlgnn_rerun}).
+Trained on degree-matched negatives instead, the one-hop model clears its matched floors by 2.9 to 6.4 points but
+falls to 0.485 against the uniform ones.
+
+\input{tables/tableS12_hlgnn_rerun.tex}
+
+MGCNSS's code (github.com/15136943622/MGCNSS, commit \texttt{f8a87e6}) carries no licence, and one of its modules,
+\texttt{src/Utils.py}, ships only as Python 3.6 bytecode; the one function the rerun needs from it,
+\texttt{get\_model}, was read from the bytecode and is provided by \texttt{analysis/mgcnss\_rerun.py}, which
+runs its model and training loop unmodified on three seeds of its five released folds (2,000 epochs, the
+README's setting). Its graph convolution propagates over all 5,430 associations, test ones included, and of the
+similarity layers it fuses, the miRNA and disease Gaussian interaction-profile kernels are exactly those of the
+full matrix; its random-walk node features were also computed with association edges, by a script that is
+not released, so step~4 zeroes their disease-to-miRNA block. Its fold files store the negatives 0-based and the
+code reads them as 1-based, so it scores shifted pairs (step~2). It reports the epoch with the best test AUROC.
+It reproduces the paper's 0.9874 (0.985); fixing the indices, removing the test edges and recomputing the
+kernels cost 3.7 points together, choosing the epoch on validation 0.3 more, and the corrected model keeps 3.9 points over its floor on the
+negatives its own selector picks, the paper's contribution, but falls 1.9 under it against uniform ones and to
+0.522--0.531 with degree-matched negatives (Table~\ref{tab:mgcnss_rerun}).
+
+\input{tables/tableS13_mgcnss_rerun.tex}
+
+HiGLDP's code (github.com/St0neWang/HiGLDP, commit \texttt{9808ba8}, identical to its Zenodo archive) carries no
+licence. It classifies lncRNA--disease pairs as nodes of two graphs: one joining training pairs that share a
+lncRNA or a disease, in which the test pairs are isolated, and a cosine nearest-neighbour graph over the pair
+features. The features come from random walks over similarity networks and a denoising autoencoder, and one of
+the four lncRNA networks is the Gaussian interaction-profile kernel of the full lncRNA--disease matrix. Its
+negatives are a fixed draw of 11,311 unknown pairs whose degrees match a uniform draw, and it reports the maximum
+test AUROC over 200 epochs. Its preprocessing is in MATLAB, which the cluster lacks;
+\texttt{analysis/higldp\_rerun\_run.py} ports its four scripts to Python line by line and runs its autoencoder,
+model and training loop unmodified (Python 3.10, PyTorch 1.13.1, PyTorch Geometric 2.3.1, TensorFlow 2.10, as
+its README pins). The port does not reproduce the shipped features exactly: run on the full matrix, it scores
+3.4 points under the released ones, most likely because the autoencoder is unseeded and the intermediate
+random-walk vectors are not released, so the leak is measured against the port (step~2), not against step~1.
+Recomputing the kernel from the training pairs costs 4.2 points and choosing the epoch on validation 1.5 more,
+which leaves the model 2.8 points under its floor; with degree-matched negatives it scores 0.627--0.654 against
+floors of 0.651--0.671, higher than on the miRNA graphs because Adamic--Adar still separates part of the matched
+pairs (Table~\ref{tab:higldp_rerun}).
+
+\input{tables/tableS14_higldp_rerun.tex}
 
 \section{\texttt{protocheck} on seven published evaluations}
 \label{app:protocheck_cases}

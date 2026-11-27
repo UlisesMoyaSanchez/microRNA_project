@@ -1,0 +1,17 @@
+\begin{table}[h!]
+\caption{HLGNN-MDA~\cite{yu2022hlgnnmda} rerun with its own released code (HMDD v2.0, 495 $\times$ 383, 5,430 associations; its single 90/10 split, last of 50 epochs as released), AUROC as the mean $\pm$ SD over five seeds, at one hop (the README's command) and at four (the paper's headline). Every row scores the same test positives. ``Positives' order'': the released test negatives, drawn as (disease, miRNA) pairs, scored as (miRNA, disease), the order of the positives. Floor: best model-free score on the same pairs (\texttt{protocheck} 0.2.0, the higher of the two orientations). The paper reports 0.9297 (one hop) and 0.9309 (four).}
+\label{tab:hlgnn_rerun}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\hline
+Test negatives & One hop & Four hops & Floor \\
+\hline
+As released & $0.923 \pm 0.004$ & $0.968 \pm 0.011$ & 0.891 \\
+Same negatives, positives' order & $0.921 \pm 0.004$ & $0.783 \pm 0.054$ & 0.891 \\
+miRNA kept, disease degree-matched & $0.535 \pm 0.017$ & $0.500 \pm 0.009$ & 0.539 \\
+Disease kept, miRNA degree-matched & $0.522 \pm 0.010$ & $0.513 \pm 0.008$ & 0.524 \\
+\hline
+\end{tabular}
+}
+\end{table}

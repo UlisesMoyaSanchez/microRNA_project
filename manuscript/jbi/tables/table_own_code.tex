@@ -1,0 +1,28 @@
+\begin{table}[!t]
+\caption{E4: twelve surveyed papers rerun with their own released code. ``Published'': the paper's headline AUROC; ``as released'': its code run as published; ``corrected'': the leak removed and, where the code chose the epoch on the test set, the epoch chosen on a validation split, scored on the paper's own kind of negatives; ``matched'': the corrected model on degree-matched negatives (range over the two orientations, or over species for kmerPMTF). Each AUROC is followed by its floor, the best model-free score on the same pairs (\texttt{protocheck} 0.2.0); floors as released are 1.000 wherever the input itself holds the test positives. Details, seeds and every intermediate step are in \ref{app:nimgsa}.}
+\label{tab:own_code}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccl}
+\hline
+Paper & Leak in the released code & Published & As released & Corrected (floor) & Matched (floor) \\
+\hline
+\multicolumn{6}{l}{\emph{miRNA--disease}} \\
+NIMGSA~\cite{jin2022nimgsa} & full-matrix similarity; training rows scored & 0.9354 & 0.937 & 0.856 (0.852) & 0.526 (0.525) \\
+HybridGNN~\cite{ahmad2026hybridgnn} & full-matrix graph and features; test epoch & 0.9765 & 0.976 & 0.930 (0.923) & 0.518 (0.523) \\
+CoupleMDA~\cite{li2025couplemda} & 2.8\% of test pairs in training & 0.9536 & 0.949 & 0.949 (0.946) & 0.515--0.525 (0.537--0.538) \\
+DiGAMN~\cite{liu2024digamn} & test edges left in the graph; test checkpoint & 0.9635 & 0.961 & 0.942 (0.918) & 0.517 (0.526) \\
+HLGNN-MDA~\cite{yu2022hlgnnmda} & pair order separates the classes (4 hops) & 0.9309 & 0.968 & 0.783 (0.891) & 0.500--0.513 (0.524--0.539) \\
+CKSNP-GNN~\cite{li2022cksnpgnn} & full-matrix disease kernel & 0.9371 & 0.935 & 0.935 (0.923) & 0.516--0.520 (0.525--0.528) \\
+MGCNSS~\cite{tian2024mgcnss} & full-matrix graph and kernels; test epoch & 0.9874 & 0.985 & 0.945 (0.906) & 0.522--0.531 (0.524--0.534) \\
+\multicolumn{6}{l}{\emph{Other RNA--disease}} \\
+HMCDA~\cite{liang2023hmcda} (circRNA) & 13\% of test pairs in training & 0.9135 & 0.832 & 0.862 (0.853) & 0.506--0.531 (0.510--0.521) \\
+HiGLDP~\cite{wang2026higldp} (lncRNA) & full-matrix kernel in features; test epoch & 0.9696 & 0.966 & 0.875 (0.903) & 0.627--0.654 (0.651--0.671) \\
+\multicolumn{6}{l}{\emph{Drug--target and plant miRNA--target}} \\
+HGDTI~\cite{yu2022hgdti} & test-label adjacency; negatives before the split & 0.979 & 0.9995 & 0.880 (0.885) & 0.573 (0.740) \\
+NGCN~\cite{cao2024ngcn} & none & 0.910 & 0.924 & 0.918 (0.886) & 0.671--0.753 (0.725) \\
+kmerPMTF~\cite{zhang2024kmerpmtf} & test positives in the evaluation graph & 0.80--0.91 & 0.855--0.909 & 0.396--0.644 (0.561--0.689) & 0.501--0.517 (0.565--0.633) \\
+\hline
+\end{tabular}
+}
+\end{table}

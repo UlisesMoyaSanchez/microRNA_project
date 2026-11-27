@@ -1,5 +1,5 @@
 \begin{table}[!p]
-\caption{The seven experiments, in the order Results reports them. ``Six graphs'' are ours and the five external matrices of Table~\ref{tab:datasets}; the grid is the $2\times2$ of edge split by negative sampler.}
+\caption{The eight experiments, in the order Results reports them. ``Six graphs'' are ours and the five external matrices of Table~\ref{tab:datasets}; the grid is the $2\times2$ of edge split by negative sampler.}
 \label{tab:experiments}
 \footnotesize
 {\setlength{\tabcolsep}{3pt}
@@ -10,11 +10,12 @@
 \hline
 E1 & Does the inflation occur on other graphs? & The six graphs & Our architecture retrained from scratch under both protocol arms, mean over four seeds & \S\ref{sec:collapse_general} \\
 E2 & How much does each failure contribute without a trained model? & The six graphs & The four model-free heuristics across the full grid & \S\ref{sec:collapse_general} \\
-E3 & How far above a model-free floor are published numbers? & The five external matrices, i.e.\ the seven surveyed papers (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}, CKSNP-GNN~\cite{li2022cksnpgnn}, DiGAMN~\cite{liu2024digamn}, CoupleMDA~\cite{li2025couplemda}, MEAHNE~\cite{huang2022meahne}) & The heuristics, unmodified, under each paper's negative ratio and the negative sampler of its released code, read against its published number; NIMGSA's, HybridGNN's, HGDTI's, NGCN's, CoupleMDA's and kmerPMTF's released code rerun under their published and stepwise-corrected protocols (five, five, three, five, three and three seeds) & \S\ref{sec:generalization} \\
-E4 & Does the floor behave the same outside this literature? & ogbl-ddi, ogbl-ppa~\cite{hu2020ogb} & One-hop forms of the same heuristics after a runtime leak-free check, read against the public leaderboards & \S\ref{sec:generalization} \\
-E5 & Why is the floor high on some graphs? & The five external matrices (thinning); the canonical HMDD~\cite{li2014hmdd} matrix (padding) & Positives thinned from 100\% to 10\% (five seeds per point); empty candidate columns added; model-free floor measured & \S\ref{sec:dead_columns} \\
-E6 & Does the inflation follow the protocol or the model? & Our graph (CZ CELLxGENE Census scRNA-seq~\cite{czi2025cellxgene} with miRDB v6.0~\cite{chen2020mirdb}) & The transformer over the full grid (four seeds); four trained models over the grid (one run each), with a random-score reference & \S\ref{sec:mechanism} \\
-E7 & Does the audit also deflate cell typing, a task that is not link prediction? & Our graph, cell-type labels of its cells & The trained model against two graph-free controls (PCA features only, no graph) & \S\ref{sec:celltype} \\
+E3 & How far above a model-free floor are published numbers? & The five external matrices, i.e.\ the seven surveyed papers (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}, CKSNP-GNN~\cite{li2022cksnpgnn}, DiGAMN~\cite{liu2024digamn}, CoupleMDA~\cite{li2025couplemda}, MEAHNE~\cite{huang2022meahne}) & The heuristics, unmodified, under each paper's negative ratio and the negative sampler of its released code, read against its published number & \S\ref{sec:generalization} \\
+E4 & Does a paper's own model clear the floor once its protocol is corrected? & The twelve surveyed papers whose released code runs (\S\ref{sec:methods_own_code}), on their own data & Their code as released, then with each leak removed, the epoch chosen on validation, and degree-matched negatives (three to five seeds) & \S\ref{sec:own_code} \\
+E5 & Does the floor behave the same outside this literature? & ogbl-ddi, ogbl-ppa~\cite{hu2020ogb} & One-hop forms of the same heuristics after a runtime leak-free check, read against the public leaderboards & \S\ref{sec:ogb} \\
+E6 & Why is the floor high on some graphs? & The five external matrices (thinning); the canonical HMDD~\cite{li2014hmdd} matrix (padding) & Positives thinned from 100\% to 10\% (five seeds per point); empty candidate columns added; model-free floor measured & \S\ref{sec:dead_columns} \\
+E7 & Does the inflation follow the protocol or the model? & Our graph (CZ CELLxGENE Census scRNA-seq~\cite{czi2025cellxgene} with miRDB v6.0~\cite{chen2020mirdb}) & The transformer over the full grid (four seeds); four trained models over the grid (one run each), with a random-score reference & \S\ref{sec:mechanism} \\
+E8 & Does the audit also deflate cell typing, a task that is not link prediction? & Our graph, cell-type labels of its cells & The trained model against two graph-free controls (PCA features only, no graph) & \S\ref{sec:celltype} \\
 \hline
 \end{tabular}}
 \end{table}
