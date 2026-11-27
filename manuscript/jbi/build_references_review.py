@@ -210,6 +210,8 @@ NOTES = {
                       'Table 3 says yes and BNPMDA). Code masks test links both ways, last epoch reported; single 90/10 '
                       'split, not the tenfold CV of the text. Table 3 note added; rerun with matched negatives. 2026-11-27: hop-4 rerun '
                       'shows the model reads pair order (0.968 vs 0.783 flipped); annote and note extended.',
+    'xiong2025gpsdti': 'Re-read 2026-11-27 (PMC12659342): annote said test-edge removal unclear, Table 3 says n/a '
+                       '(graph-free). Linked code repo returns 404; no code in the supplement; excluded from E4 (rule 2).',
     'tian2024mgcnss': 'Code read 2026-11-16 (f8a87e6; Utils.py from bytecode): full-matrix network and GIP layers, '
                       'RWR features with association edges, negatives read one index off, test-epoch selection. '
                       'Rerun: 0.985 reproduced; validation-selected 0.945 vs floor 0.906 on its own negatives, '

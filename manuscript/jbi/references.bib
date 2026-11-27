@@ -599,10 +599,14 @@
   volume  = {23},
   number  = {1},
   doi     = {10.1186/s12915-025-02456-9},
-  annote  = {Literature-survey row: balanced positive/negative dataset, curation
-             method unclear; compares only against learned baselines (SVM, RF,
-             GraphDTA, DeepConvDTI, TransformerCPI, MolTrans, HyperAttDTI, DrugBAN,
-             CAT-DTI), no model-free baseline; test-edge removal unclear.}
+  annote  = {Literature-survey row: graph-free (drug molecular graph and protein
+             sequence), so test-edge removal does not apply; benchmark sets
+             (BioSNAP, BindingDB, Human, C. elegans, DrugBank) with their curators'
+             negatives, balanced, and 1--20x random negatives in the COVID-19 arm
+             only; compares only against learned baselines (SVM, RF, GraphDTA,
+             DeepConvDTI, TransformerCPI, MolTrans, HyperAttDTI, DrugBAN, CAT-DTI),
+             no model-free baseline. The code repository the paper links
+             (github.com/xa-123955/GPS-DTI) returned 404 on 2026-11-27.}
 }
 
 @article{zhang2025saegraphdti,
