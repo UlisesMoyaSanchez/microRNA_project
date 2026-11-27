@@ -240,11 +240,9 @@ evaluation methodology \sep negative sampling \sep heterogeneous graphs
 
 \section{Introduction}
 \label{sec:intro}
-Mapping the complex web of biomolecule-biomolecule interactions, particularly microRNA
-and drug targets, is essential for advancing modern network biology
-\cite{vidal2011interactome}. However,
-despite the biological complexity of these relationships, Graph Neural Network papers
-in this space report high performance \cite{tian2024mgcnss,jin2022nimgsa,
+Graph neural networks are now the default tool for predicting biomolecular associations,
+from microRNA targets and miRNA--disease links to drug--target interactions
+\cite{vidal2011interactome}, and papers in this space report high performance \cite{tian2024mgcnss,jin2022nimgsa,
 ahmad2026hybridgnn,yu2022hgdti,cao2024ngcn,zhang2024kmerpmtf,orro2026mirnadisease,
 li2025couplemda,zeng2025gonnmda,liu2024digamn,lu2024dgnmda,yu2022hlgnnmda,
 huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
@@ -259,9 +257,8 @@ gaps correspond to two protocol failure modes: popularity-biased negative sampli
 transductive edge leakage. The first gap is a reporting omission. It is the check that
 would expose the other two. Neither failure mode is novel. Both are already documented
 in the broader link-prediction and knowledge-graph literature, reviewed below. What is
-missing is the connection between that general literature and this subfield's own
-reporting practice. The general-ML literature already knows how to check for these
-failure modes, but this subfield's papers do not apply the check.
+missing is the connection between that literature and this subfield's reporting practice:
+the checks exist, but these papers do not apply them.
 
 This paper asks whether these high numbers are inflated by the evaluation protocol, rather
 than reflecting any one model or dataset. The survey of 21 papers shows what they leave
@@ -269,7 +266,9 @@ unreported. We then measure what that costs. We retrain one architecture under b
 protocols on six graphs (our own, which we built, and five taken from the surveyed
 papers), separate the two failure modes on each with model-free heuristics, and compare nine
 further cases against a model-free floor: two public link-prediction benchmarks, and seven
-of the surveyed papers, evaluated on their own datasets. Our own graph is one of the six.
+of the surveyed papers, evaluated on their own datasets. Where a surveyed paper releases
+code that runs, we rerun its own model, first as released and then with its protocol
+corrected; twelve do. Our own graph is one of the six.
 Because we built it, it is also the one on which we can dissect the mechanism in full.
 This paper makes five contributions.
 \begin{enumerate}
@@ -278,9 +277,12 @@ This paper makes five contributions.
 \item It explains where the inflation comes from. It separates the two failure modes, whose
 relative weight depends on the graph, and shows that candidate columns which can never be
 positive raise the model-free floor on their own.
-\item It measures the model-free floor on other papers' own data: seven surveyed papers and
-two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb}.
-\item On a proposed graph, it shows the effect follows the
+\item It measures the model-free floor on other papers' own data, for seven surveyed papers and
+two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb}, and on twelve surveyed papers' own
+models, rerun from their released code: eleven of the twelve codes hold a flaw their text does
+not describe, and once it is removed and negatives are matched, none clears its floor by more
+than 2.8 points.
+\item On our own graph, it shows the effect follows the
 protocol and not the model. It recurs across four trained models, a graph-free MLP
 included, and a cell-typing task survives the same audit.
 \item It proposes a minimum reporting standard with three requirements (a leak-free edge
