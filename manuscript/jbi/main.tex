@@ -272,7 +272,7 @@ code that runs, we rerun its own model, first as released and then with its prot
 corrected; twelve do (\textbf{E4}). We also ask why the floor is high on some graphs (\textbf{E6}). Our own graph
 is one of the six. Because we built it, it is also the one on which we can dissect the mechanism
 in full (\textbf{E7}) and test a task that is not link prediction (\textbf{E8}).
-This paper makes five contributions.
+This paper makes six contributions.
 \begin{enumerate}
 \item It quantifies the inflation on six graphs. The conventional protocol overstates AUROC by
 0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.61--0.63
@@ -282,10 +282,12 @@ relative weight depends on the graph, and shows that candidate columns which can
 positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
 \S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
 \item It measures the model-free floor on other papers' own data, for seven surveyed papers and
-two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb}, and on twelve surveyed papers' own
-models, rerun from their released code: eleven of the twelve codes hold a flaw their text does
-not describe, and once it is removed and negatives are matched, none clears its floor by more
-than 2.8 points (\S\ref{sec:generalization}--\ref{sec:ogb}).
+two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
+\item It reruns twelve surveyed papers' own models from their released code, first as released
+and then with the protocol corrected step by step. Eleven of the twelve codes hold a flaw their
+text does not describe, such as test edges left in the graph, kernels computed from the full
+matrix or an epoch chosen on the test set; once it is removed and negatives are matched, none
+clears its floor by more than 2.8 points (\S\ref{sec:own_code}).
 \item On our own graph, it shows the effect follows the
 protocol and not the model. It recurs across four trained models, a graph-free MLP
 included, and a cell-typing task survives the same audit (\S\ref{sec:mechanism},
