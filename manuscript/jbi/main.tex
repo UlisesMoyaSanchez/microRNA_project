@@ -598,7 +598,7 @@ We retrain this paper's architecture from scratch under both protocols on six gr
 (Figure~\ref{fig:cross_graph_collapse}, Table~\ref{tab:discrimination}). AUROC falls from
 0.879--0.992 under the conventional protocol to 0.612--0.633 once test edges are held out
 and negatives are degree-matched, an inflation of 0.263 to 0.380 on every graph. Six graphs
-that share no data, no node types and no size land in the same 0.022-wide band. Our own
+that differ in size, density and source, one of them with different node types, land in the same 0.022-wide band. Our own
 graph's $+0.359$ is inside that range, near its upper end: it is a member of the
 distribution, not an outlier. The trained arm is our architecture on their graphs, not each
 paper's own model, so the table is evidence about the protocol, not about their reported
@@ -659,8 +659,8 @@ is a number transferred from other papers, not measured on its own data.
 \subsection{The papers' own models, with their protocols corrected (E4)}
 \label{sec:own_code}
 E3 sets a published number against a floor; it cannot say what the paper's model does once its protocol is
-corrected. Twelve of the 21 surveyed papers release code that runs (\S\ref{sec:methods_own_code}), and
-Table~\ref{tab:own_code} reruns each: as released, with its leak removed, and against degree-matched negatives.
+corrected. Twelve of the 21 surveyed papers are rerun from their released code (\S\ref{sec:methods_own_code}), and
+Table~\ref{tab:own_code} gives each: as released, with its leak removed, and against degree-matched negatives.
 Three results follow. First, the released code reproduces or exceeds the published number in eleven of the
 twelve, within 0.5 points in seven; HMCDA's~\cite{liang2023hmcda} does not (0.832 against 0.9135), because its
 own early stopping keeps the first epoch in seven of ten runs. Second, eleven of the twelve codes hold a
@@ -682,7 +682,8 @@ MATLAB preprocessing is ported to Python, which by itself costs 3.4 points (\ref
 
 \subsection{The floor outside this literature (E5)}
 \label{sec:ogb}
-On OGB the
+E5 asks whether the floor behaves the same on benchmarks whose leaderboards already list
+model-free entries. On OGB the
 heuristics reproduce the leaderboards exactly and the floor is not uniform: on ogbl-ddi the
 best heuristic ranks 30th of 32~\cite{ogb2026leaderboard}, while on ogbl-ppa a zero-parameter formula ranks 14th of 27,
 essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy} (0.4933 vs.\
@@ -706,8 +707,8 @@ $\rho = +0.77$, $p = 0.07$), and our own graph is a counterexample, with 47.5\% 
 and a floor indistinguishable from the graphs with none. The direct evidence is a
 manipulation. Adding empty columns to the canonical HMDD~\cite{li2014hmdd} matrix, which has none, and nothing
 else, raises its model-free floor from $0.859 \pm 0.014$ to $0.982 \pm 0.006$. At 92.9\%
-empty columns, close to MEAHNE's 92.4\%, it reaches $0.979$, reproducing MEAHNE's outlying $0.9848$
-from a graph that shares none of its data.
+empty columns, close to MEAHNE's 92.4\%, it reaches $0.979$, reproducing the $0.9848$ that MEAHNE's own graph gives under the same
+negatives (Table~\ref{tab:protocol_grid}) from a graph that shares none of its data.
 
 \subsection{Sources of the inflation on our graph (E7)}
 \label{sec:mechanism}
@@ -1109,7 +1110,9 @@ code reads them as 1-based, so it scores shifted pairs (step~2). It reports the 
 It reproduces the paper's 0.9874 (0.985); fixing the indices, removing the test edges and recomputing the
 kernels cost 3.7 points together, choosing the epoch on validation 0.3 more, and the corrected model keeps 3.9 points over its floor on the
 negatives its own selector picks, the paper's contribution, but falls 1.9 under it against uniform ones and to
-0.522--0.531 with degree-matched negatives (Table~\ref{tab:mgcnss_rerun}).
+0.522--0.531 with degree-matched negatives (Table~\ref{tab:mgcnss_rerun}). Its authors report the same
+direction: applying their negative selection to the training set only, not to the test set, lowers its AUROC
+from 0.9874 to 0.9437.
 
 \input{tables/tableS13_mgcnss_rerun.tex}
 
