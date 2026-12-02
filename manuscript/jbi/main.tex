@@ -262,15 +262,16 @@ the checks exist, but these papers do not apply them.
 
 This paper asks whether these high numbers are inflated by the evaluation protocol, rather
 than reflecting any one model or dataset. The survey of 21 papers shows what they leave
-unreported. We then measure what that costs. We retrain one architecture under both
+unreported. We then measure what that costs in eight experiments, labelled E1--E8 and listed in
+Table~\ref{tab:experiments}. We retrain one architecture under both
 protocols on six graphs (our own, which we built, and five taken from the surveyed
-papers; E1), separate the two failure modes on each with model-free heuristics (E2), and compare nine
+papers; \textbf{E1}), separate the two failure modes on each with model-free heuristics (\textbf{E2}), and compare nine
 further cases against a model-free floor: seven of the surveyed papers, evaluated on their own
-datasets (E3), and two public link-prediction benchmarks (E5). Where a surveyed paper releases
+datasets (\textbf{E3}), and two public link-prediction benchmarks (\textbf{E5}). Where a surveyed paper releases
 code that runs, we rerun its own model, first as released and then with its protocol
-corrected; twelve do (E4). We also ask why the floor is high on some graphs (E6). Our own graph
+corrected; twelve do (\textbf{E4}). We also ask why the floor is high on some graphs (\textbf{E6}). Our own graph
 is one of the six. Because we built it, it is also the one on which we can dissect the mechanism
-in full (E7) and test a task that is not link prediction (E8).
+in full (\textbf{E7}) and test a task that is not link prediction (\textbf{E8}).
 This paper makes five contributions.
 \begin{enumerate}
 \item It quantifies the inflation on six graphs. The conventional protocol overstates AUROC by
