@@ -264,29 +264,30 @@ This paper asks whether these high numbers are inflated by the evaluation protoc
 than reflecting any one model or dataset. The survey of 21 papers shows what they leave
 unreported. We then measure what that costs. We retrain one architecture under both
 protocols on six graphs (our own, which we built, and five taken from the surveyed
-papers), separate the two failure modes on each with model-free heuristics, and compare nine
-further cases against a model-free floor: two public link-prediction benchmarks, and seven
-of the surveyed papers, evaluated on their own datasets. Where a surveyed paper releases
+papers; E1), separate the two failure modes on each with model-free heuristics (E2), and compare nine
+further cases against a model-free floor: seven of the surveyed papers, evaluated on their own
+datasets (E3), and two public link-prediction benchmarks (E5). Where a surveyed paper releases
 code that runs, we rerun its own model, first as released and then with its protocol
-corrected; twelve do. Our own graph is one of the six.
-Because we built it, it is also the one on which we can dissect the mechanism in full.
+corrected; twelve do (E4). We also ask why the floor is high on some graphs (E6). Our own graph
+is one of the six. Because we built it, it is also the one on which we can dissect the mechanism
+in full (E7) and test a task that is not link prediction (E8).
 This paper makes five contributions.
 \begin{enumerate}
 \item It quantifies the inflation on six graphs. The conventional protocol overstates AUROC by
 0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.61--0.63
-(E1, E2; \S\ref{sec:collapse_general}).
+(\S\ref{sec:collapse_general}).
 \item It explains where the inflation comes from. It separates the two failure modes, whose
 relative weight depends on the graph, and shows that candidate columns which can never be
-positive raise the model-free floor on their own (E2, E6, E7; \S\ref{sec:collapse_general},
+positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
 \S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
 \item It measures the model-free floor on other papers' own data, for seven surveyed papers and
 two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb}, and on twelve surveyed papers' own
 models, rerun from their released code: eleven of the twelve codes hold a flaw their text does
 not describe, and once it is removed and negatives are matched, none clears its floor by more
-than 2.8 points (E3--E5; \S\ref{sec:generalization}--\ref{sec:ogb}).
+than 2.8 points (\S\ref{sec:generalization}--\ref{sec:ogb}).
 \item On our own graph, it shows the effect follows the
 protocol and not the model. It recurs across four trained models, a graph-free MLP
-included, and a cell-typing task survives the same audit (E7, E8; \S\ref{sec:mechanism},
+included, and a cell-typing task survives the same audit (\S\ref{sec:mechanism},
 \S\ref{sec:celltype}).
 \item It proposes a minimum reporting standard with three requirements (a leak-free edge
 split, matched negative sampling, and a model-free baseline with its margin stated;
