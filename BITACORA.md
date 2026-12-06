@@ -2346,3 +2346,24 @@ entrada. (2) El dato de MGCNSS 0.9874 → 0.9437 (sus autores, selección de neg
 salió de §2.2 y ya no está en el manuscrito; propuesto llevarlo al Apéndice B. (3) Revisar Discusión y lo que
 sigue. (4) Highlights sin E4. (5) Apéndice B en orden histórico, la Tabla 10 va por dominio. (6) Al volver la
 DGX: SaeGraphDTI, DTI-MHAPR; luego ModulePred; actualizar la frase provisional de Métodos.
+
+## 2026-12-05 — DGX con nuevas reglas; SaeGraphDTI y DTI-MHAPR en marcha
+
+Acceso solo por `ssh login` (nodo usrvs); todo por SLURM. dgx_large es solo de administración. Nuestra cuenta:
+dgx_small --qos=singlegpu (1 a100train por job, 32 CPU, 3 días; las 2 a100train las ocupa otro usuario →
+QOSGrpGRES), --qos=cpu (64 CPU, 3 días, 2 jobs por usuario), --qos=interactivo (1g.20gb, solo srun --pty, 8 h).
+El nodo ya tiene MIG (1g.10gb, 1g.20gb, 2g.20gb, 3g.40gb, 4g.40gb) pero esos slices son de la QOS servicio;
+pedir al administrador acceso sbatch a un slice (p. ej. 3g.40gb) o más jobs en la QOS cpu. Ya no existe
+/shared/apps/.../conda.sh: los scripts nuevos llaman al Python de cada entorno por ruta.
+
+SaeGraphDTI: venv saegraph_py310 (torch 2.1.2 cu121, PyG 2.4.0, selfies); analysis/saegraphdti_rerun.py (prep y
+report, mirna_ms) + saegraphdti_rerun_run.py; training/slurm_saegraphdti_rerun.sh (faa1e7e). Pasos: released,
+pairsplit, foldsim, validation (+ emparejados). Smoke 6273 OK (IC: released piso input_echo 0.849; pairsplit
+0.794 Adamic–Adar; emparejados con piso alto ~0.87–0.88, revisar). Corrida completa: 6274 (IC, E, cpu),
+6275 (GPCR, cpu), 6276 (DAVIS, GPU, en cola; 10,000 épocas no caben en CPU).
+
+DTI-MHAPR: venv mhapr_py310 (torch 1.13.1 cu117, PyG 2.4.0); datos .rar extraídos localmente y copiados a
+external_code/MHAPR-DTI/data_{DC,FSL}; analysis/mhapr_rerun.py + training/slurm_mhapr_rerun.sh (6ceca95), QOS cpu.
+Pasos: released, leakfree, validation (+ emparejados). 500 épocas (main.py trae 2), RF con semilla. Smoke 6277 en
+cola (QOSMaxJobsPerUserLimit). Limpieza: JSON duplicados borrados en la DGX (md5 iguales).
+Siguiente: al terminar, reportar, nota del bib + ‡ de ambos, filas 13–14 de E4; luego Discusión del manuscrito.
