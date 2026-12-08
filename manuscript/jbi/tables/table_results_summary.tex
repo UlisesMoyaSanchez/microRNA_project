@@ -11,7 +11,7 @@
 E1 & AUROC falls from 0.879--0.992 to 0.612--0.633 on all six graphs, a loss of 0.26--0.38 on each & \S\ref{sec:collapse_general} \\
 E2 & The model-free heuristics inflate by 0.34--0.46; negative sampling carries 0.30--0.45 and the split 0.01--0.02 on the five surveyed graphs, partly label noise & \S\ref{sec:collapse_general}, \S\ref{sec:limitations} \\
 E3 & Trained models beat the model-free floor by 2.5 points per paper, from $-7.0$ to $+3.2$ & \S\ref{sec:generalization} \\
-E4 & Rerun with their own code, twelve papers' models fall from 0.83--1.00 to 0.50--0.75 once leaks are removed and negatives matched, none more than 2.8 points above its floor; eleven of the twelve codes hold a flaw their text does not describe & \S\ref{sec:own_code} \\
+E4 & Rerun with their own code, fourteen papers' models fall from 0.78--1.00 to 0.50--0.90 once leaks are removed and negatives matched, none more than 3.0 points above its floor on unknown pairs; thirteen of the fourteen codes hold a flaw their text does not describe & \S\ref{sec:own_code} \\
 E5 & The heuristics reproduce the leaderboards: 30th of 32 on ogbl-ddi, 14th of 27 on ogbl-ppa~\cite{ogb2026leaderboard} & \S\ref{sec:ogb} \\
 E6 & Empty candidate columns alone raise the floor from 0.859 to 0.982 & \S\ref{sec:dead_columns} \\
 E7 & On our graph the transformer falls from 0.9867 to 0.6276, and four trained models inflate by 0.24--0.31, a graph-free MLP included & \S\ref{sec:mechanism} \\
