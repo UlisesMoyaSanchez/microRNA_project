@@ -813,7 +813,9 @@ gap persists, so reporting a baseline does not by itself raise the bar. A headli
 floor is hard to read as evidence of learning. Where a paper releases its code, the gap can be measured on
 its own model: of the fourteen we reran, thirteen hold a flaw their text does not describe, and
 with degree-matched negatives none clears its floor by more than 3.0 points on unknown pairs
-(Section~\ref{sec:own_code}).
+(Section~\ref{sec:own_code}). Reading the texts does not substitute for running the code: of those fourteen,
+six describe a clean split and seven leave it unclear, yet thirteen hold a flaw, and
+SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very inflation its own code produces.
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
@@ -834,7 +836,7 @@ paper measures. The criterion we fixed in advance (within two standard deviation
 failed on two graphs, DiGAMN and CoupleMDA, because it compared a four-split mean with a single-split
 spread; we replaced it with the Welch comparison after seeing the failure. These results show that the
 implementation reproduces our audit scripts. They do not show that its thresholds are right or that it finds
-leakage beyond exact edges, no model was trained, so the margin check was exercised only as a floor
+leakage beyond exact edges; no model was trained, so the margin check was exercised only as a floor
 computation, and the empty-column check is not independently validated. An independent stress test with
 synthetic cases built to break the tool found no leaked set reported as clean once the encoder's edges were
 supplied; the false alarms it found on small test sets, and the zero exit status of an unchecked leakage
@@ -876,14 +878,22 @@ reconstructed from the paper's matrix and stated negative ratio; it shows that t
 a trained model on those graphs, not that those papers' figures are inflated by that amount; a paper's own
 figure we measured only for these fourteen, NIMGSA's only approximately, since part of its similarity
 input could not be rebuilt without the held-out miRNAs, HybridGNN's on released data that differ from
-the dataset its paper describes, and HGDTI's with a model module rebuilt from bytecode, since only a compiled
-one is released; NGCN's released model omits the graph convolution its paper describes, and kmerPMTF's spectral layer is run with the $K=2$ of its README rather than the $K=1$ of its text and code default (Table~\ref{tab:kmerpmtf_rerun} gives both), so in both what is measured is the released code. (v) The survey that
+the dataset its paper describes, HGDTI's with a model module rebuilt from bytecode, since only a compiled
+one is released, and HiGLDP's with its MATLAB preprocessing ported to Python, which by itself costs 3.4
+points. Three more reruns follow the released code where it departs from the paper: NGCN's released model omits
+the graph convolution its paper describes, kmerPMTF's spectral layer is run with the $K=2$ of its README rather
+than the $K=1$ of its text and code default (Table~\ref{tab:kmerpmtf_rerun} gives both), and DTI-MHAPR is run
+for the 500 epochs its text states rather than the two its \texttt{main.py} sets, so what is measured in each is
+one of the two the paper offers. (v) The survey that
 motivates the study is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not
 itself a result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not
 lift the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
 recorded, and they concentrate on popular columns, which is where degree-matched negatives are drawn. The
 corrected protocol is therefore biased downward, and part of what we attribute to negative sampling is label
-noise. We measured how much on the canonical HMDD matrix, the one graph whose source release (HMDD v2.0) has a
+noise. SaeGraphDTI's Davis benchmark is the one case where this does not apply, and it shows what the
+difference is worth: its matrix is fully labelled, so its matched negatives are measured non-binding pairs, and
+it is the only corrected model that keeps a wide margin over its floor, 12.3 to 13.0 points
+(Section~\ref{sec:own_code}). We measured how much on the canonical HMDD matrix, the one graph whose source release (HMDD v2.0) has a
 later one (v3.2) that its names can be matched against: v3.2 records 25\% of its degree-matched negatives as
 associations, against 10\% of its uniform ones (21 seeds, on the 201 of 380 diseases whose names match).
 Dropping those negatives lowers the heuristics' held-out drop from uniform to degree-matched negatives
