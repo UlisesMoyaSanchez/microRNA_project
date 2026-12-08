@@ -1131,6 +1131,47 @@ pairs (Table~\ref{tab:higldp_rerun}).
 
 \input{tables/tableS14_higldp_rerun.tex}
 
+SaeGraphDTI's code (github.com/SaltySugar-404/SaeGraphDTI, commit \texttt{7c46710}) carries no licence. Its paper
+builds the drug--drug and target--target networks from a subset of the interactions, ``since including all
+interaction pairs \ldots could result in the model's performance being artificially inflated''; its
+\texttt{utils.py} computes that topological similarity from \texttt{interactions.csv}, every labelled interaction
+of the dataset, so both networks carry every test positive. Its \texttt{main.py} also adds each pair in both
+directions \emph{before} shuffling and splitting into five folds, so about 80\% of the test positives (80.6\% on
+E, 79.4\% on GPCR, 79.1\% on IC, 80.4\% on Davis) are, reversed, both edges of the graph it propagates over and
+training labels, under a dot-product decoder. The benchmark files carry 286 (E), 811 (GPCR) and 210 (IC) pairs
+labelled both positive and negative, and the shipped configurations are those with the best mean test F1.
+\texttt{analysis/saegraphdti\_rerun\_run.py} runs its model and training loop unmodified on three seeds of its
+five folds, with the shipped configuration and the last epoch, as released. It reproduces or exceeds all four
+published numbers, but as released the floor is above the model on two of them (0.794 against 0.776 on GPCR,
+0.979 against 0.949 on Davis). Splitting the folds on unordered pairs costs 1.8 to 3.4 points, rebuilding the two
+similarity networks from each fold's training interactions 1.6 to 7.2 more, and choosing the epoch on a
+validation split 0.4 to 2.4. What remains clears its floor on all four benchmarks, by 3.3 to 5.5 points, the
+widest margins of E4, and with degree-matched negatives it keeps 1.0 to 3.0 points on E, GPCR and IC
+(Table~\ref{tab:saegraphdti_rerun}). Davis is not comparable with the rest: its matrix is fully labelled, so its
+matched negatives are drawn among its \emph{measured} non-binding pairs rather than among unknown ones, and the
+12.3 to 13.0 points it keeps there are a margin over measured non-binding, not over unknown pairs.
+
+\input{tables/tableS15_saegraphdti_rerun.tex}
+
+DTI-MHAPR's code (github.com/Yang06092/MHAPR-DTI, commit \texttt{e595e9b}, MIT) runs a heterogeneous graph
+attention network over the interaction graph, concatenates its per-layer node embeddings, reduces them by PCA and
+feeds each pair to a random forest, whose test AUROC is the reported number. Its \texttt{get\_data()} builds that
+graph from every positive of \texttt{d\_t.csv}, so the test pairs are message-passing edges, and the similarity
+files it loads as node features, \texttt{d\_gs.csv} and \texttt{t\_gs.csv}, are exactly the Gaussian
+interaction-profile kernels of the full matrix (largest difference $10^{-16}$ on both datasets). Its negatives are
+drawn by \texttt{torch.randint} over all zero cells, with replacement, one per positive, which leaves them at mean
+degrees 2.7 and 1.3 against 7.6 and 15.8 for the positives on DC; its text states only the 1:1 ratio. The
+embeddings handed to the forest are saved at the epoch with the best \emph{test} AUROC, and the forest is then
+scored on that same fold. Its released \texttt{main.py} sets two epochs where the text says 500; the rerun uses
+500, and \texttt{analysis/mhapr\_rerun.py} runs its model and pipeline unmodified on three seeds of five folds. It
+reproduces both published numbers (0.9949 against 0.9950 on DC, 0.9940 against 0.9890 on FSL), but as released the
+floor is 1.000 on both: the graph and the kernels hand the test positives back. Rebuilding both from each fold's
+training positives costs 11.1 points on DC and 10.5 on FSL, and choosing the epoch on a validation split 0.8 and
+0.7 more, which leaves DC 0.4 points under its floor and FSL 1.8 over it; with degree-matched negatives both fall
+6.1 to 8.2 points under theirs (Table~\ref{tab:mhapr_rerun}).
+
+\input{tables/tableS16_mhapr_rerun.tex}
+
 \section{\texttt{protocheck} on seven published evaluations}
 \label{app:protocheck_cases}
 \setcounter{table}{0}
