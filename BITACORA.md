@@ -2422,3 +2422,12 @@ PDF compila sin errores (58 pp).
    B.7, B.8, B.12, protocheck C) y párrafo cerca de la línea 345 de main.tex.
 4. Seguir la revisión del manuscrito con la Discusión.
 5. Opcional: que los jobs SLURM fallen visiblemente si Python falla (los grep ocultan el error).
+
+## 2026-12-08 — SaeGraphDTI Davis terminado (job 6281, 5 h 21 min)
+
+results/comparison/saegraphdti_rerun.json ahora trae los 4 conjuntos (3 semillas × 5 folds). Davis: como liberado
+0.949 (piso 0.979, fuga), pairsplit 0.918, foldsim 0.902, validación 0.898 (piso 0.858, +4.0), emparejados
+0.764 / 0.746 (pisos 0.634 / 0.623, +12–13). Ojo: en Davis los negativos emparejados se sacan de sus negativos
+MEDIDOS (la matriz está completa), no de pares desconocidos; el margen grande es contra no-unión medida y debe
+decirse así en el texto. SaeGraphDTI queda como el artículo con margen más claro de E4.
+Siguiente: integrar SaeGraphDTI y DTI-MHAPR en E4 (lista de pendientes de 2026-12-07 noche).
