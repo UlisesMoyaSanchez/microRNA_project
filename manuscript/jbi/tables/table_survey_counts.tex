@@ -2,7 +2,7 @@
 \caption{What the 21 surveyed papers' methods sections say, after two raters' adjudication. Not applicable: two drug--target models (GPS-DTI~\cite{xiong2025gpsdti}, iNGNN-DTI~\cite{sun2024ingnndti}) encode drug and protein separately and never propagate over an association graph. A stated criterion: MGCNSS~\cite{tian2024mgcnss} and HGDTI~\cite{yu2022hgdti} select negatives by a score of their own; the 16 others draw them from unlabeled pairs, uniformly or all of them. A reported model-free baseline is always one more competitor in a comparison table, never a floor with its margin stated. The coding of each paper, with the passage it rests on, is in \texttt{results/literature\_survey\_final.tsv}; what each released code does is E4 (Table~\ref{tab:own_code}).}
 \label{tab:literature_survey}
 \footnotesize
-\begin{tabular}{lcccc}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.7cm}>{\centering\arraybackslash}p{0.7cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{1.5cm}}
 \hline
 Question, as the text answers it & Yes & No & Unclear or not described & Not applicable \\
 \hline
@@ -10,5 +10,5 @@ Held-out edges removed from the encoder's input & 6 & 1 & 12 & 2 \\
 Negatives drawn by a stated criterion other than uniform & 2 & 16 & 3 & -- \\
 Model-free baseline reported & 6 & 15 & -- & -- \\
 \hline
-\end{tabular}
+\end{tabularx}
 \end{table}
