@@ -126,7 +126,7 @@ Biomedical Interaction Graphs}
 
 \textbf{Methods:} We compared a conventional protocol (edges seen during message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five from published papers) and scored four model-free heuristics (parameter-free topology scores) on ten cases: those graphs, two Open Graph Benchmark (OGB) datasets and seven papers from a 21-paper survey. We also added empty candidate columns to a matrix that had none, compared four trained models and a cell-typing task on our graph, and validated the tool, protocheck, on 80 audits with known ground truth.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five published graphs, a sixth or more of it label noise on the one graph we could check; on ours the two failures compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, and the heuristic won on the sparsest graph; rerun with their own code, twelve papers' models fell from 0.83--1.00 to 0.50--0.75, at most 2.8 points above the floor. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five published graphs, a sixth or more of it label noise on the one graph we could check; on ours the two failures compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, and the heuristic won on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a minimum reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -270,7 +270,7 @@ papers; \textbf{E1}), separate the two failure modes on each with model-free heu
 further cases against a model-free floor: seven of the surveyed papers, evaluated on their own
 datasets (\textbf{E3}), and two public link-prediction benchmarks (\textbf{E5}). Where a surveyed paper releases
 code that runs, we rerun its own model, first as released and then with its protocol
-corrected; twelve do (\textbf{E4}). We also ask why the floor is high on some graphs (\textbf{E6}). Our own graph
+corrected; fourteen do (\textbf{E4}). We also ask why the floor is high on some graphs (\textbf{E6}). Our own graph
 is one of the six. Because we built it, it is also the one on which we can dissect the mechanism
 in full (\textbf{E7}) and test a task that is not link prediction (\textbf{E8}).
 This paper makes six contributions.
@@ -284,11 +284,12 @@ positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
 \S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
 \item It measures the model-free floor on other papers' own data, for seven surveyed papers and
 two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
-\item It reruns twelve surveyed papers' own models from their released code, first as released
-and then with the protocol corrected step by step. Eleven of the twelve codes hold a flaw their
+\item It reruns fourteen surveyed papers' own models from their released code, first as released
+and then with the protocol corrected step by step. Thirteen of the fourteen codes hold a flaw their
 text does not describe, such as test edges left in the graph, kernels computed from the full
-matrix or an epoch chosen on the test set; once it is removed and negatives are matched, none
-clears its floor by more than 2.8 points (\S\ref{sec:own_code}).
+matrix or an epoch chosen on the test set; once it is removed and negatives are matched, only one
+clears its floor by more than 3.0 points, and only on a fully labelled benchmark whose matched
+negatives are measured non-binding pairs rather than unknown ones (\S\ref{sec:own_code}).
 \item On our own graph, it shows the effect follows the
 protocol and not the model. It recurs across four trained models, a graph-free MLP
 included, and a cell-typing task survives the same audit (\S\ref{sec:mechanism},
@@ -528,7 +529,7 @@ inflation is a property of the protocol rather than of any single graph or model
 measured rather than assumed; our own graph (\S\ref{sec:data}) is one case among them, not
 the case they are built around. E1--E3 and E5 cover ten cases (our graph, seven surveyed
 papers and two OGB benchmarks) on eight distinct graphs, because three of the papers
-share one matrix; E4 reruns twelve surveyed papers' own code. E6 asks what separates the graphs, and E7 and E8 use the one graph whose
+share one matrix; E4 reruns fourteen surveyed papers' own code. E6 asks what separates the graphs, and E7 and E8 use the one graph whose
 construction and training we control: E7 asks why the inflation arises, and E8 asks whether the
 audit also deflates a different task on that graph, cell typing, which is not link prediction.
 
@@ -540,8 +541,9 @@ preprocessing ported line by line); the model and the training loop are imported
 with the reason stated, when it releases no code (Orro~\cite{orro2026mirnadisease}, DGNMDA~\cite{lu2024dgnmda}),
 when its code link is empty or broken (GONNMDA~\cite{zeng2025gonnmda}, GPS-DTI~\cite{xiong2025gpsdti}), or when the code needs
 inputs it does not release (MEAHNE's~\cite{huang2022meahne} metapath lists and splits, iNGNN-DTI's~\cite{sun2024ingnndti} splits and
-contact maps). Twelve papers qualify; the code of two more (SaeGraphDTI~\cite{zhang2025saegraphdti}, DTI-MHAPR~\cite{yang2025dtimhapr})
-runs but is not rerun in this version, and ModulePred's~\cite{jia2024modulepred} has not been audited. Each rerun follows the same
+contact maps). Fourteen papers qualify. ModulePred's~\cite{jia2024modulepred} code releases only a case-study
+script that trains on every association: the cross-validation folds its functions read, and the negative counts
+that script needs, are not released, so it is excluded under the second rule. Each rerun follows the same
 steps: the code as released; each leak the code holds removed in turn (test edges or test-derived kernels
 recomputed from the training pairs only); the epoch chosen on a validation split cut from the training pairs
 where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
@@ -596,7 +598,7 @@ that differ in size, density and source, one of them with different node types, 
 graph's $+0.359$ is inside that range, near its upper end: it is a member of the
 distribution, not an outlier. The trained arm is our architecture on their graphs, not each
 paper's own model, so the table is evidence about the protocol, not about their reported
-numbers (Discussion); twelve papers' own models are rerun in E4 (Section~\ref{sec:own_code}).
+numbers (Discussion); fourteen papers' own models are rerun in E4 (Section~\ref{sec:own_code}).
 
 \begin{figure}[h!]
 \includegraphics[width=\textwidth]{../../results/figures/manuscript/fig4_cross_graph_collapse.pdf}
@@ -653,22 +655,31 @@ is a number transferred from other papers, not measured on its own data.
 \subsection{The papers' own models, with their protocols corrected (E4)}
 \label{sec:own_code}
 E3 sets a published number against a floor; it cannot say what the paper's model does once its protocol is
-corrected. Twelve of the 21 surveyed papers are rerun from their released code (\S\ref{sec:methods_own_code}), and
+corrected. Fourteen of the 21 surveyed papers are rerun from their released code (\S\ref{sec:methods_own_code}), and
 Table~\ref{tab:own_code} gives each: as released, with its leak removed, and against degree-matched negatives.
-Three results follow. First, the released code reproduces or exceeds the published number in eleven of the
-twelve, within 0.5 points in seven; HMCDA's~\cite{liang2023hmcda} does not (0.832 against 0.9135), because its
-own early stopping keeps the first epoch in seven of ten runs. Second, eleven of the twelve codes hold a
+Three results follow. First, the released code reproduces or exceeds the published number in thirteen of the
+fourteen, within 0.5 points in eight; HMCDA's~\cite{liang2023hmcda} does not (0.832 against 0.9135), because its
+own early stopping keeps the first epoch in seven of ten runs. Second, thirteen of the fourteen codes hold a
 flaw their text does not describe (a leak, an epoch chosen on the test set, or, in HLGNN-MDA, negatives
 oriented differently from the positives); NGCN's~\cite{cao2024ngcn} alone is clean. The texts give no warning of this:
-read from them alone, five of the twelve papers describe a clean split, six leave it unclear and only MGCNSS's
-shows a leak. Removing it costs 8 to 46 points where the evaluation graph or the features carry the test positives
-(NIMGSA, HGDTI, kmerPMTF, HiGLDP) and 18.5 where HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order
-of the pair's two nodes, which its sampler sets differently for positives and negatives. Once corrected, four models fall under
-their floor, four sit within a point of it, and four clear it by 1.2 to 3.9 points; the widest margin,
-MGCNSS's~\cite{tian2024mgcnss}, is measured on the negatives its own selector picks, and against uniform ones it
-falls 1.9 points under its floor. Third, with degree-matched negatives ten of the twelve end under or within a
-point of their floor, and the other two clear it by at most 2.8 points (NGCN with ten negatives per positive,
-HMCDA on one side). Measured on the papers' own models, then, what survives the correction is at most a few
+read from them alone, six of the fourteen papers describe a clean split, seven leave it unclear and only MGCNSS's
+shows a leak. SaeGraphDTI's~\cite{zhang2025saegraphdti} is the plainest contradiction: its text builds the
+similarity networks from a subset of the interactions ``since including all interaction pairs \ldots could result
+in the model's performance being artificially inflated'', and its code builds them from all of them.
+Removing the leak costs 8 to 46 points where the evaluation graph or the features carry the test positives
+(NIMGSA, HGDTI, kmerPMTF, HiGLDP, DTI-MHAPR), 4.7 to 9.3 where SaeGraphDTI's folds split the two directions of a
+pair, and 18.5 where HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order
+of the pair's two nodes, which its sampler sets differently for positives and negatives. Once corrected, three
+models fall more than a point under their floor, five sit within a point of it either way, five clear it by 1.2 to
+5.5 points, and DTI-MHAPR~\cite{yang2025dtimhapr} straddles its two benchmarks (0.4 under on DC, 1.8 over on FSL).
+The widest margins are SaeGraphDTI's, 3.3 to 5.5 points on its four benchmarks; the next, MGCNSS's~\cite{tian2024mgcnss}
+3.9, is measured on the negatives its own selector picks, and against uniform ones it
+falls 1.9 points under its floor. Third, with degree-matched negatives twelve of the fourteen end under or within a
+point of their floor, and the other two clear it by at most 3.0 points (SaeGraphDTI on E, GPCR and IC; NGCN with
+ten negatives per positive). SaeGraphDTI's Davis benchmark is the one place where a corrected model keeps a wide
+margin, 12.3 to 13.0 points, and it is not comparable with the rest: that matrix is fully labelled, so its matched
+negatives are measured non-binding pairs rather than unknown ones (\ref{app:nimgsa}).
+Measured on the papers' own models, then, what survives the correction is at most a few
 points above what popularity gives for free. Four figures are
 approximate: NIMGSA's functional similarity could not be rebuilt without the held-out rows, HybridGNN's released
 data differ from the dataset its paper describes, HGDTI's model module is rebuilt from bytecode, and HiGLDP's
@@ -796,8 +807,9 @@ beat the floor by 2.5 points on average, from 7.0 points above it (MGCNSS~\cite{
 ogbl-ppa a zero-parameter formula ranks 14th of 27, tied with BUDDY~\cite{chamberlain2023buddy}. OGB's leaderboards already list such heuristics~\cite{ogb2026leaderboard}, and the
 gap persists, so reporting a baseline does not by itself raise the bar. A headline within a few points of the
 floor is hard to read as evidence of learning. Where a paper releases its code, the gap can be measured on
-its own model: of the twelve we reran, eleven hold a flaw their text does not describe, and
-with degree-matched negatives none clears its floor by more than 2.8 points (Section~\ref{sec:own_code}).
+its own model: of the fourteen we reran, thirteen hold a flaw their text does not describe, and
+with degree-matched negatives none clears its floor by more than 3.0 points on unknown pairs
+(Section~\ref{sec:own_code}).
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
@@ -854,11 +866,11 @@ PageRank \cite{liben2007link}) may sit higher, so the 3.6-point margin is an upp
 (iii) None of the four trained models encodes pairwise structure as SEAL \cite{zhang2018seal}, NBFNet
 \cite{zhu2021nbfnet} or BUDDY \cite{chamberlain2023buddy} do, so 3.6 points is not a ceiling for trained models,
 and whether a structure-aware architecture closes it is open. (iv) The six-graph experiment retrains our
-architecture on each paper's graph, not each paper's model (the twelve papers of E4 are the
+architecture on each paper's graph, not each paper's model (the fourteen papers of E4 are the
 exceptions, Section~\ref{sec:own_code}), and six of the seven audited protocols are
 reconstructed from the paper's matrix and stated negative ratio; it shows that the conventional protocol inflates
 a trained model on those graphs, not that those papers' figures are inflated by that amount; a paper's own
-figure we measured only for these twelve, NIMGSA's only approximately, since part of its similarity
+figure we measured only for these fourteen, NIMGSA's only approximately, since part of its similarity
 input could not be rebuilt without the held-out miRNAs, HybridGNN's on released data that differ from
 the dataset its paper describes, and HGDTI's with a model module rebuilt from bytecode, since only a compiled
 one is released; NGCN's released model omits the graph convolution its paper describes, and kmerPMTF's spectral layer is run with the $K=2$ of its README rather than the $K=1$ of its text and code default (Table~\ref{tab:kmerpmtf_rerun} gives both), so in both what is measured is the released code. (v) The survey that
@@ -885,9 +897,9 @@ biomedical interaction graphs. Correcting both conventions drops every one into 
 one dataset. The two failures compound on our graph, negative sampling carries most of the loss on the five
 surveyed graphs, part of it label noise, and candidate columns that can never be positive raise the model-free floor on their own.
 Against the surveyed papers' own numbers, trained models beat that floor by 2.5 points on average and the
-heuristic wins outright on MEAHNE's graph; rerun with their own released code, twelve papers' models fall from
-0.83--1.00 to 0.50--0.75 once their leaks are removed and negatives are matched, none more than 2.8 points
-above its floor, and eleven of the twelve codes hold a flaw their text does not describe; on OGB the heuristic ranks 30th of 32 on ogbl-ddi and 14th of 27 on ogbl-ppa.
+heuristic wins outright on MEAHNE's graph; rerun with their own released code, fourteen papers' models fall from
+0.78--1.00 to 0.50--0.90 once their leaks are removed and negatives are matched, none more than 3.0 points
+above its floor on unknown pairs, and thirteen of the fourteen codes hold a flaw their text does not describe; on OGB the heuristic ranks 30th of 32 on ogbl-ddi and 14th of 27 on ogbl-ppa.
 On our graph the inflation recurs across four trained models, a graph-free MLP included, and
 cell typing survives the same audit by 32 points, so the effect follows the evaluation protocol, not the model.
 Under the corrected protocol our model exceeds its model-free floor by 3.6 points.
