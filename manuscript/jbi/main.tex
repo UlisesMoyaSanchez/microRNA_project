@@ -318,8 +318,7 @@ aiyappa2024implicit}, and has been documented specifically in network biology
 \cite{yilmaz2025biasaware}, the domain this paper's graph is drawn from. Its likely
 historical root is recommender-systems evaluation practice, where sampling a small set
 of negatives per positive was adopted for computational convenience and only later
-shown to distort ranking metrics \cite{krichene2020sampled}. Table~\ref{tab:known_pitfalls}
-summarizes the precedents. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too, and its prevalence in this subfield is measured in the survey of \S\ref{sec:data}.
+shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured in the survey of \S\ref{sec:data}.
 
 \begin{figure}[h!]
 \centering
@@ -375,7 +374,6 @@ a degree-matched negative roughly ties (exactly only when degrees, not just degr
 \label{fig:neg_sampling_mechanism}
 \end{figure}
 
-\input{tables/table_known_pitfalls.tex}
 
 
 \section{Data and methods}
@@ -781,7 +779,7 @@ discriminating rather than indiscriminate.
 Collapsing to chance the moment gene in-degree is closed off (Table~\ref{tab:model_free_baselines}) is the
 signature of shortcut learning \cite{geirhos2020shortcut}, not of a harder evaluation. What we have not found
 named in the literature is the interaction between the two failures: prior work studies transductive edge leakage
-or popularity-biased negative sampling in isolation (Section~\ref{sec:related}, Table~\ref{tab:known_pitfalls}),
+or popularity-biased negative sampling in isolation (Section~\ref{sec:related}),
 but on our graph they are super-additive (Figure~\ref{fig:protocol_grid}), so auditing for one and not the other
 can still miss an inflated headline. We call this \emph{compounded evaluation inflation}. Empty candidate
 columns act through the second failure: under uniform negatives they supply negatives that any degree-aware
