@@ -60,7 +60,7 @@ def run(repo: Path, ds: str, seed: int, step: str, work: Path, epochs: int) -> N
     from sklearn import ensemble
     from sklearn.model_selection import KFold
     sys.path.insert(0, str(repo / "src"))
-    sys.path.insert(0, str(ROOT))
+    sys.path.append(str(ROOT))                      # after their src: this repo also has a models/ package
     from utils import get_data, get_Hdata          # their data builder
     from models.feature_extraction import HAN      # their model
     from GIP_kernel import GIP_kernel              # their kernel

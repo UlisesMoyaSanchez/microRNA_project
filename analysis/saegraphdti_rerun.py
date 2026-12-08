@@ -71,7 +71,9 @@ def prep(repo: Path, work: Path, ds: str, seed: int) -> None:
     fold = gfold[grp]
     gval = rng.random(len(uniq)) < 1 / 8
     val = gval[grp]
-    labelled = np.r_[pos, neg]                            # matched negatives avoid every labelled pair
+    labelled = np.r_[pos, neg]                            # matched negatives avoid every labelled pair,
+    if len(np.unique(labelled, axis=0)) >= nd * nt:       # unless every pair is labelled (Davis): then they are
+        labelled = pos                                    # drawn among its measured negatives
     T = lambda x: torch.from_numpy(np.ascontiguousarray(x.T)).long()  # noqa: E731
     g = torch.Generator().manual_seed(1000 + seed)
     extra = {}
