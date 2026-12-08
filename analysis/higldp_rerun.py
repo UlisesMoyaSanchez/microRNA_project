@@ -108,7 +108,7 @@ def aucs(scores, ypos, yneg):
     return np.array([roc_auc_score(y, np.r_[s[ypos], s[yneg]]) for s in scores])
 
 
-def report(repo: Path, work: Path, smoke: bool) -> None:
+def report(repo: Path, work: Path, smoke: bool, tag: str = "") -> None:
     index, labels = load(repo)
     allpos = index[labels == 1][:, 1:]
     res = {"meta": {"folds": FOLDS, "steps": STEPS}, "runs": []}
@@ -176,7 +176,7 @@ def report(repo: Path, work: Path, smoke: bool) -> None:
             summ[k] = {"auc": mm([r["auc"] for r in rs]), "floor": mm([r["audit"]["floor"] for r in rs])}
     res["summary"] = summ
     print(json.dumps(summ, indent=1))
-    path = ROOT / f"results/comparison/higldp_rerun{'_smoke' if smoke else ''}.json"
+    path = ROOT / f"results/comparison/higldp_rerun{tag}{'_smoke' if smoke else ''}.json"
     path.write_text(json.dumps(res, indent=2, default=float))
     print("Wrote", path)
 
@@ -188,8 +188,9 @@ if __name__ == "__main__":
     ap.add_argument("--prep", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
     if a.prep:
         prep(a.repo, a.work)
     if a.report:
-        report(a.repo, a.work, a.smoke)
+        report(a.repo, a.work, a.smoke, a.tag)
