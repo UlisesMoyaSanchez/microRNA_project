@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
 \caption{The reporting standard and the \texttt{protocheck} check that verifies each requirement. The first two requirements prevent two independent protocol failures; the third is a reporting requirement.}
 \label{tab:correct_protocol}
-\small
-\begin{tabular}{p{3.1cm}p{4.7cm}p{5.4cm}}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\hsize=0.70\hsize}L>{\hsize=1.07\hsize}L>{\hsize=1.23\hsize}L}
 \hline
 Requirement & Problem it prevents & What \texttt{protocheck} checks \\
 \hline
@@ -19,5 +19,5 @@ trivial shortcut (e.g.\ popularity) is indistinguishable from one that learned t
 task (Table~\ref{tab:model_free_baselines}). & \texttt{model\_free\_baseline}:
 computes the four-heuristic floor and, given the model's AUROC, the margin over it. \\
 \hline
-\end{tabular}
+\end{tabularx}
 \end{table}

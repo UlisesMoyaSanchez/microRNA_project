@@ -51,6 +51,9 @@
 \usepackage{lineno}
 \usepackage{array}
 \usepackage{tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
 \usepackage{placeins}
 \usepackage{amsmath}
 \usepackage{graphicx}
@@ -324,6 +327,7 @@ shown to distort ranking metrics \cite{krichene2020sampled}. The third element o
 
 \begin{figure}[h!]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[every node/.style={font=\scriptsize}]
 \node[font=\small, align=center] at (1.5,3.3) {\textbf{Leaky: target edge visible}\\(``edges seen'')};
 \node[draw, circle, fill=blue!10, minimum size=0.75cm] (m1) at (0,1.5) {$u$};
@@ -344,7 +348,7 @@ shown to distort ranking metrics \cite{krichene2020sampled}. The third element o
 \draw[dashed, thick, red, bend right=18] (g2b) to (m2);
 \node[font=\scriptsize, text=red] at (9.5,-0.05) {target edge and its reverse};
 \node[align=center, text width=4.2cm] at (9.5,-1.05) {message passing never sees either, they only supply the loss and the metric};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Transductive edge leakage. A held-out edge and its reverse relation are either
 visible to message passing (left) or removed before it (right). In our graph $u$ is a
 miRNA and $v$ a gene.}
@@ -927,6 +931,8 @@ negatives and epoch choice; degree-matched negatives use the exact sampler (\S\r
 floor is \texttt{protocheck}'s best model-free score on the same pairs, which under leakage includes the input
 handed back. None of these codes is redistributed: each runs from a separate clone at the commit given.
 
+\emph{miRNA--disease.}
+
 NIMGSA's code (github.com/zhanglabNKU/NIMGSA, commit \texttt{5bf10a9}) carries no licence, so it is not
 redistributed: \texttt{analysis/nimgsa\_rerun.py} imports its model module unmodified from a separate clone
 and reproduces its cross-validation script, with the same random-number order, before applying each
@@ -951,6 +957,168 @@ fold's training positives and as many training negatives; degree-matched negativ
 pairs; under leakage they include the returned input.
 
 \input{tables/tableS4_hybridgnn_rerun.tex}
+
+CoupleMDA's code (github.com/lizhj39/CoupleMDA, commit \texttt{c9128cb}), which ships Zou et al.'s heterogeneous
+graph it is trained on, carries no licence either. The released tree does not import as published: two model
+modules and a notification helper it imports are missing, and two files import from the folder's earlier name;
+\texttt{analysis/couplemda\_rerun.py} bridges these in memory, edits none of its files, and calls its training
+function with the released parameters (100 epochs, early stopping on validation AUROC with a patience of 30) on
+CPU. The paper describes a random 75/10/15 split of all edges; the code holds out a fixed test file of 1,528
+miRNA--disease pairs (1,523 of them scored), moves about 11\% of the rest to validation, removes both
+from the graph and enumerates its metapaths on what remains, so the split is clean by design, except that 42
+of the test pairs are also in the training file. Its negatives, for training, validation and test, keep each
+positive's disease and draw a miRNA not linked to it; the paper says only that they ``were sampled from node pairs
+that did not have any existing edges''. Each seed trains one model as released, whose selected checkpoint is
+scored on the same test positives against the four negative sets of Table~\ref{tab:couplemda_rerun}; the
+degree-matched sets use the exact sampler with degrees from the training graph, and none needed a fallback.
+Holding the disease fixed already matches disease popularity, so the released test is easy only on the miRNA
+side, and that side alone scores 0.946; with both sides free (uniform pairs) preferential attachment reaches
+0.970 and the model falls below it. The model's 0.949 is therefore within 0.3 points of what miRNA degree gives
+for free, and matching either side's degree leaves it at 0.515--0.525, 1.2 to 2.9 points under the floor.
+
+\input{tables/tableS7_couplemda_rerun.tex}
+
+DiGAMN's code (github.com/yinboliu-git/GAMN, commit \texttt{6695f4e}) carries no licence; its data are in the
+repository. It does not import as published (three modules import \texttt{global\_args}, the file is
+\texttt{globel\_args.py}); \texttt{analysis/digamn\_rerun.py} provides that module in memory and runs its graph
+builder, model and training loop unmodified, on three seeds of its five folds in the paper's case-study setting.
+The paper says it masks the test associations to prevent leakage. The code tries: for each test positive it
+calls DGL's \texttt{remove\_edges} with the pair's two node indices, but that function takes edge identifiers, so
+it deletes the two edges whose identifiers equal those indices, about 40\% of the miRNA-to-disease edges from
+the front of the list, test and training alike, and leaves every test positive's disease-to-miRNA edge in the
+graph. It reports the checkpoint with the best fold-mean test AUPR, after a grid of 448 settings on the same
+folds. Removing the test edges properly costs 1.8 points and leaves the model 2.3 above its floor; choosing the
+checkpoint on validation changes nothing; degree-matched negatives bring it to 0.517, under a floor of 0.526
+(Table~\ref{tab:digamn_rerun}).
+
+\input{tables/tableS11_digamn_rerun.tex}
+
+HLGNN-MDA's code (github.com/LiangYu-Xidian/HLGNN-MDA, commit \texttt{e3ac824}) carries no licence.
+\texttt{analysis/hlgnn\_rerun.py} imports its sampler, subgraph extraction, classifier and training loop
+unmodified, with three compatibility shims (a stubbed embedding library its default path does not use, a
+NetworkX function renamed in version 3, a PyTorch attribute removed in version 2). The code masks the test
+links in both directions before extracting any subgraph and reports the last epoch, so its split is clean; it
+runs one 90/10 split, not the tenfold cross-validation of the text. Its sampler draws the negatives as
+(disease, miRNA) pairs while the positives are (miRNA, disease). At one hop, the README's command, that order
+carries no signal: the same test negatives scored in the positives' order give the same AUROC. At four hops,
+the paper's headline, the model separates the classes by it: as released it scores 0.968, above the paper's
+0.9309, and with the same negatives in the positives' order 0.783, 10.8 points under its floor. With
+degree-matched negatives it scores 0.500--0.535 at either depth, under its floors (Table~\ref{tab:hlgnn_rerun}).
+Trained on degree-matched negatives instead, the one-hop model clears its matched floors by 2.9 to 6.4 points but
+falls to 0.485 against the uniform ones.
+
+\input{tables/tableS12_hlgnn_rerun.tex}
+
+CKSNP-GNN's code (the archive linked from the article; GAEMDA's model with CKSNAP miRNA features) carries no
+licence. It runs under Python 3.7, MXNet 1.6 and DGL 0.4.3; \texttt{analysis/cksnp\_rerun.py} calls its model and
+training loop unmodified (100 epochs of ten full-batch steps, the last epoch reported) on three seeds of its five
+folds. The code draws 16,427 uniform negatives from all unknown pairs once, pools them with the positives and
+splits the pairs by $k$-fold; every sampled pair, positive or negative, is an edge of the graph the test pairs
+are scored over, so the graph does not separate test positives from test negatives. Its disease features are
+the MeSH semantic similarity where that is non-zero (3.9\% of the entries) and otherwise a Gaussian
+interaction-profile kernel computed once from the full association matrix, test associations included. Neither
+correction moves the model: the released run scores 0.935, and with the kernel recomputed from each fold's
+training positives and only the training pairs as edges it scores 0.935 against a floor of 0.923, a
+1.2-point margin, close to the 1.4 points E3 measured from its reported number (Table~\ref{tab:validation_cases}). Against degree-matched
+negatives it falls to 0.516--0.520, under the floor on both sides (Table~\ref{tab:cksnp_rerun}).
+
+\input{tables/tableS9_cksnp_rerun.tex}
+
+MGCNSS's code (github.com/15136943622/MGCNSS, commit \texttt{f8a87e6}) carries no licence, and one of its modules,
+\texttt{src/Utils.py}, ships only as Python 3.6 bytecode; the one function the rerun needs from it,
+\texttt{get\_model}, was read from the bytecode and is provided by \texttt{analysis/mgcnss\_rerun.py}, which
+runs its model and training loop unmodified on three seeds of its five released folds (2,000 epochs, the
+README's setting). Its graph convolution propagates over all 5,430 associations, test ones included, and of the
+similarity layers it fuses, the miRNA and disease Gaussian interaction-profile kernels are exactly those of the
+full matrix; its random-walk node features were also computed with association edges, by a script that is
+not released, so step~4 zeroes their disease-to-miRNA block. Its fold files store the negatives 0-based and the
+code reads them as 1-based, so it scores shifted pairs (step~2). It reports the epoch with the best test AUROC.
+It reproduces the paper's 0.9874 (0.985); fixing the indices, removing the test edges and recomputing the
+kernels cost 3.7 points together, choosing the epoch on validation 0.3 more, and the corrected model keeps 3.9 points over its floor on the
+negatives its own selector picks, the paper's contribution, but falls 1.9 under it against uniform ones and to
+0.522--0.531 with degree-matched negatives (Table~\ref{tab:mgcnss_rerun}). Its authors report the same
+direction: applying their negative selection to the training set only, not to the test set, lowers its AUROC
+from 0.9874 to 0.9437.
+
+\input{tables/tableS13_mgcnss_rerun.tex}
+
+\emph{Other RNA--disease.}
+
+HMCDA's code (github.com/shiyangl/HMCDA, commit \texttt{4d9e8bb}) carries no licence. It runs under Python 3.6,
+PyTorch 1.2 and DGL 0.3.1; \texttt{analysis/hmcda\_rerun.py} ports its preprocessing notebook and calls its model
+and training loop unmodified (Adam, learning rate $10^{-3}$, early stopping on validation loss with a patience
+of five). Its metapath graph is built from the training associations only, but its association file holds 168
+duplicate rows, and because the split is over rows, 56 of the 432 test positives in its one released split are
+also training rows. It trains on one uniform negative per positive (the text says five) and scores 1:1 uniform test
+negatives; the ``fivefold cross-validation'' is five 70/10/20 rotations of its split script, of which only one
+is released. The rerun does not reproduce the paper's 0.9135: its own early stopping keeps the first epoch's
+checkpoint in seven of ten runs, and the model scores 0.832 on the released split and 0.835 over the rotations,
+at or under the floor. Removing the duplicates changes nothing measurable, and against degree-matched negatives
+the model scores 0.503--0.531, within two points of the floor (Table~\ref{tab:hmcda_rerun}).
+
+\input{tables/tableS10_hmcda_rerun.tex}
+
+HiGLDP's code (github.com/St0neWang/HiGLDP, commit \texttt{9808ba8}, identical to its Zenodo archive) carries no
+licence. It classifies lncRNA--disease pairs as nodes of two graphs: one joining training pairs that share a
+lncRNA or a disease, in which the test pairs are isolated, and a cosine nearest-neighbour graph over the pair
+features. The features come from random walks over similarity networks and a denoising autoencoder, and one of
+the four lncRNA networks is the Gaussian interaction-profile kernel of the full lncRNA--disease matrix. Its
+negatives are a fixed draw of 11,311 unknown pairs whose degrees match a uniform draw, and it reports the maximum
+test AUROC over 200 epochs. Its preprocessing is in MATLAB, which the cluster lacks;
+\texttt{analysis/higldp\_rerun\_run.py} ports its four scripts to Python line by line and runs its autoencoder,
+model and training loop unmodified (Python 3.10, PyTorch 1.13.1, PyTorch Geometric 2.3.1, TensorFlow 2.10, as
+its README pins). The port does not reproduce the shipped features exactly: run on the full matrix, it scores
+3.4 points under the released ones, most likely because the autoencoder is unseeded and the intermediate
+random-walk vectors are not released, so the leak is measured against the port (step~2), not against step~1.
+Recomputing the kernel from the training pairs costs 4.2 points and choosing the epoch on validation 1.5 more,
+which leaves the model 2.8 points under its floor; with degree-matched negatives it scores 0.627--0.654 against
+floors of 0.651--0.671, higher than on the miRNA graphs because Adamic--Adar still separates part of the matched
+pairs (Table~\ref{tab:higldp_rerun}).
+
+\input{tables/tableS14_higldp_rerun.tex}
+
+\emph{Drug--target and plant miRNA--target.}
+
+SaeGraphDTI's code (github.com/SaltySugar-404/SaeGraphDTI, commit \texttt{7c46710}) carries no licence. Its paper
+builds the drug--drug and target--target networks from a subset of the interactions, ``since including all
+interaction pairs \ldots could result in the model's performance being artificially inflated''; its
+\texttt{utils.py} computes that topological similarity from \texttt{interactions.csv}, every labelled interaction
+of the dataset, so both networks carry every test positive. Its \texttt{main.py} also adds each pair in both
+directions \emph{before} shuffling and splitting into five folds, so about 80\% of the test positives (80.6\% on
+E, 79.4\% on GPCR, 79.1\% on IC, 80.4\% on Davis) are, reversed, both edges of the graph it propagates over and
+training labels, under a dot-product decoder. The benchmark files carry 286 (E), 811 (GPCR) and 210 (IC) pairs
+labelled both positive and negative, and the shipped configurations are those with the best mean test F1.
+\texttt{analysis/saegraphdti\_rerun\_run.py} runs its model and training loop unmodified on three seeds of its
+five folds, with the shipped configuration and the last epoch, as released. It reproduces or exceeds all four
+published numbers, but as released the floor is above the model on two of them (0.794 against 0.776 on GPCR,
+0.979 against 0.949 on Davis). Splitting the folds on unordered pairs costs 1.8 to 3.4 points, rebuilding the two
+similarity networks from each fold's training interactions 1.6 to 7.2 more, and choosing the epoch on a
+validation split 0.4 to 2.4. What remains clears its floor on all four benchmarks, by 3.3 to 5.5 points, the
+widest margins of E4, and with degree-matched negatives it keeps 1.0 to 3.0 points on E, GPCR and IC
+(Table~\ref{tab:saegraphdti_rerun}). Davis is not comparable with the rest: its matrix is fully labelled, so its
+matched negatives are drawn among its \emph{measured} non-binding pairs rather than among unknown ones, and the
+12.3 to 13.0 points it keeps there are a margin over measured non-binding, not over unknown pairs.
+
+\input{tables/tableS15_saegraphdti_rerun.tex}
+
+DTI-MHAPR's code (github.com/Yang06092/MHAPR-DTI, commit \texttt{e595e9b}, MIT) runs a heterogeneous graph
+attention network over the interaction graph, concatenates its per-layer node embeddings, reduces them by PCA and
+feeds each pair to a random forest, whose test AUROC is the reported number. Its \texttt{get\_data()} builds that
+graph from every positive of \texttt{d\_t.csv}, so the test pairs are message-passing edges, and the similarity
+files it loads as node features, \texttt{d\_gs.csv} and \texttt{t\_gs.csv}, are exactly the Gaussian
+interaction-profile kernels of the full matrix (largest difference $10^{-16}$ on both datasets). Its negatives are
+drawn by \texttt{torch.randint} over all zero cells, with replacement, one per positive, which leaves them at mean
+degrees 2.7 and 1.3 against 7.6 and 15.8 for the positives on DC; its text states only the 1:1 ratio. The
+embeddings handed to the forest are saved at the epoch with the best \emph{test} AUROC, and the forest is then
+scored on that same fold. Its released \texttt{main.py} sets two epochs where the text says 500; the rerun uses
+500, and \texttt{analysis/mhapr\_rerun.py} runs its model and pipeline unmodified on three seeds of five folds. It
+reproduces both published numbers (0.9949 against 0.9950 on DC, 0.9940 against 0.9890 on FSL), but as released the
+floor is 1.000 on both: the graph and the kernels hand the test positives back. Rebuilding both from each fold's
+training positives costs 11.1 points on DC and 10.5 on FSL, and choosing the epoch on a validation split 0.8 and
+0.7 more, which leaves DC 0.4 points under its floor and FSL 1.8 over it; with degree-matched negatives both fall
+6.1 to 8.2 points under theirs (Table~\ref{tab:mhapr_rerun}).
+
+\input{tables/tableS16_mhapr_rerun.tex}
 
 HGDTI's materials (code, data and saved results, shared by its authors in a public folder linked from the
 paper) carry no licence either. Its model module is released only as a compiled extension and its Python 3.7
@@ -1005,26 +1173,6 @@ built from, so those figures could not be checked.
 
 \input{tables/tableS6_ngcn_rerun.tex}
 
-CoupleMDA's code (github.com/lizhj39/CoupleMDA, commit \texttt{c9128cb}), which ships Zou et al.'s heterogeneous
-graph it is trained on, carries no licence either. The released tree does not import as published: two model
-modules and a notification helper it imports are missing, and two files import from the folder's earlier name;
-\texttt{analysis/couplemda\_rerun.py} bridges these in memory, edits none of its files, and calls its training
-function with the released parameters (100 epochs, early stopping on validation AUROC with a patience of 30) on
-CPU. The paper describes a random 75/10/15 split of all edges; the code holds out a fixed test file of 1,528
-miRNA--disease pairs (1,523 of them scored), moves about 11\% of the rest to validation, removes both
-from the graph and enumerates its metapaths on what remains, so the split is clean by design, except that 42
-of the test pairs are also in the training file. Its negatives, for training, validation and test, keep each
-positive's disease and draw a miRNA not linked to it; the paper says only that they ``were sampled from node pairs
-that did not have any existing edges''. Each seed trains one model as released, whose selected checkpoint is
-scored on the same test positives against the four negative sets of Table~\ref{tab:couplemda_rerun}; the
-degree-matched sets use the exact sampler with degrees from the training graph, and none needed a fallback.
-Holding the disease fixed already matches disease popularity, so the released test is easy only on the miRNA
-side, and that side alone scores 0.946; with both sides free (uniform pairs) preferential attachment reaches
-0.970 and the model falls below it. The model's 0.949 is therefore within 0.3 points of what miRNA degree gives
-for free, and matching either side's degree leaves it at 0.515--0.525, 1.2 to 2.9 points under the floor.
-
-\input{tables/tableS7_couplemda_rerun.tex}
-
 kmerPMTF's code (github.com/Weihankk/kmerPMTF, commit \texttt{c4f9a3e}) carries no licence; its data are on figshare
 (24916023, CC BY 4.0). Its training script builds, per fold, a training graph of every edge (gene--gene and
 miRNA--miRNA $k$-mer similarities of at least 0.4, plus every miRNA--gene positive) minus the fold's test pairs,
@@ -1045,144 +1193,6 @@ chance on two species (0.396 on \emph{A.\ thaliana}), as one would expect of a m
 query edge from its input and is then shown queries whose edge is absent; we did not test that explanation.
 
 \input{tables/tableS8_kmerpmtf_rerun.tex}
-
-CKSNP-GNN's code (the archive linked from the article; GAEMDA's model with CKSNAP miRNA features) carries no
-licence. It runs under Python 3.7, MXNet 1.6 and DGL 0.4.3; \texttt{analysis/cksnp\_rerun.py} calls its model and
-training loop unmodified (100 epochs of ten full-batch steps, the last epoch reported) on three seeds of its five
-folds. The code draws 16,427 uniform negatives from all unknown pairs once, pools them with the positives and
-splits the pairs by $k$-fold; every sampled pair, positive or negative, is an edge of the graph the test pairs
-are scored over, so the graph does not separate test positives from test negatives. Its disease features are
-the MeSH semantic similarity where that is non-zero (3.9\% of the entries) and otherwise a Gaussian
-interaction-profile kernel computed once from the full association matrix, test associations included. Neither
-correction moves the model: the released run scores 0.935, and with the kernel recomputed from each fold's
-training positives and only the training pairs as edges it scores 0.935 against a floor of 0.923, a
-1.2-point margin, close to the 1.4 points E3 measured from its reported number (Table~\ref{tab:validation_cases}). Against degree-matched
-negatives it falls to 0.516--0.520, under the floor on both sides (Table~\ref{tab:cksnp_rerun}).
-
-\input{tables/tableS9_cksnp_rerun.tex}
-
-HMCDA's code (github.com/shiyangl/HMCDA, commit \texttt{4d9e8bb}) carries no licence. It runs under Python 3.6,
-PyTorch 1.2 and DGL 0.3.1; \texttt{analysis/hmcda\_rerun.py} ports its preprocessing notebook and calls its model
-and training loop unmodified (Adam, learning rate $10^{-3}$, early stopping on validation loss with a patience
-of five). Its metapath graph is built from the training associations only, but its association file holds 168
-duplicate rows, and because the split is over rows, 56 of the 432 test positives in its one released split are
-also training rows. It trains on one uniform negative per positive (the text says five) and scores 1:1 uniform test
-negatives; the ``fivefold cross-validation'' is five 70/10/20 rotations of its split script, of which only one
-is released. The rerun does not reproduce the paper's 0.9135: its own early stopping keeps the first epoch's
-checkpoint in seven of ten runs, and the model scores 0.832 on the released split and 0.835 over the rotations,
-at or under the floor. Removing the duplicates changes nothing measurable, and against degree-matched negatives
-the model scores 0.503--0.531, within two points of the floor (Table~\ref{tab:hmcda_rerun}).
-
-\input{tables/tableS10_hmcda_rerun.tex}
-
-DiGAMN's code (github.com/yinboliu-git/GAMN, commit \texttt{6695f4e}) carries no licence; its data are in the
-repository. It does not import as published (three modules import \texttt{global\_args}, the file is
-\texttt{globel\_args.py}); \texttt{analysis/digamn\_rerun.py} provides that module in memory and runs its graph
-builder, model and training loop unmodified, on three seeds of its five folds in the paper's case-study setting.
-The paper says it masks the test associations to prevent leakage. The code tries: for each test positive it
-calls DGL's \texttt{remove\_edges} with the pair's two node indices, but that function takes edge identifiers, so
-it deletes the two edges whose identifiers equal those indices, about 40\% of the miRNA-to-disease edges from
-the front of the list, test and training alike, and leaves every test positive's disease-to-miRNA edge in the
-graph. It reports the checkpoint with the best fold-mean test AUPR, after a grid of 448 settings on the same
-folds. Removing the test edges properly costs 1.8 points and leaves the model 2.3 above its floor; choosing the
-checkpoint on validation changes nothing; degree-matched negatives bring it to 0.517, under a floor of 0.526
-(Table~\ref{tab:digamn_rerun}).
-
-\input{tables/tableS11_digamn_rerun.tex}
-
-HLGNN-MDA's code (github.com/LiangYu-Xidian/HLGNN-MDA, commit \texttt{e3ac824}) carries no licence.
-\texttt{analysis/hlgnn\_rerun.py} imports its sampler, subgraph extraction, classifier and training loop
-unmodified, with three compatibility shims (a stubbed embedding library its default path does not use, a
-NetworkX function renamed in version 3, a PyTorch attribute removed in version 2). The code masks the test
-links in both directions before extracting any subgraph and reports the last epoch, so its split is clean; it
-runs one 90/10 split, not the tenfold cross-validation of the text. Its sampler draws the negatives as
-(disease, miRNA) pairs while the positives are (miRNA, disease). At one hop, the README's command, that order
-carries no signal: the same test negatives scored in the positives' order give the same AUROC. At four hops,
-the paper's headline, the model separates the classes by it: as released it scores 0.968, above the paper's
-0.9309, and with the same negatives in the positives' order 0.783, 10.8 points under its floor. With
-degree-matched negatives it scores 0.500--0.535 at either depth, under its floors (Table~\ref{tab:hlgnn_rerun}).
-Trained on degree-matched negatives instead, the one-hop model clears its matched floors by 2.9 to 6.4 points but
-falls to 0.485 against the uniform ones.
-
-\input{tables/tableS12_hlgnn_rerun.tex}
-
-MGCNSS's code (github.com/15136943622/MGCNSS, commit \texttt{f8a87e6}) carries no licence, and one of its modules,
-\texttt{src/Utils.py}, ships only as Python 3.6 bytecode; the one function the rerun needs from it,
-\texttt{get\_model}, was read from the bytecode and is provided by \texttt{analysis/mgcnss\_rerun.py}, which
-runs its model and training loop unmodified on three seeds of its five released folds (2,000 epochs, the
-README's setting). Its graph convolution propagates over all 5,430 associations, test ones included, and of the
-similarity layers it fuses, the miRNA and disease Gaussian interaction-profile kernels are exactly those of the
-full matrix; its random-walk node features were also computed with association edges, by a script that is
-not released, so step~4 zeroes their disease-to-miRNA block. Its fold files store the negatives 0-based and the
-code reads them as 1-based, so it scores shifted pairs (step~2). It reports the epoch with the best test AUROC.
-It reproduces the paper's 0.9874 (0.985); fixing the indices, removing the test edges and recomputing the
-kernels cost 3.7 points together, choosing the epoch on validation 0.3 more, and the corrected model keeps 3.9 points over its floor on the
-negatives its own selector picks, the paper's contribution, but falls 1.9 under it against uniform ones and to
-0.522--0.531 with degree-matched negatives (Table~\ref{tab:mgcnss_rerun}). Its authors report the same
-direction: applying their negative selection to the training set only, not to the test set, lowers its AUROC
-from 0.9874 to 0.9437.
-
-\input{tables/tableS13_mgcnss_rerun.tex}
-
-HiGLDP's code (github.com/St0neWang/HiGLDP, commit \texttt{9808ba8}, identical to its Zenodo archive) carries no
-licence. It classifies lncRNA--disease pairs as nodes of two graphs: one joining training pairs that share a
-lncRNA or a disease, in which the test pairs are isolated, and a cosine nearest-neighbour graph over the pair
-features. The features come from random walks over similarity networks and a denoising autoencoder, and one of
-the four lncRNA networks is the Gaussian interaction-profile kernel of the full lncRNA--disease matrix. Its
-negatives are a fixed draw of 11,311 unknown pairs whose degrees match a uniform draw, and it reports the maximum
-test AUROC over 200 epochs. Its preprocessing is in MATLAB, which the cluster lacks;
-\texttt{analysis/higldp\_rerun\_run.py} ports its four scripts to Python line by line and runs its autoencoder,
-model and training loop unmodified (Python 3.10, PyTorch 1.13.1, PyTorch Geometric 2.3.1, TensorFlow 2.10, as
-its README pins). The port does not reproduce the shipped features exactly: run on the full matrix, it scores
-3.4 points under the released ones, most likely because the autoencoder is unseeded and the intermediate
-random-walk vectors are not released, so the leak is measured against the port (step~2), not against step~1.
-Recomputing the kernel from the training pairs costs 4.2 points and choosing the epoch on validation 1.5 more,
-which leaves the model 2.8 points under its floor; with degree-matched negatives it scores 0.627--0.654 against
-floors of 0.651--0.671, higher than on the miRNA graphs because Adamic--Adar still separates part of the matched
-pairs (Table~\ref{tab:higldp_rerun}).
-
-\input{tables/tableS14_higldp_rerun.tex}
-
-SaeGraphDTI's code (github.com/SaltySugar-404/SaeGraphDTI, commit \texttt{7c46710}) carries no licence. Its paper
-builds the drug--drug and target--target networks from a subset of the interactions, ``since including all
-interaction pairs \ldots could result in the model's performance being artificially inflated''; its
-\texttt{utils.py} computes that topological similarity from \texttt{interactions.csv}, every labelled interaction
-of the dataset, so both networks carry every test positive. Its \texttt{main.py} also adds each pair in both
-directions \emph{before} shuffling and splitting into five folds, so about 80\% of the test positives (80.6\% on
-E, 79.4\% on GPCR, 79.1\% on IC, 80.4\% on Davis) are, reversed, both edges of the graph it propagates over and
-training labels, under a dot-product decoder. The benchmark files carry 286 (E), 811 (GPCR) and 210 (IC) pairs
-labelled both positive and negative, and the shipped configurations are those with the best mean test F1.
-\texttt{analysis/saegraphdti\_rerun\_run.py} runs its model and training loop unmodified on three seeds of its
-five folds, with the shipped configuration and the last epoch, as released. It reproduces or exceeds all four
-published numbers, but as released the floor is above the model on two of them (0.794 against 0.776 on GPCR,
-0.979 against 0.949 on Davis). Splitting the folds on unordered pairs costs 1.8 to 3.4 points, rebuilding the two
-similarity networks from each fold's training interactions 1.6 to 7.2 more, and choosing the epoch on a
-validation split 0.4 to 2.4. What remains clears its floor on all four benchmarks, by 3.3 to 5.5 points, the
-widest margins of E4, and with degree-matched negatives it keeps 1.0 to 3.0 points on E, GPCR and IC
-(Table~\ref{tab:saegraphdti_rerun}). Davis is not comparable with the rest: its matrix is fully labelled, so its
-matched negatives are drawn among its \emph{measured} non-binding pairs rather than among unknown ones, and the
-12.3 to 13.0 points it keeps there are a margin over measured non-binding, not over unknown pairs.
-
-\input{tables/tableS15_saegraphdti_rerun.tex}
-
-DTI-MHAPR's code (github.com/Yang06092/MHAPR-DTI, commit \texttt{e595e9b}, MIT) runs a heterogeneous graph
-attention network over the interaction graph, concatenates its per-layer node embeddings, reduces them by PCA and
-feeds each pair to a random forest, whose test AUROC is the reported number. Its \texttt{get\_data()} builds that
-graph from every positive of \texttt{d\_t.csv}, so the test pairs are message-passing edges, and the similarity
-files it loads as node features, \texttt{d\_gs.csv} and \texttt{t\_gs.csv}, are exactly the Gaussian
-interaction-profile kernels of the full matrix (largest difference $10^{-16}$ on both datasets). Its negatives are
-drawn by \texttt{torch.randint} over all zero cells, with replacement, one per positive, which leaves them at mean
-degrees 2.7 and 1.3 against 7.6 and 15.8 for the positives on DC; its text states only the 1:1 ratio. The
-embeddings handed to the forest are saved at the epoch with the best \emph{test} AUROC, and the forest is then
-scored on that same fold. Its released \texttt{main.py} sets two epochs where the text says 500; the rerun uses
-500, and \texttt{analysis/mhapr\_rerun.py} runs its model and pipeline unmodified on three seeds of five folds. It
-reproduces both published numbers (0.9949 against 0.9950 on DC, 0.9940 against 0.9890 on FSL), but as released the
-floor is 1.000 on both: the graph and the kernels hand the test positives back. Rebuilding both from each fold's
-training positives costs 11.1 points on DC and 10.5 on FSL, and choosing the epoch on a validation split 0.8 and
-0.7 more, which leaves DC 0.4 points under its floor and FSL 1.8 over it; with degree-matched negatives both fall
-6.1 to 8.2 points under theirs (Table~\ref{tab:mhapr_rerun}).
-
-\input{tables/tableS16_mhapr_rerun.tex}
 
 \section{\texttt{protocheck} on seven published evaluations}
 \label{app:protocheck_cases}

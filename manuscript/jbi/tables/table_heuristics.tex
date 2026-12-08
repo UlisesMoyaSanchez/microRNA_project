@@ -2,7 +2,7 @@
 \caption{The four model-free heuristics. $A$ is the adjacency of the training edges of $E$, $N(u)$ the neighbours of $u$, and $d(\cdot)$ the degree.}
 \label{tab:heuristics}
 \small
-\begin{tabular}{p{3.2cm}p{5.3cm}p{3.6cm}}
+\begin{tabularx}{\textwidth}{>{\hsize=0.68\hsize}L>{\hsize=1.50\hsize}L>{\hsize=0.82\hsize}L}
 \hline
 Heuristic & Score of a pair $(u,v)$ & Reads as \\
 \hline
@@ -11,5 +11,5 @@ Preferential attachment~\cite{barabasi1999scaling,liben2007link} & $d(u)\,d(v)$ 
 Common neighbours~\cite{liben2007link} & $\sum_{u'\neq u} |N(u)\cap N(u')|\,A_{u'v}$ & how much $u$ shares targets with the nodes that reach $v$ \\
 Adamic--Adar~\cite{adamic2003friends} & $\sum_{u'\neq u}\sum_{w\in N(u)\cap N(u')} A_{u'v}/\log d(w)$ & the same, down-weighting shared targets that everything reaches \\
 \hline
-\end{tabular}
+\end{tabularx}
 \end{table}
