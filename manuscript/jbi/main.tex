@@ -396,10 +396,12 @@ under both protocol arms and ``heuristics'' that the model-free baselines are ap
 
 \paragraph{Surveyed papers} The papers behind E3 and E4 come from a survey of 21 graph-learning papers on
 biomolecular association prediction (miRNA-, circRNA- and lncRNA-disease, drug-target, plant miRNA-target and
-gene-disease; Table~\ref{tab:literature_survey}), six from a pilot sample and fifteen from a later expansion. Two
+gene-disease), six from a pilot sample and fifteen from a later expansion. Two
 raters read each paper's methods section in full and coded, with disagreements adjudicated, three things:
 whether held-out edges are removed from the encoder's input, how negatives are drawn, and whether a model-free
-baseline is reported with its margin. The coding records what each text says; what its released code does is
+baseline is reported with its margin. Table~\ref{tab:literature_survey} gives the counts; how each paper was
+coded, together with the passage the coding rests on, is released with our analysis code (Data availability).
+The coding records what each text says; what its released code does is
 measured in E4 (\S\ref{sec:own_code}).
 
 \input{tables/table_survey_counts.tex}
@@ -1350,7 +1352,7 @@ checkpoints are intentionally untracked: the public sources (a CZ CELLxGENE Cens
 2025-11-08, retrieved 2026-05-28; miRDB v6.0; and the published matrices of the surveyed papers)
 and the exact build scripts are documented so every graph is reconstructible, rather than
 distributing large binaries in the repository. The coding of the 21 surveyed papers, with the passage each
-cell rests on, is in \texttt{results/literature\_survey\_final.tsv}. The surveyed papers' code, most of which has
+cell rests on, is in that repository, as \texttt{results/literature\_survey\_final.tsv}. The surveyed papers' code, most of which has
 no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
 at pinned commits (\ref{app:nimgsa}).
 [STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
