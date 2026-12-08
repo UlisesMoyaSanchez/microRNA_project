@@ -252,7 +252,7 @@ model-free baseline (a simple scorer with no trained parameters, such as node de
 sanity-check floor). Second, 16 draw their negatives from unlabeled pairs without
 discussion. Third, for 12 of the 19 papers where the question applies (the other two never
 propagate over an interaction graph), it is unclear whether held-out edges are removed from
-the encoder's input (full results in Related Work below). The last two
+the encoder's input (Table~\ref{tab:literature_survey}). The last two
 gaps correspond to two protocol failure modes: popularity-biased negative sampling and
 transductive edge leakage. The first gap is a reporting omission. It is the check that
 would expose the other two. Neither failure mode is novel. Both are already documented
@@ -321,7 +321,7 @@ aiyappa2024implicit}, and has been documented specifically in network biology
 historical root is recommender-systems evaluation practice, where sampling a small set
 of negatives per positive was adopted for computational convenience and only later
 shown to distort ranking metrics \cite{krichene2020sampled}. Table~\ref{tab:known_pitfalls}
-summarizes the precedents. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too, and its prevalence in this subfield is measured in the survey below.
+summarizes the precedents. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too, and its prevalence in this subfield is measured in the survey of \S\ref{sec:data}.
 
 \begin{figure}[h!]
 \centering
@@ -379,25 +379,6 @@ a degree-matched negative roughly ties (exactly only when degrees, not just degr
 
 \input{tables/table_known_pitfalls.tex}
 
-\subsection{Evaluation practice in the literature}
-Against that backdrop, we surveyed 21 papers in the miRNA-target and adjacent
-biomolecule-interaction literature (miRNA-, circRNA- and lncRNA-disease, drug-target and
-gene-disease), reading each methods section in full (Table~\ref{tab:literature_survey}). Three
-findings matter here. First, 15 of the 21 report no model-free baseline; the six that do treat it
-as one more competitor, never as a floor, and state no margin, and where the numbers are printed the
-headline clears it by 1.7 to 7.4 AUROC points (13.7 in one gene-disease ranking task). Second, 16
-draw their negatives from unlabeled pairs without discussing the alternative; two select them by a
-criterion of their own and three never say. Third, in 12 of the 19 papers where the question
-applies, the methods section does not say whether held-out edges are removed from the encoder's
-input; only MGCNSS's~\cite{tian2024mgcnss} text shows a leak, and six describe a clean split. The released code
-is worse than the text (Section~\ref{sec:own_code}): of those six, the five we reran include two that
-leave the test edges in the graph (HybridGNN, DiGAMN), one that leaves 2.8\% of them (CoupleMDA) and
-one whose negatives differ from its positives in pair order (HLGNN-MDA). A clean split is not enough
-on its own either: none of the six degree-matches its negatives and four report no model-free
-baseline, and because the two failure modes are independent, correcting both is super-additive
-rather than redundant (Section~\ref{sec:mechanism}).
-
-\input{tables/table3_literature_survey.tex}
 
 \section{Data and methods}
 \label{sec:methods}
@@ -412,8 +393,18 @@ under both protocol arms and ``heuristics'' that the model-free baselines are ap
 
 \input{tables/table_datasets.tex}
 
+\paragraph{Surveyed papers} The papers behind E3 and E4 come from a survey of 21 graph-learning papers on
+biomolecular association prediction (miRNA-, circRNA- and lncRNA-disease, drug-target, plant miRNA-target and
+gene-disease; Table~\ref{tab:literature_survey}), six from a pilot sample and fifteen from a later expansion. Two
+raters read each paper's methods section in full and coded, with disagreements adjudicated, three things:
+whether held-out edges are removed from the encoder's input, how negatives are drawn, and whether a model-free
+baseline is reported with its margin. The coding records what each text says; what its released code does is
+measured in E4 (\S\ref{sec:own_code}).
+
+\input{tables/table_survey_counts.tex}
+
 \paragraph{External matrices and OGB} The five miRNA--disease matrices were recovered
-from the papers surveyed in \S\ref{sec:related}; three of the seven papers whose data we
+from the surveyed papers; three of the seven papers whose data we
 could obtain (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa} and
 HLGNN-MDA~\cite{yu2022hlgnnmda}) share a byte-identical HMDD~\cite{li2014hmdd} matrix. Each comes
 from the paper's own repository, or a shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against
@@ -672,7 +663,9 @@ Three results follow. First, the released code reproduces or exceeds the publish
 twelve, within 0.5 points in seven; HMCDA's~\cite{liang2023hmcda} does not (0.832 against 0.9135), because its
 own early stopping keeps the first epoch in seven of ten runs. Second, eleven of the twelve codes hold a
 flaw their text does not describe (a leak, an epoch chosen on the test set, or, in HLGNN-MDA, negatives
-oriented differently from the positives); NGCN's~\cite{cao2024ngcn} alone is clean. Removing it costs 8 to 46 points where the evaluation graph or the features carry the test positives
+oriented differently from the positives); NGCN's~\cite{cao2024ngcn} alone is clean. The texts give no warning of this:
+read from them alone, five of the twelve papers describe a clean split, six leave it unclear and only MGCNSS's
+shows a leak. Removing it costs 8 to 46 points where the evaluation graph or the features carry the test positives
 (NIMGSA, HGDTI, kmerPMTF, HiGLDP) and 18.5 where HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order
 of the pair's two nodes, which its sampler sets differently for positives and negatives. Once corrected, four models fall under
 their floor, four sit within a point of it, and four clear it by 1.2 to 3.9 points; the widest margin,
@@ -1286,9 +1279,10 @@ install, is at \url{https://github.com/UlisesMoyaSanchez/microRNA_project}. Larg
 checkpoints are intentionally untracked: the public sources (a CZ CELLxGENE Census query, release
 2025-11-08, retrieved 2026-05-28; miRDB v6.0; and the published matrices of the surveyed papers)
 and the exact build scripts are documented so every graph is reconstructible, rather than
-distributing large binaries in the repository. NIMGSA's, HybridGNN's, HGDTI's, kmerPMTF's, NGCN's and CoupleMDA's code, which have no licence, are not
-redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others at pinned
-commits (\ref{app:nimgsa}).
+distributing large binaries in the repository. The coding of the 21 surveyed papers, with the passage each
+cell rests on, is in \texttt{results/literature\_survey\_final.tsv}. The surveyed papers' code, most of which has
+no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
+at pinned commits (\ref{app:nimgsa}).
 [STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
 analysis-code URL at the release tag that matches the submitted manuscript.]
 %% STAGE (2026-11-03): protocheck split into its own repository (MIT, v0.1.0, CI on Python
