@@ -369,9 +369,8 @@ miRNA and $v$ a gene.}
 \node[align=left, text width=3.6cm] at (8.2,0.2) {$\deg(v_1){=}3$ against $\deg(v_2){=}1$: the positive wins almost for free};
 \node[align=left, text width=3.6cm] at (8.2,-2.1) {$\deg(v_1){=}3$ against $\deg(v_3){=}3$: a tie, worth 0.5 AUROC};
 \end{tikzpicture}
-\caption{Popularity-biased negative sampling. For a scorer $\mathrm{score}(u,v)=\deg(v)$, a
-uniform negative usually has lower degree than the positive's node and loses for free, while
-a degree-matched negative roughly ties (exactly only when degrees, not just degree bins, match; with eight bins a degree-only scorer still reaches about 0.51--0.55).}
+\caption{Popularity-biased negative sampling. A degree-only scorer, $\mathrm{score}(u,v)=\deg(v)$, beats a
+uniform negative almost for free but only ties a degree-matched one.}
 \label{fig:neg_sampling_mechanism}
 \end{figure}
 
