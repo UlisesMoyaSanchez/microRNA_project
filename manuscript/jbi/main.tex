@@ -282,8 +282,10 @@ This paper makes six contributions.
 0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.61--0.63
 (\S\ref{sec:collapse_general}).
 \item It explains where the inflation comes from. It separates the two failure modes, whose
-relative weight depends on the graph, and shows that candidate columns which can never be
-positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
+relative weight depends on the graph, and shows that on our graph they are not independent but
+super-additive, an interaction we call \emph{compounded evaluation inflation}: auditing for one
+failure and not the other can still leave a headline inflated. It also shows that candidate columns
+which can never be positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
 \S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
 \item It measures the model-free floor on other papers' own data, for seven surveyed papers and
 two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
@@ -301,7 +303,9 @@ included, and a cell-typing task survives the same audit (\S\ref{sec:mechanism},
 split, matched negative sampling, and a model-free baseline with its margin stated;
 Table~\ref{tab:correct_protocol}) and releases \texttt{protocheck}, an open-source tool
 that runs these checks on a user's own train and held-out pairs, so that anyone can check
-whether their data are ready before reporting a number (\S\ref{sec:standard}).
+whether their data are ready before reporting a number. On 80 audits whose ground truth is known by
+construction it flagged every seeded leak and negative mismatch, with no false alarm
+(\S\ref{sec:standard}).
 \end{enumerate}
 
 \section{Related Work}
@@ -799,7 +803,8 @@ signature of shortcut learning \cite{geirhos2020shortcut}, not of a harder evalu
 named in the literature is the interaction between the two failures: prior work studies transductive edge leakage
 or popularity-biased negative sampling in isolation (Section~\ref{sec:related}),
 but on our graph they are super-additive (Figure~\ref{fig:protocol_grid}), so auditing for one and not the other
-can still miss an inflated headline. We call this \emph{compounded evaluation inflation}. Empty candidate
+can still miss an inflated headline: the \emph{compounded evaluation inflation} of
+\S\ref{sec:intro}. Empty candidate
 columns act through the second failure: under uniform negatives they supply negatives that any degree-aware
 scorer rejects for free, raising the model-free floor from 0.859 to 0.982 with no learning
 (Section~\ref{sec:dead_columns}). The model-free baseline is not a third source of inflation; it is what makes
