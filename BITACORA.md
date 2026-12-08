@@ -2367,3 +2367,23 @@ external_code/MHAPR-DTI/data_{DC,FSL}; analysis/mhapr_rerun.py + training/slurm_
 Pasos: released, leakfree, validation (+ emparejados). 500 épocas (main.py trae 2), RF con semilla. Smoke 6277 en
 cola (QOSMaxJobsPerUserLimit). Limpieza: JSON duplicados borrados en la DGX (md5 iguales).
 Siguiente: al terminar, reportar, nota del bib + ‡ de ambos, filas 13–14 de E4; luego Discusión del manuscrito.
+
+## 2026-12-07 — ModulePred excluido de E4; HiGLDP con 10 semillas del autoencoder
+
+ModulePred (qdu-bioinfo/ModulePred @ 434b0e4, sin licencia; PMC11549817): el texto reporta AUROC 0.834 por CV de 10
+folds sobre 130,820 asociaciones, 50 negativos por positivo, 10 épocas. El código publicado solo trae el script de
+caso de estudio (Disease_gene_prediction/disease_gene_prediction.py), que entrena con TODAS las asociaciones y
+puntúa enfermedades de data/target_diseases.csv; no evalúa. Las funciones de CV de utility/function_set.py
+(get_graph(i), get_features(i), get_neg_samples(i)) leen data/DGN/KFold_i/..., que no se publica, y no hay script
+que las llame; Input/neg_sample_num.csv (que el script necesita) tampoco está. Las features node2vec se calculan
+sobre all_node_edge_num.txt, que incluye todas las asociaciones enfermedad–gen. → Regla 2: excluido (entradas y
+driver de CV no publicados). E4 queda en 14 artículos (12 + SaeGraphDTI + DTI-MHAPR).
+
+HiGLDP: slurm_higldp_rerun.sh adaptado a la política nueva (c1f54a7); job 6286 (GPU, en cola) corre el paso
+"ported" con 10 semillas más (3–12) en results/higldp_daeseeds → higldp_rerun_daeseeds.json, para ver si el 0.966
+publicado cae dentro de la variación del autoencoder sin semilla (port: 0.932 ± 0.019 con 3 semillas).
+
+Corriendo: 6281 SaeGraphDTI Davis (GPU), 6285 DTI-MHAPR completo (cpu). SaeGraphDTI IC/E/GPCR listos
+(corregido IC 0.840 vs 0.785, E 0.844 vs 0.801, GPCR 0.677 vs 0.644; emparejados +1.0 a +3.0 sobre el piso): el
+primero con margen claro tras la corrección; obliga a reescribir los máximos de E4 ("1.2 to 3.9", "2.8").
+Pendiente: paso SaeGraphDTI entrenado con negativos emparejados (no aplicado); control de kmerPMTF (no diseñado).
