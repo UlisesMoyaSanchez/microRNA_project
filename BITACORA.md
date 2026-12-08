@@ -2387,3 +2387,38 @@ Corriendo: 6281 SaeGraphDTI Davis (GPU), 6285 DTI-MHAPR completo (cpu). SaeGraph
 (corregido IC 0.840 vs 0.785, E 0.844 vs 0.801, GPCR 0.677 vs 0.644; emparejados +1.0 a +3.0 sobre el piso): el
 primero con margen claro tras la corrección; obliga a reescribir los máximos de E4 ("1.2 to 3.9", "2.8").
 Pendiente: paso SaeGraphDTI entrenado con negativos emparejados (no aplicado); control de kmerPMTF (no diseñado).
+
+## 2026-12-07 (noche) — DTI-MHAPR y HiGLDP terminados; revisión del manuscrito (Related Work → Methods)
+
+**DTI-MHAPR (job 6285, COMPLETED, 3 semillas × 5 folds, 500 épocas)** → results/comparison/mhapr_rerun.json
+(han_test = su conjunto de test tal como lo puntúa su código):
+
+| datos | publicado-como-liberado | sin fuga (piso) | validación (piso) | emparejado fila / col (pisos) |
+|---|---|---|---|---|
+| DC  | 0.995 (piso 1.0) | 0.884 (0.885) | 0.876 (0.880) | 0.663 / 0.653 (0.745 / 0.732) |
+| FSL | 0.994 (piso 1.0) | 0.889 (0.869) | 0.882 (0.864) | 0.683 / 0.650 (0.744 / 0.713) |
+
+Corregido: DC en el piso, FSL +1.8 sobre el piso; con negativos emparejados cae 6–8 puntos POR DEBAJO del piso.
+
+**HiGLDP 10 semillas del autoencoder (job 6286, COMPLETED)** → results/comparison/higldp_rerun_daeseeds.json:
+paso "ported", 10 semillas × 5 folds: 0.924 ± 0.015 (máx sobre épocas de test); media por semilla 0.907–0.943
+(sd 0.010); mejor fold individual 0.953. El 0.9696 publicado queda FUERA de la variación del autoencoder
+→ la diferencia con el paper no se explica por la semilla del DAE.
+
+**Sigue corriendo:** 6281 SaeGraphDTI Davis (GPU, ~2.5 h al cierre). Al terminar: copiar saegraphdti_rerun.json.
+
+**Manuscrito (commits 939ae52 → 8ff915d):** encuesta movida de Related Work a Methods (tabla por artículo
+reemplazada por tabla de conteos tab:literature_survey; codificación por artículo en
+results/literature_survey_final.tsv); quitado el subtítulo 2.1 y la Tabla 1 (pitfalls; sus precedentes de
+baseline sin modelo pasan al texto); Tabla 2 con tabularx dentro del margen; leyenda de la Figura 2 acortada.
+PDF compila sin errores (58 pp).
+
+**Pendiente para mañana:**
+1. Integrar en E4 (Tabla 10, Apéndice B, Methods) SaeGraphDTI y DTI-MHAPR → 14 artículos; reescribir los
+   máximos de E4 ("1.2 to 3.9", "none ... more than 2.8"), abstract, contribución 4, conclusión, conteos
+   ("twelve" → 14) y la frase texto–código; ModulePred a la lista de excluidos con su razón.
+2. HiGLDP: añadir el resultado de las 10 semillas al párrafo/tabla de HiGLDP (Apéndice B).
+3. Tablas que aún se salen del margen (protocol arms, heuristics, model-free baselines, checklist, B.1, B.4,
+   B.7, B.8, B.12, protocheck C) y párrafo cerca de la línea 345 de main.tex.
+4. Seguir la revisión del manuscrito con la Discusión.
+5. Opcional: que los jobs SLURM fallen visiblemente si Python falla (los grep ocultan el error).

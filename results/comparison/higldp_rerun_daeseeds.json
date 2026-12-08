@@ -1,0 +1,2838 @@
+{
+  "meta": {
+    "folds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "steps": [
+      "released",
+      "ported",
+      "foldfeat",
+      "validation"
+    ]
+  },
+  "runs": [
+    {
+      "fold": 1,
+      "seed": 3,
+      "ported": {
+        "max_test": 0.9137447861069256,
+        "max_test_epoch": 185,
+        "last": 0.8833719576899343,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8834) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1166.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.11662804231006574
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8834) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1166.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.11662804231006574
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 4,
+      "ported": {
+        "max_test": 0.9229738410520152,
+        "max_test_epoch": 191,
+        "last": 0.9151853969116843,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9152) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0848.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08481460308831568
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9152) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0848.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08481460308831568
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 5,
+      "ported": {
+        "max_test": 0.945449088146497,
+        "max_test_epoch": 197,
+        "last": 0.9377280028824069,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9377) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0623.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.062271997117593125
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9377) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0623.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.062271997117593125
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 6,
+      "ported": {
+        "max_test": 0.9244020072550052,
+        "max_test_epoch": 196,
+        "last": 0.9234652052885213,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9235) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0765.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07653479471147873
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9235) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0765.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07653479471147873
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 7,
+      "ported": {
+        "max_test": 0.9043677786741403,
+        "max_test_epoch": 183,
+        "last": 0.9027054366711994,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9027) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0973.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0972945633288006
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9027) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0973.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0972945633288006
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 8,
+      "ported": {
+        "max_test": 0.9218284438558828,
+        "max_test_epoch": 197,
+        "last": 0.9209077408583535,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9209) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0791.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07909225914164653
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9209) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0791.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07909225914164653
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 9,
+      "ported": {
+        "max_test": 0.9429565134255523,
+        "max_test_epoch": 199,
+        "last": 0.9429565134255523,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9430) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0570.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.05704348657444769
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9430) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0570.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.05704348657444769
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 10,
+      "ported": {
+        "max_test": 0.9470849606790092,
+        "max_test_epoch": 191,
+        "last": 0.9402445779067627,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9402) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0598.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.059755422093237254
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9402) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0598.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.059755422093237254
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 11,
+      "ported": {
+        "max_test": 0.9263826742698574,
+        "max_test_epoch": 199,
+        "last": 0.9263826742698574,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9264) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0736.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07361732573014257
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9264) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0736.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07361732573014257
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 12,
+      "ported": {
+        "max_test": 0.892703038616192,
+        "max_test_epoch": 193,
+        "last": 0.8909573375347362,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.510 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8910) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1090.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.10904266246526384
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,242 (100.0% of 2,242 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.570 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8910) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1090.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.10904266246526384
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 3,
+      "ported": {
+        "max_test": 0.9273235779179873,
+        "max_test_epoch": 194,
+        "last": 0.9164205886553445,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9164) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0836.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08357941134465552
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9164) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0836.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08357941134465552
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 4,
+      "ported": {
+        "max_test": 0.9211891587796269,
+        "max_test_epoch": 191,
+        "last": 0.9201477594011875,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9201) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0799.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07985224059881246
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9201) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0799.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07985224059881246
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 5,
+      "ported": {
+        "max_test": 0.9382602467318488,
+        "max_test_epoch": 197,
+        "last": 0.9375742110639202,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9376) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0624.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.06242578893607975
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9376) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0624.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.06242578893607975
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 6,
+      "ported": {
+        "max_test": 0.925481869438306,
+        "max_test_epoch": 198,
+        "last": 0.9235720117200886,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9236) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0764.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07642798827991137
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9236) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0764.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07642798827991137
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 7,
+      "ported": {
+        "max_test": 0.9376394960590975,
+        "max_test_epoch": 197,
+        "last": 0.9359823831255373,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9360) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0640.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.06401761687446272
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9360) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0640.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.06401761687446272
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 8,
+      "ported": {
+        "max_test": 0.9227919498563828,
+        "max_test_epoch": 186,
+        "last": 0.9209166605924956,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9209) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0791.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07908333940750445
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9209) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0791.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07908333940750445
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 9,
+      "ported": {
+        "max_test": 0.9236133950982723,
+        "max_test_epoch": 160,
+        "last": 0.922604292532878,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9226) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0774.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07739570746712199
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9226) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0774.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07739570746712199
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 10,
+      "ported": {
+        "max_test": 0.9310145011702904,
+        "max_test_epoch": 194,
+        "last": 0.9294898348003198,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9295) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0705.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07051016519968023
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9295) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0705.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07051016519968023
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 11,
+      "ported": {
+        "max_test": 0.9154439804370202,
+        "max_test_epoch": 193,
+        "last": 0.9150108870877738,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9150) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0850.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08498911291222622
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9150) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0850.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08498911291222622
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 12,
+      "ported": {
+        "max_test": 0.9151388891358064,
+        "max_test_epoch": 195,
+        "last": 0.9133617742822158,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.487 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9134) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0866.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08663822571778423
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,259 (100.0% of 2,259 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.571 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9134) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0866.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08663822571778423
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 3,
+      "ported": {
+        "max_test": 0.9234789139490636,
+        "max_test_epoch": 163,
+        "last": 0.8983250512019824,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8983) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1017.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.10167494879801753
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8983) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1017.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.10167494879801764
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 4,
+      "ported": {
+        "max_test": 0.9162180896287542,
+        "max_test_epoch": 173,
+        "last": 0.9145419753535149,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9145) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0855.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.085458024646485
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9145) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0855.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08545802464648511
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 5,
+      "ported": {
+        "max_test": 0.9386783172247262,
+        "max_test_epoch": 197,
+        "last": 0.9353673742232785,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9354) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0646.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.06463262577672135
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9354) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0646.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.06463262577672146
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 6,
+      "ported": {
+        "max_test": 0.9396068470008913,
+        "max_test_epoch": 175,
+        "last": 0.9367977505894549,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9368) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0632.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.06320224941054498
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9368) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0632.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.06320224941054509
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 7,
+      "ported": {
+        "max_test": 0.9053172231458245,
+        "max_test_epoch": 191,
+        "last": 0.9025198802758585,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9025) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0975.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.09748011972414139
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9025) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0975.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0974801197241415
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 8,
+      "ported": {
+        "max_test": 0.9373584636560743,
+        "max_test_epoch": 198,
+        "last": 0.9365085542077283,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9365) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0635.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.06349144579227162
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9365) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0635.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.06349144579227173
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 9,
+      "ported": {
+        "max_test": 0.918955183252527,
+        "max_test_epoch": 199,
+        "last": 0.918955183252527,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9190) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0810.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.08104481674747288
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9190) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0810.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08104481674747299
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 10,
+      "ported": {
+        "max_test": 0.9482690095260973,
+        "max_test_epoch": 194,
+        "last": 0.9467725565276207,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9468) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0532.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.05322744347237918
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9468) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0532.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.05322744347237929
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 11,
+      "ported": {
+        "max_test": 0.9253450602729507,
+        "max_test_epoch": 198,
+        "last": 0.9197804991561155,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9198) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0802.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.0802195008438844
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9198) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0802.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08021950084388452
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 12,
+      "ported": {
+        "max_test": 0.8953167372010848,
+        "max_test_epoch": 174,
+        "last": 0.8875398435178923,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.496 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8875) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1125.",
+              "floor": 0.9999999999999999,
+              "heuristic": "input_echo",
+              "margin": -0.11246015648210761
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,264 (100.0% of 2,264 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.585 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8875) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1125.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.11246015648210772
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (disease_x_lncrna)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 3,
+      "ported": {
+        "max_test": 0.9012067953001078,
+        "max_test_epoch": 198,
+        "last": 0.8997955357620812,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8998) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1002.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.10020446423791884
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8998) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1002.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.10020446423791884
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 4,
+      "ported": {
+        "max_test": 0.9468135203582262,
+        "max_test_epoch": 193,
+        "last": 0.945280483018367,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9453) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0547.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.05471951698163302
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9453) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0547.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.05471951698163302
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 5,
+      "ported": {
+        "max_test": 0.898499535506081,
+        "max_test_epoch": 198,
+        "last": 0.8972762266224645,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8973) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1027.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.10272377337753547
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8973) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1027.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.10272377337753547
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 6,
+      "ported": {
+        "max_test": 0.9253446766112942,
+        "max_test_epoch": 192,
+        "last": 0.9211570214631154,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9212) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0788.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0788429785368846
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9212) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0788.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0788429785368846
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 7,
+      "ported": {
+        "max_test": 0.8870663480624885,
+        "max_test_epoch": 176,
+        "last": 0.8840348412908329,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8840) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1160.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.11596515870916713
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8840) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1160.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.11596515870916713
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 8,
+      "ported": {
+        "max_test": 0.9284465043844947,
+        "max_test_epoch": 174,
+        "last": 0.9267244299702578,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9267) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0733.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07327557002974217
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9267) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0733.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07327557002974217
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 9,
+      "ported": {
+        "max_test": 0.9159426006800199,
+        "max_test_epoch": 196,
+        "last": 0.9145387485508638,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9145) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0855.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08546125144913619
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9145) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0855.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08546125144913619
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 10,
+      "ported": {
+        "max_test": 0.9360484811947617,
+        "max_test_epoch": 199,
+        "last": 0.9360484811947617,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9360) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0640.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0639515188052383
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9360) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0640.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0639515188052383
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 11,
+      "ported": {
+        "max_test": 0.9318529248104543,
+        "max_test_epoch": 196,
+        "last": 0.9238224047056602,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9238) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0762.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07617759529433976
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9238) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0762.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07617759529433976
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 12,
+      "ported": {
+        "max_test": 0.9273264053978085,
+        "max_test_epoch": 193,
+        "last": 0.9267312447864187,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.481 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9267) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0733.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07326875521358134
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,249 (100.0% of 2,249 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.565 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9267) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0733.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07326875521358134
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 3,
+      "ported": {
+        "max_test": 0.9199474801203524,
+        "max_test_epoch": 191,
+        "last": 0.9136338549765489,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9136) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0864.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08636614502345108
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9136) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0864.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08636614502345108
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 4,
+      "ported": {
+        "max_test": 0.9255000134321942,
+        "max_test_epoch": 196,
+        "last": 0.919867578317594,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9199) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0801.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08013242168240597
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9199) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0801.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08013242168240597
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 5,
+      "ported": {
+        "max_test": 0.924171411391765,
+        "max_test_epoch": 186,
+        "last": 0.9152575702266722,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9153) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0847.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0847424297733278
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9153) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0847.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.0847424297733278
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 6,
+      "ported": {
+        "max_test": 0.9198830846007003,
+        "max_test_epoch": 189,
+        "last": 0.9002364263726121,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9002) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0998.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.09976357362738786
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9002) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0998.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.09976357362738786
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 7,
+      "ported": {
+        "max_test": 0.9001769691596819,
+        "max_test_epoch": 173,
+        "last": 0.8970109219542104,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8970) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1030.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.1029890780457896
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.8970) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.1030.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.1029890780457896
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 8,
+      "ported": {
+        "max_test": 0.9196929597919116,
+        "max_test_epoch": 194,
+        "last": 0.9164603442118304,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9165) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0835.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08353965578816958
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9165) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0835.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.08353965578816958
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 9,
+      "ported": {
+        "max_test": 0.9276948932377593,
+        "max_test_epoch": 199,
+        "last": 0.9276948932377593,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9277) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0723.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07230510676224067
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9277) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0723.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07230510676224067
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 10,
+      "ported": {
+        "max_test": 0.9528385782101365,
+        "max_test_epoch": 193,
+        "last": 0.9494559368718474,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9495) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0505.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.05054406312815263
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9495) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0505.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.05054406312815263
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 11,
+      "ported": {
+        "max_test": 0.9231505646262372,
+        "max_test_epoch": 199,
+        "last": 0.9231505646262372,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9232) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0768.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07684943537376276
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9232) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0768.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07684943537376276
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 12,
+      "ported": {
+        "max_test": 0.9271111853832442,
+        "max_test_epoch": 187,
+        "last": 0.9206360776096383,
+        "epochs": 200,
+        "audit": {
+          "lncrna_x_disease": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.477 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9206) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0794.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07936392239036172
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.0% dead candidate columns."
+            }
+          },
+          "disease_x_lncrna": {
+            "edge_leakage": {
+              "status": "error",
+              "message": "Evaluation is not leak-free: heldout_in_encoder_fwd=2,244 (100.0% of 2,244 held-out edges are in the encoder's input). A model can recover these edges from its own neighbourhood, so a metric computed here measures memorisation."
+            },
+            "negative_matching": {
+              "status": "warn",
+              "message": "eval negatives do not mirror the held-out positives' column-degree profile (TV=0.596 > 0.2): a popularity-only scorer can separate them, so part of the metric is column degree."
+            },
+            "model_free_baseline": {
+              "status": "error",
+              "message": "Held-out edges are in the encoder's input, so the floor is computed as evaluated, input_echo included (1.0000). Your model (AUROC 0.9206) does not beat a no-learning heuristic (input_echo, 1.0000); margin -0.0794.",
+              "floor": 1.0,
+              "heuristic": "input_echo",
+              "margin": -0.07936392239036172
+            },
+            "dead_candidates": {
+              "status": "ok",
+              "message": "0.3% dead candidate columns."
+            }
+          },
+          "floor": 1.0,
+          "floor_heuristic": "input_echo (lncrna_x_disease)"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "ported": {
+      "max_test": {
+        "mean": 0.9237409794764686,
+        "sd": 0.014822955660374532,
+        "n": 50
+      },
+      "last": {
+        "mean": 0.9194981500155304,
+        "sd": 0.016354782002533833,
+        "n": 50
+      },
+      "floor": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 50
+      }
+    }
+  }
+}
