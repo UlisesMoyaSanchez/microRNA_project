@@ -428,37 +428,18 @@ CoupleMDA by keeping each test positive's disease and drawing the miRNA; the flo
 \paragraph{Our graph} We build a heterogeneous graph from public multiple-sclerosis
 single-cell RNA-seq data (blood, brain and cerebrospinal fluid) queried from the CZ
 CELLxGENE Census (release 2025-11-08) \cite{czi2025cellxgene}, combined with miRDB v6.0
-\cite{chen2020mirdb} miRNA--target interactions. It has three node types (miRNA, gene
-and cell) joined by regulatory, expression and co-expression edges, each with a reverse
-relation (Figure~\ref{fig:graph_schema}). After the fixes described below it has 2,460
-miRNAs, 3,000 genes and 110,798 cells, with 44,186 miRNA$\to$gene, 16,682,321
-cell$\to$gene and 828 gene--gene edges; Table~\ref{tab:datasets} counts miRNAs $\times$
-genes, with the miRNA$\to$gene edges as positives. miRNA nodes carry a learnable
-64-dimensional embedding (no prior biological signal), gene nodes the mean log-normalized
-expression, and cell nodes a 50-dimensional PCA projection of their expression profile. The disease label attached to each cell is kept
-only as provenance and never enters the graph, the model input, the objective or any
-scoring head. A bulk miRNA microarray cohort (GEO GSE289530, 166 samples) was also downloaded
-but enters no graph, feature or reported number; auditing it, we found that a default branch in
-our metadata parser had stored every sample as a control, although the series records 78
-controls, 51 multiple-sclerosis and 37 type~1 diabetes samples. We fixed two bugs in the graph-construction pipeline (co-expression gene
-selection and the cell-to-gene expression threshold) and re-measured every headline number
-on the corrected graph; all replicate the pre-fix figures within one standard deviation.
-
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}[every node/.style={font=\small}]
-\node[draw, circle, fill=blue!10, minimum size=1.1cm] (m) at (0,0) {miRNA};
-\node[draw, circle, fill=green!10, minimum size=1.1cm] (g) at (3.8,1.9) {gene};
-\node[draw, circle, fill=orange!10, minimum size=1.1cm] (c) at (3.8,-1.9) {cell};
-\draw[-{Latex[length=2mm]}, thick, bend left=15] (m) to node[above, font=\scriptsize] {regulates} (g);
-\draw[-{Latex[length=2mm]}, thick, bend left=15] (g) to node[below, font=\scriptsize] {regulated\_by} (m);
-\draw[-{Latex[length=2mm]}, thick, bend left=25] (c) to node[left, font=\scriptsize] {expresses} (g);
-\draw[-{Latex[length=2mm]}, thick, bend left=25] (g) to node[right, font=\scriptsize] {expressed\_in} (c);
-\draw[-{Latex[length=2mm]}, thick, bend left=35] (g) to node[above, font=\scriptsize] {coexpressed\_with} +(2.4,0.5);
-\end{tikzpicture}
-\caption{Schema of our heterogeneous graph: three node types and three edge types, each with an automatically added reverse relation.}
-\label{fig:graph_schema}
-\end{figure}
+\cite{chen2020mirdb} miRNA--target interactions. Three node types (miRNA, gene and cell)
+are joined by regulatory, expression and co-expression edges, each with an automatically
+added reverse relation: 2,460 miRNAs, 3,000 genes and 110,798 cells, with 44,186
+miRNA$\to$gene, 16,682,321 cell$\to$gene and 828 gene--gene edges.
+Table~\ref{tab:datasets} counts miRNAs $\times$ genes, with the miRNA$\to$gene edges as
+positives. No node feature carries label information: miRNAs hold a learnable
+64-dimensional embedding, genes the mean log-normalized expression, and cells a
+50-dimensional PCA of their expression profile. The disease label attached to each cell is
+kept only as provenance and never enters the graph, the model input, the objective or any
+scoring head. Two construction bugs (co-expression gene selection and the cell-to-gene
+expression threshold) were fixed before the numbers reported here, and every headline
+number replicates its pre-fix value within one standard deviation.
 
 \paragraph{Candidate columns} For each graph we report two properties of its candidate columns, the diseases or genes a row can be paired with. A column is \emph{empty} when no association is known for it, and \emph{Empty} is the fraction of such columns. \emph{Gini} is the Gini coefficient of the column degrees, taken over all columns including the empty ones: 0 when every column is equally connected, 1 when all edges fall on one column.
 
@@ -635,15 +616,13 @@ MGCNSS has no negative-sampling axis because it carries the paper's own negative
 
 One asymmetry in Table~\ref{tab:discrimination} is measured but not explained. On the five
 surveyed graphs the conventional protocol leaves the trained model within 0.7 points of the
-best heuristic, behind it on two, and the corrected protocol opens that margin to between
-7.0 and 10.7 points, so only the corrected one can tell a trained model from a degree count.
-On our graph the margin narrows from $+0.053$ to $+0.036$. The obvious explanation, that our
-node features and miRNA embeddings let the model memorise training edges under the
-conventional protocol, does not hold: per-epoch training and validation loss show the same
-divergence on all six graphs, including the five with nothing to memorise. We report it as an
-open observation, like the candidate-space correlation in \S\ref{sec:dead_columns}. It does
-not affect the figures, since every checkpoint is selected at peak validation AUROC, before
-that divergence begins.
+best heuristic, behind it on two, and the corrected protocol opens that margin to 7.0--10.7
+points, so only the corrected one separates a trained model from a degree count; on our graph
+the margin narrows instead, from $+0.053$ to $+0.036$. Memorisation of training edges does not
+explain it: per-epoch losses diverge the same way on the five graphs with nothing to memorise.
+We report it as an open observation, like the candidate-space correlation in
+\S\ref{sec:dead_columns}; it does not affect the figures, since every checkpoint is selected at
+peak validation AUROC, before that divergence begins.
 
 \subsection{Published results against a model-free floor (E3)}
 \label{sec:generalization}
@@ -758,14 +737,13 @@ fall occurs in every trained architecture in the grid (Figure~\ref{fig:negative_
 
 Nor is the inflation specific to one model. Four trained models (the transformer, a
 homogeneous GCN, a co-expression ablation and a graph-free MLP) inflate by 0.24--0.31 AUROC
-between the two protocols, the MLP included (Figure~\ref{fig:architecture_inflation}). The
-random-score reference stays at chance in every cell ($-0.004$), as it must: it ignores the
-graph, so it marks the 0.5 line and does not test the protocol. The test is the same transformer and
-GCN left untrained: over five random initialisations both also stay at chance in every cell (inflation
-$-0.004 \pm 0.013$ and $-0.006 \pm 0.024$; Table~\ref{tab:architecture_grid}), so on our graph the inflation
-comes with training under the protocol. This depends on the architecture: an untrained GCN with a
-dot-product decoder over a bipartite association matrix can already rank by degree, so the result
-is not a claim about untrained networks in general. Each trained row is a single run on one GPU,
+between the two protocols, the MLP included (Figure~\ref{fig:architecture_inflation}), while a
+random scorer stays at chance in every cell ($-0.004$), as it must. Left untrained, the same
+transformer and GCN also stay at chance over five initialisations ($-0.004 \pm 0.013$ and
+$-0.006 \pm 0.024$; Table~\ref{tab:architecture_grid}), so on our graph the inflation comes with
+training under the protocol; this is architecture-specific, since an untrained GCN with a
+dot-product decoder over a bipartite association matrix can already rank by degree. Each trained
+row is a single run on one GPU,
 %% STAGE (2026-11-02): the untrained rows are cited HERE ONLY (the "minimal" option chosen by the
 %%   author). Abstract, highlights, contributions, discussion and conclusion rest on the MLP. We do
 %%   not know why our untrained models miss degree while the independent audit's bipartite GCN
@@ -781,17 +759,16 @@ so the levels are comparable with one another but not with Figure~\ref{fig:proto
 
 \subsection{Cell-type classification control (E8)}
 \label{sec:celltype}
-The audit does not deflate every number it touches. This control moves from link prediction to a
-different task on the same graph: classifying the cell type of each cell (node classification). The
-label of a cell is the highest marker-gene score computed from its expression, and the only cell
-feature the model sees is a PCA of that same expression, so the 0.9916 test accuracy could
-be the model recomputing its own label. Two graph-free controls on the PCA features alone, with no
-graph and no message passing, test this: nearest-centroid reaches 0.4654 and logistic regression
-0.6692 (Table~\ref{tab:celltype_control}). The trained model's gap to the better control, 32 points,
-is an order of magnitude larger than the 3.6 points the corrected link-prediction protocol leaves
-between the trained model and its topological floor. Here the graph and message passing do
-substantial work, and the same methodology leaves the number intact: the audit is
-discriminating rather than indiscriminate.
+The audit does not deflate every number it touches. This control moves to a different task on the
+same graph: classifying each cell's type (node classification). The label is the highest
+marker-gene score computed from the cell's expression and the only cell feature is a PCA of that
+same expression, so the 0.9916 test accuracy could be the model recomputing its own label. Two
+graph-free controls on the PCA features test this: nearest-centroid reaches 0.4654 and logistic
+regression 0.6692 (Table~\ref{tab:celltype_control}). The trained model's 32-point gap to the
+better control is an order of magnitude above the 3.6 points the corrected link-prediction
+protocol leaves between the trained model and its topological floor. Here the graph does
+substantial work and the same methodology leaves the number intact: the audit is discriminating
+rather than indiscriminate.
 
 \input{tables/table4_celltype_control.tex}
 
