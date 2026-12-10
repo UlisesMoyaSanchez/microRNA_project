@@ -427,13 +427,13 @@ HLGNN-MDA~\cite{yu2022hlgnnmda}) share a byte-identical HMDD~\cite{li2014hmdd} m
 from the paper's own repository, or a shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against
 that paper's reported counts. Three further papers were excluded because no usable data was
 recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data. ogbl-ddi and ogbl-ppa \cite{hu2020ogb} are public benchmarks with
-open leaderboards~\cite{ogb2026leaderboard}, used only as an external check on the model-free baselines. In the
-results table, only MGCNSS uses the paper's own exact test splits, all five of its published cross-validation folds (Tier 1); CoupleMDA's~\cite{li2025couplemda}
-positive edges are exact but its negatives are not (Tier 1/2); the other five rows (NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}, DiGAMN~\cite{liu2024digamn}, MEAHNE~\cite{huang2022meahne} and CKSNP-GNN~\cite{li2022cksnpgnn}) use
-an exact association matrix with a self-generated split at the paper's stated ratio (Tier 2). Where a paper's
-negatives are generated here, they are drawn as its released code draws them: uniformly over every unknown pair
-(NIMGSA, HLGNN-MDA, CKSNP-GNN and DiGAMN; MEAHNE, whose split is unreleased, as its text states), and for
-CoupleMDA by keeping each test positive's disease and drawing the miRNA; the floor is averaged over four splits.
+open leaderboards~\cite{ogb2026leaderboard}, used only as an external check on the model-free baselines. How closely each
+case reproduces its paper's own evaluation is graded case by case in
+Table~\ref{tab:validation_cases}: Tier~1 is the paper's own exact test splits, Tier~2 an exact
+association matrix with a split we generate at the paper's stated ratio. Generated negatives are drawn
+as the paper's released code draws them, uniformly over every unknown pair, or as its text states where
+the split is unreleased (MEAHNE~\cite{huang2022meahne}); CoupleMDA's~\cite{li2025couplemda} sampler
+instead keeps each test positive's disease and draws the miRNA. The floor is averaged over four splits.
 
 \paragraph{Our graph} We build a heterogeneous graph from public multiple-sclerosis
 single-cell RNA-seq data (blood, brain and cerebrospinal fluid) queried from the CZ
@@ -493,13 +493,9 @@ v' \sim \mathcal{U}\bigl\{\, j : b(j) = b(v),\ (u,j)\notin E \,\bigr\},
 \label{eq:matched}
 \end{equation}
 where $d_{\mathrm{tr}}(j)$ is the in-degree of node $j$ among training edges.
-During training, negatives are drawn per batch with up to 16 draws from that set and a uniform
-non-target of $u$ as the fallback. Evaluation negatives are drawn from the set itself, enumerated
-rather than sampled; when it is empty, because $u$ already targets every node in the bin, they come
-from the nearest bin that is not. On our graph the bins never run out, but on the five external
-graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
-raises the model-free floor by 0.016--0.046 AUROC (\texttt{analysis/test\_fallback\_policy.py}).
-Within any single reported number the same type of negative, uniform or degree-matched, is used
+Evaluation negatives are enumerated from that set rather than sampled, and \ref{app:sampler} gives the
+per-batch draw used in training, the policy for a bin the positive has exhausted and what that policy
+costs the floor. Within any single reported number the same type of negative, uniform or degree-matched, is used
 at training and at evaluation; mixing the two produces the ``mismatch
 %% STAGE (2026-11-03): evaluation sampler changed to the exact, nearest-bin one after the
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
@@ -818,24 +814,20 @@ Given how directly the inflation problem responds to a small set of checks, we p
 
 \input{tables/table5_correct_protocol_checklist.tex}
 
-\texttt{protocheck} takes the train and held-out pairs of a link-prediction experiment and, optionally, the edges the encoder sees, the training and evaluation negatives and the model's AUROC. It reports each check as ok, warn or fail; a check whose input was not supplied is reported as unchecked, never as passed. When held-out edges reach the encoder, the floor also includes handing the encoder's input back unchanged, and the margin is never reported as ok. It needs only numpy, scipy and scikit-learn, and runs from the command line, from Python, or in a Colab notebook on the user's own files (Data availability). It also runs a fourth, diagnostic check for candidate columns that carry no positive anywhere (Section~\ref{sec:dead_columns}), which is not part of the standard. The tool inspects the experiment's data, not the model: the user runs it on the saved splits and negatives before reporting a number, and revises the split or the sampler if a check fails. It takes the supplied edges as given, so it shows that the files are consistent with the protocol, not that the user's code behaves as the files say. It cannot see leakage that does not pass through exact edges, such as node features derived from held-out labels, and it does not show that any published number is inflated. Its thresholds are heuristics, not validated cut-offs. The degree-profile check compares each distance with what sampling noise alone produces at the observed sample sizes, so a small test set is not flagged for histogram noise, and it warns outright when fewer than 30 held-out positives are given; from the command line, a run whose leakage check could not be performed exits with a non-zero status rather than as a pass.
+\texttt{protocheck} takes the train and held-out pairs of a link-prediction experiment and, optionally, the edges the encoder sees, the training and evaluation negatives and the model's AUROC. It reports each check as ok, warn or fail; a check whose input was not supplied is reported as unchecked, never as passed. When held-out edges reach the encoder, the floor also includes handing the encoder's input back unchanged, and the margin is never reported as ok. It also runs a fourth, diagnostic check for candidate columns that carry no positive anywhere (Section~\ref{sec:dead_columns}), which is not part of the standard. The tool inspects the experiment's data, not the model: the user runs it on the saved splits and negatives before reporting a number, and revises the split or the sampler if a check fails. It takes the supplied edges as given, so it shows that the files are consistent with the protocol, not that the user's code behaves as the files say. It cannot see leakage that does not pass through exact edges, such as node features derived from held-out labels, and it does not show that any published number is inflated. Its thresholds are heuristics, not validated cut-offs. \ref{app:protocheck_cases} gives what it needs to run, its command-line behaviour, and how the degree-profile check separates a real distance from sampling noise.
 
 We validated the implementation, not the claim. On the five HMDD-type graphs under the $2\times2$ grid,
 where the true state of every cell is known by construction (four seeds, 80 audits), the leakage check
 flagged all 40 audits with a leak and the negative-matching check all 40 with mismatched negatives, with no
 false alarm in the 40 clean audits of either kind. On ogbl-ddi (one seed, four cells) both checks were
-2/2 and OGB's official negatives triggered the matching warning, and the tool's heuristic scores match the
-repository's own baseline to $7\times10^{-10}$ AUROC. Its model-free floor agrees with our earlier
-measurement to within 0.011 AUROC on all five graphs (Welch $|z|\le1.7$), against gaps of about 0.3 that this
-paper measures. The criterion we fixed in advance (within two standard deviations of the per-split spread)
-failed on two graphs, DiGAMN and CoupleMDA, because it compared a four-split mean with a single-split
-spread; we replaced it with the Welch comparison after seeing the failure. These results show that the
-implementation reproduces our audit scripts. They do not show that its thresholds are right or that it finds
-leakage beyond exact edges; no model was trained, so the margin check was exercised only as a floor
-computation, and the empty-column check is not independently validated. An independent stress test with
-synthetic cases built to break the tool found no leaked set reported as clean once the encoder's edges were
-supplied; the false alarms it found on small test sets, and the zero exit status of an unchecked leakage
-test, were fixed before the validation above was re-run, with unchanged detection counts; it was re-run again with version 0.2.0, with the same counts.
+2/2 and OGB's official negatives triggered the matching warning. Its model-free floor agrees with our
+earlier measurement to within 0.011 AUROC on all five graphs, against gaps of about 0.3 that this paper
+measures. These results show that the implementation reproduces our audit scripts. They do not show that
+its thresholds are right or that it finds leakage beyond exact edges; no model was trained, so the margin
+check was exercised only as a floor computation, and the empty-column check is not independently
+validated. \ref{app:protocheck_cases} reports the parity with the OGB repository's own baseline, a
+pre-registered criterion we had to replace after it failed, and an independent stress test built to break
+the tool.
 %% STAGE (2026-11-02): fixes E-1..E-6 from the independent audit (BITACORA 2026-11-02), commit f091c10;
 %%   validation re-run as job 565 (b621390): 40/40, 40/40, 0 false alarms, ddi 2/2, parity 7.35e-10.
 %%   Only change: dead_candidates goes warn -> info on the degree-matched cells of MEAHNE/CoupleMDA.
@@ -1199,13 +1191,39 @@ query edge from its input and is then shown queries whose edge is absent; we did
 
 \input{tables/tableS8_kmerpmtf_rerun.tex}
 
-\section{\texttt{protocheck} on seven published evaluations}
+\section{Negative sampler implementation}
+\label{app:sampler}
+During training, degree-matched negatives are drawn per batch with up to 16 draws from the set of
+Equation~\ref{eq:matched} and a uniform non-target of $u$ as the fallback. Evaluation negatives are
+enumerated from that set instead of sampled; when it is empty, because $u$ already targets every node in
+the bin, they come from the nearest bin that is not. On our graph the bins never run out, but on the five
+external graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
+raises the model-free floor by 0.016--0.046 AUROC; the test that measures this is released with our
+analysis code (Data availability).
+\FloatBarrier
+
+\section{\texttt{protocheck}: implementation, validation and seven published evaluations}
 \label{app:protocheck_cases}
 \setcounter{table}{0}
-All seven cases use \texttt{protocheck} 0.2.0 (\texttt{analysis/protocheck\_mgcnss.py},
-\texttt{analysis/protocheck\_nimgsa.py}, and the audits inside \texttt{analysis/hybridgnn\_rerun.py},
-\texttt{analysis/hgdti\_rerun.py}, \texttt{analysis/ngcn\_rerun.py}, \texttt{analysis/couplemda\_rerun.py} and
-\texttt{analysis/kmerpmtf\_rerun.py});
+\texttt{protocheck} needs only numpy, scipy and scikit-learn, and runs from the command line, from
+Python, or in a Colab notebook on the user's own files (Data availability). The degree-profile check
+compares each distance with what sampling noise alone produces at the observed sample sizes, so a small
+test set is not flagged for histogram noise, and it warns outright when fewer than 30 held-out positives
+are given; from the command line, a run whose leakage check could not be performed exits with a non-zero
+status rather than as a pass.
+
+In the validation of \S\ref{sec:standard}, the tool's heuristic scores match the OGB repository's own
+baseline to $7\times10^{-10}$ AUROC, and the agreement with our earlier floor measurement holds at Welch
+$|z|\le1.7$. The criterion we had fixed in advance (within two standard deviations of the per-split
+spread) failed on two graphs, DiGAMN and CoupleMDA, because it compared a four-split mean with a
+single-split spread; we replaced it with the Welch comparison after seeing the failure. An independent
+stress test with synthetic cases built to break the tool found no leaked set reported as clean once the
+encoder's edges were supplied; the false alarms it found on small test sets, and the zero exit status of an
+unchecked leakage test, were fixed before the validation was re-run, with unchanged detection counts, and
+it was re-run again with version 0.2.0 with the same counts.
+
+All seven cases below use \texttt{protocheck} 0.2.0; the audit script for each is released with our
+analysis code (Data availability).
 Table~\ref{tab:protocheck_cases} gives every scenario fold by fold as ranges. Each scenario is what someone holding a given set of files could audit.
 
 \paragraph{MGCNSS} Its repository ships five cross-validation folds of 1,086 held-out positives and 1,086
