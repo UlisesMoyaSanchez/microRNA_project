@@ -137,9 +137,9 @@ Biomedical Interaction Graphs}
 \begin{abstract}
 \textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and \texttt{protocheck} prevent it.
 
-\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five published) and scored four model-free heuristics (topology only) on ten cases: those graphs, two Open Graph Benchmark datasets and seven of 21 surveyed papers. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models and cell typing on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
+\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five surveyed) and scored four model-free heuristics (topology only) on ten cases: those graphs, two Open Graph Benchmark datasets and seven of 21 surveyed papers. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models and cell typing on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five published graphs, part of it label noise; on ours the two compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, the heuristic winning on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs, and thirteen of the fourteen codes held a flaw their text omits. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs, part of it label noise; on ours the two compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, the heuristic winning on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs, and thirteen of the fourteen codes held a flaw their text omits. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -405,7 +405,7 @@ uniform negative almost for free but only ties a degree-matched one.}
 \subsection{Datasets}
 \label{sec:data}
 Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
-association matrices recovered from the surveyed papers (\S\ref{sec:related}), and two public link-prediction benchmarks from the
+association matrices recovered from the surveyed papers (\S\ref{sec:related}), the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
 Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets whose open
 leaderboards~\cite{ogb2026leaderboard} we read the model-free baselines against. They
 carry the claims of E1--E3 and E5--E8; the last block of the table summarises the data E4's
@@ -417,7 +417,7 @@ each graph is used.
 \input{tables/table_datasets.tex}
 
 
-\paragraph{Where the external data comes from} The five miRNA--disease matrices were recovered
+\paragraph{Where the surveyed matrices come from} The five miRNA--disease matrices were recovered
 from the surveyed papers; three of the seven papers whose data we
 could obtain (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa} and
 HLGNN-MDA~\cite{yu2022hlgnnmda}) share a byte-identical HMDD~\cite{li2014hmdd} matrix. Each comes
@@ -565,7 +565,7 @@ only, and call them the model-free heuristics. The model-free floor is the AUROC
 same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
 own floor, and the two are reported separately wherever both are measured
 (Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
-negatives it should sit near 0.5 by construction. On the external matrices the floor is an
+negatives it should sit near 0.5 by construction. On the surveyed matrices the floor is an
 AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards. For cell typing
 the equivalent comparator is a graph-free classifier on the same input features: nearest
 centroid, which has no fitted parameters beyond the class means, and logistic regression, a
@@ -698,12 +698,12 @@ In a miRNA--disease matrix the columns are the diseases a miRNA can be paired wi
 column is \emph{empty} when no association is known for it, so it can never be a positive.
 Under uniform negatives such columns supply negatives that any scorer aware of degree
 rejects for free. MEAHNE~\cite{huang2022meahne} has 11{,}783 disease columns, 92.4\% of them empty, and CoupleMDA~\cite{li2025couplemda}
-55.7\%, while the other three external graphs have none (Table~\ref{tab:protocol_grid}).
+55.7\%, while the other three surveyed graphs have none (Table~\ref{tab:protocol_grid}).
 
 \input{tables/table6_protocol_grid.tex}
 
 Sparsity is not the explanation: thinning the positives of each graph lowers the
-model-free floor on all five external graphs (Spearman $\rho = +0.60$ to $+1.00$ against
+model-free floor on all five surveyed graphs (Spearman $\rho = +0.60$ to $+1.00$ against
 density) instead of raising it. Across the six graphs no descriptive statistic separates
 them significantly (empty-column fraction $\rho = +0.70$, $p = 0.12$; column-degree Gini
 $\rho = +0.77$, $p = 0.07$), and our own graph is a counterexample, with 47.5\% empty columns
@@ -793,7 +793,7 @@ scorer rejects for free, raising the model-free floor from 0.859 to 0.982 with n
 (Section~\ref{sec:dead_columns}). The model-free baseline is not a third source of inflation; it is what makes
 the other two visible.
 
-None of this is specific to our graph or to one model. Five external association matrices that share no data
+None of this is specific to our graph or to one model. Five surveyed matrices that share no data
 with ours each lose 0.26--0.38 AUROC between the protocols and land in the same 0.612--0.633 band
 (Table~\ref{tab:discrimination}); four trained models inflate by 0.24--0.31, a graph-free MLP
 included, and cell typing on the same graph survives the same audit by 32 points (Section~\ref{sec:celltype}). The
@@ -880,7 +880,7 @@ cannot be measured at all. SaeGraphDTI's Davis benchmark is the
 one case where the problem does not arise, and it shows what the difference is worth: its matrix is fully
 labelled, so its matched negatives are measured non-binding pairs, and it is the only corrected model that
 keeps a wide margin over its floor, 12.3 to 13.0 points (Section~\ref{sec:own_code}). We also leave
-unexplained why the margin over the floor widens under the corrected protocol on the five external graphs but
+unexplained why the margin over the floor widens under the corrected protocol on the five surveyed graphs but
 narrows on ours (Section~\ref{sec:collapse_general}).
 
 \section{Conclusion}
@@ -1193,7 +1193,7 @@ During training, degree-matched negatives are drawn per batch with up to 16 draw
 Equation~\ref{eq:matched} and a uniform non-target of $u$ as the fallback. Evaluation negatives are
 enumerated from that set instead of sampled; when it is empty, because $u$ already targets every node in
 the bin, they come from the nearest bin that is not. On our graph the bins never run out, but on the five
-external graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
+surveyed graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
 raises the model-free floor by 0.016--0.046 AUROC; the test that measures this is released with our
 analysis code (Data availability).
 
