@@ -1,0 +1,36 @@
+\begin{table}[!htbp]
+\caption{The data each E4 paper's own code runs on, read from the files its repository releases. Sizes are rows $\times$ columns of the association matrix and ``positives'' its known associations. Six of the fourteen run on a matrix already in Table~\ref{tab:datasets}.}
+\label{tab:e4_datasets}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lLccl@{}}
+\hline
+Paper & Data & Size & Positives & Density \\
+\hline
+\multicolumn{5}{l}{\emph{miRNA--disease}} \\
+NIMGSA~\cite{jin2022nimgsa} & canonical HMDD~\cite{li2014hmdd} & $495 \times 383$ & 5,430 & 2.9\% \\
+MGCNSS~\cite{tian2024mgcnss} & canonical HMDD & $495 \times 383$ & 5,430 & 2.9\% \\
+HLGNN-MDA~\cite{yu2022hlgnnmda} & HMDD v2.0 & $495 \times 383$ & 5,430 & 2.9\% \\
+HybridGNN~\cite{ahmad2026hybridgnn} & HMDD v4.0, as released & $1{,}911 \times 2{,}360$ & 31,461 & 0.7\% \\
+CoupleMDA~\cite{li2025couplemda} & its own matrix & $2{,}090 \times 1{,}754$ & 15,032 & 0.4\% \\
+DiGAMN~\cite{liu2024digamn} & its Data1 & $917 \times 792$ & 14,550 & 2.0\% \\
+CKSNP-GNN~\cite{li2022cksnpgnn} & HMDD v3.2 & $901 \times 877$ & 16,427 & 2.1\% \\
+\multicolumn{5}{l}{\emph{Other RNA--disease}} \\
+HMCDA~\cite{liang2023hmcda} & circRNA--disease & $1{,}556 \times 243$ & 2,007 distinct & 0.5\% \\
+HiGLDP~\cite{wang2026higldp} & lncRNA--disease & $1{,}821 \times 185$ & 11,311 & 3.4\% \\
+\multicolumn{5}{l}{\emph{Drug--target}} \\
+SaeGraphDTI~\cite{zhang2025saegraphdti} & Yamanishi E & $444 \times 660$ & 2,634 & 0.9\% \\
+ & Yamanishi GPCR & $567 \times 296$ & 2,287 & 1.4\% \\
+ & Yamanishi IC & $210 \times 204$ & 1,265 & 3.0\% \\
+ & Davis, fully labelled & $68 \times 379$ & 7,320 & 28.4\% \\
+DTI-MHAPR~\cite{yang2025dtimhapr} & DC (the DTINet matrix~\cite{luo2017dtinet}) & $708 \times 1{,}512$ & 1,923 & 0.18\% \\
+ & FSL & $862 \times 1{,}517$ & 3,583 & 0.27\% \\
+HGDTI~\cite{yu2022hgdti} & the DTINet matrix & $708 \times 1{,}512$ & 1,923 & 0.18\% \\
+NGCN~\cite{cao2024ngcn} & the DTINet matrix & $708 \times 1{,}512$ & 1,923 & 0.18\% \\
+\multicolumn{5}{l}{\emph{Plant miRNA--target}} \\
+kmerPMTF~\cite{zhang2024kmerpmtf} & \emph{A.\ thaliana} & $221 \times 27{,}416$ & 3,646 & 0.06\% \\
+ & \emph{O.\ sativa} & $699 \times 42{,}189$ & 17,809 & 0.06\% \\
+ & \emph{P.\ persica} & $293 \times 26{,}873$ & 2,181 & 0.03\% \\
+ & \emph{S.\ lycopersicum} & $324 \times 34{,}658$ & 5,821 & 0.05\% \\
+\hline
+\end{tabularx}
+\end{table}
