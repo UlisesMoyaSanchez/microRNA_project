@@ -392,9 +392,13 @@ uniform negative almost for free but only ties a degree-matched one.}
 
 \subsection{Datasets}
 \label{sec:data}
-The claims of E1--E3 and E5--E8 rest on eight distinct graphs (Table~\ref{tab:datasets}); E4 uses each rerun paper's own released data, described with its rerun in \ref{app:nimgsa}.
-The OGB counts are nodes and edges rather than matrix dimensions and positives, so those
-columns are not comparable across groups. \S\ref{sec:comparison_design} describes how each graph is used.
+Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
+association matrices recovered from the surveyed papers, and two public link-prediction benchmarks from the
+Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets with open leaderboards. They
+carry the claims of E1--E3 and E5--E8; E4 instead uses each rerun paper's own released data, described with
+its rerun in \ref{app:nimgsa}. The two OGB rows count nodes and edges rather than matrix dimensions and
+positives, so those columns are not comparable across groups. \S\ref{sec:comparison_design} describes how
+each graph is used.
 
 \input{tables/table_datasets.tex}
 
@@ -416,8 +420,8 @@ could obtain (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa} and
 HLGNN-MDA~\cite{yu2022hlgnnmda}) share a byte-identical HMDD~\cite{li2014hmdd} matrix. Each comes
 from the paper's own repository, or a shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against
 that paper's reported counts. Three further papers were excluded because no usable data was
-recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data. ogbl-ddi and ogbl-ppa \cite{hu2020ogb} are public benchmarks with
-open leaderboards~\cite{ogb2026leaderboard}, used only as an external check on the model-free baselines. How closely each
+recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data. The two OGB benchmarks, ogbl-ddi and ogbl-ppa, are used only as an external check on the model-free
+baselines, read against their public leaderboards~\cite{ogb2026leaderboard}. How closely each
 case reproduces its paper's own evaluation is graded case by case in
 Table~\ref{tab:validation_cases}: Tier~1 is the paper's own exact test splits, Tier~2 an exact
 association matrix with a split we generate at the paper's stated ratio. Generated negatives are drawn
