@@ -289,8 +289,8 @@ the mechanism is dissected in full (\textbf{E7}) and a task that is not link pre
 \item It explains where the inflation comes from. It separates the two failure modes, whose
 relative weight depends on the graph, and shows that on our graph they are not independent but
 super-additive, an interaction we call \emph{compounded evaluation inflation}: auditing for one
-failure and not the other can still leave a headline inflated. It also shows that candidate columns
-which can never be positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
+failure and not the other can still leave a headline inflated. It also shows that candidate columns --- the diseases or genes a row
+can be paired with --- that can never be positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
 \S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
 \item It measures the model-free floor on other papers' own data, for seven surveyed papers and
 two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
@@ -434,18 +434,14 @@ instead keeps each test positive's disease and draws the miRNA. The floor is ave
 \paragraph{Our graph} We build a heterogeneous graph from public multiple-sclerosis
 single-cell RNA-seq data (blood, brain and cerebrospinal fluid) queried from the CZ
 CELLxGENE Census (release 2025-11-08) \cite{czi2025cellxgene}, combined with miRDB v6.0
-\cite{chen2020mirdb} miRNA--target interactions. Three node types (miRNA, gene and cell)
-are joined by regulatory, expression and co-expression edges, each with an automatically
-added reverse relation: 2,460 miRNAs, 3,000 genes and 110,798 cells, with 44,186
-miRNA$\to$gene, 16,682,321 cell$\to$gene and 828 gene--gene edges.
-Table~\ref{tab:datasets} counts miRNAs $\times$ genes, with the miRNA$\to$gene edges as
-positives. No node feature carries label information: miRNAs hold a learnable
-64-dimensional embedding, genes the mean log-normalized expression, and cells a
-50-dimensional PCA of their expression profile. The disease label attached to each cell is
-kept only as provenance and never enters the graph, the model input, the objective or any
-scoring head. Two construction bugs (co-expression gene selection and the cell-to-gene
-expression threshold) were fixed before the numbers reported here, and every headline
-number replicates its pre-fix value within one standard deviation.
+\cite{chen2020mirdb} miRNA--target interactions. Three node types --- 2,460 miRNAs, 3,000 genes and 110,798
+cells --- are joined by regulatory, expression and co-expression edges, each with an automatically added
+reverse relation; the 44,186 miRNA$\to$gene edges are the target edges of
+Table~\ref{tab:datasets}. No node feature carries label information: a learnable embedding on miRNAs,
+mean expression on genes, a PCA of expression on cells. The disease label attached to each cell is kept
+only as provenance and never enters the graph, the model input, the objective or any scoring head. Two
+construction bugs were fixed before the numbers reported here, and every headline number replicates its
+pre-fix value within one standard deviation.
 
 \paragraph{Candidate columns} For each graph we report two properties of its candidate columns, the diseases or genes a row can be paired with. A column is \emph{empty} when no association is known for it, and \emph{Empty} is the fraction of such columns. \emph{Gini} is the Gini coefficient of the column degrees, taken over all columns including the empty ones: 0 when every column is equally connected, 1 when all edges fall on one column.
 
@@ -694,10 +690,8 @@ essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy}
 
 \subsection{Why the floor is high on some graphs: empty columns (E6)}
 \label{sec:dead_columns}
-In a miRNA--disease matrix the columns are the diseases a miRNA can be paired with, and a
-column is \emph{empty} when no association is known for it, so it can never be a positive.
-Under uniform negatives such columns supply negatives that any scorer aware of degree
-rejects for free. MEAHNE~\cite{huang2022meahne} has 11{,}783 disease columns, 92.4\% of them empty, and CoupleMDA~\cite{li2025couplemda}
+An empty candidate column (\S\ref{sec:data}) can never hold a positive, so under uniform negatives such
+columns supply negatives that any degree-aware scorer rejects for free. MEAHNE~\cite{huang2022meahne} has 11{,}783 disease columns, 92.4\% of them empty, and CoupleMDA~\cite{li2025couplemda}
 55.7\%, while the other three surveyed graphs have none (Table~\ref{tab:protocol_grid}).
 
 \input{tables/table6_protocol_grid.tex}
