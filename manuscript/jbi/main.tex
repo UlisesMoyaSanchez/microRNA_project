@@ -262,8 +262,9 @@ li2025couplemda,zeng2025gonnmda,liu2024digamn,lu2024dgnmda,yu2022hlgnnmda,
 huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
 zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}. An audit of 21 of them found
 three gaps behind those numbers. First, 15 report no
-model-free baseline (a simple scorer with no trained parameters, such as node degree, used as a
-sanity-check floor). Second, 16 draw their negatives from unlabeled pairs without
+model-free baseline: a comparator with no trained parameters, such as node degree, whose score is the
+\emph{floor} a trained model must clear; the model's score minus that floor is the \emph{margin}
+(\S\ref{sec:baselines}). Second, 16 draw their negatives from unlabeled pairs without
 discussion. Third, for 12 of the 19 papers where the question applies (the other two never
 propagate over an interaction graph), it is unclear whether held-out edges are removed from
 the encoder's input (Table~\ref{tab:literature_survey}). The last two gaps are protocol failure modes, popularity-biased negative sampling and transductive edge
@@ -540,8 +541,8 @@ with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The
 its code trains it, so it asks whether what the published model learned goes beyond popularity, not how well the
 architecture could do if trained on matched negatives; where we tested the latter (HLGNN-MDA, HGDTI),
 \ref{app:nimgsa} reports it. Three to five seeds per paper;
-every scored set is audited by \texttt{protocheck} 0.2.0, and its best model-free score on the same pairs is the
-floor. The code runs from separate clones and is not redistributed, since most of it carries no licence.
+every scored set is audited by \texttt{protocheck} 0.2.0, and its floor (\S\ref{sec:baselines}) is computed on
+those same pairs. The code runs from separate clones and is not redistributed, since most of it carries no licence.
 
 \input{tables/table_experiments.tex}
 
@@ -553,8 +554,10 @@ and the margin is the model's score minus that floor. In link prediction it is a
 parameter-free topological heuristic: it ranks candidate pairs from the training-visible
 structure of the graph alone, so it measures how much of a reported AUROC the topology
 already provides. We use four (Table~\ref{tab:heuristics}), computed on the training edges
-only, and call them the model-free heuristics; the model-free floor on a graph is the AUROC
-of the best of them. Gene in-degree doubles as a sanity check: against degree-matched
+only, and call them the model-free heuristics. The model-free floor is the AUROC of the best of them on the
+same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
+own floor, and the two are reported separately wherever both are measured
+(Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
 negatives it should sit near 0.5 by construction. On the external matrices the floor is an
 AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards. For cell typing
 the equivalent comparator is a graph-free classifier on the same input features: nearest
@@ -719,7 +722,7 @@ rather than a decomposition.
 \end{figure}
 
 A model trained with uniform negatives and scored against degree-matched ones falls to AUROC
-$0.5352 \pm 0.0202$, indistinguishable from the in-degree floor (Table~\ref{tab:model_free_baselines}), so
+$0.5352 \pm 0.0202$, indistinguishable from what gene in-degree scores alone (Table~\ref{tab:model_free_baselines}), so
 uniform-negative training teaches popularity rather than miRNA-specific target information. The same
 fall occurs in every trained architecture in the grid (Figure~\ref{fig:negative_sampler_collapse}).
 
@@ -762,7 +765,7 @@ same expression, so the 0.9916 test accuracy could be the model recomputing its 
 graph-free controls on the PCA features test this: nearest-centroid reaches 0.4654 and logistic
 regression 0.6692 (Table~\ref{tab:celltype_control}). The trained model's 32-point gap to the
 better control is an order of magnitude above the 3.6 points the corrected link-prediction
-protocol leaves between the trained model and its topological floor. Here the graph does
+protocol leaves between the trained model and its model-free floor. Here the graph does
 substantial work and the same methodology leaves the number intact: the audit is discriminating
 rather than indiscriminate.
 
