@@ -533,8 +533,11 @@ inputs it does not release (MEAHNE's~\cite{huang2022meahne} metapath lists and s
 contact maps, ModulePred's~\cite{jia2024modulepred} cross-validation folds and negative counts). ModulePred is the
 least obvious of the three, since it does ship a runnable script: that script is a case study which trains on
 every association and never evaluates, and the fold files and negative counts its cross-validation functions
-read are absent. Fourteen papers qualify. Each rerun follows the same
-steps: the code as released; each leak the code holds removed in turn (test edges or test-derived kernels
+read are absent. Fourteen papers qualify. Each rerun follows the same steps.
+\emph{As released} is the code's own pipeline run end to end --- its data, its split, its negatives, its
+epoch selection and its own metric --- with nothing changed but the compatibility fixes above, so what it
+yields is the number the paper's own evaluation prints. The remaining steps correct that run one at a time:
+each leak the code holds removed in turn (test edges or test-derived kernels
 recomputed from the training pairs only); the epoch chosen on a validation split cut from the training pairs
 where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
 with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as
