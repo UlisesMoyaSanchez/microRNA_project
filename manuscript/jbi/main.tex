@@ -260,33 +260,27 @@ from microRNA targets and miRNA--disease links to drug--target interactions
 ahmad2026hybridgnn,yu2022hgdti,cao2024ngcn,zhang2024kmerpmtf,orro2026mirnadisease,
 li2025couplemda,zeng2025gonnmda,liu2024digamn,lu2024dgnmda,yu2022hlgnnmda,
 huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
-zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}. A literature
-audit of 21 papers in this space found three gaps behind those numbers. First, 15 report no
+zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}. An audit of 21 of them found
+three gaps behind those numbers. First, 15 report no
 model-free baseline (a simple scorer with no trained parameters, such as node degree, used as a
 sanity-check floor). Second, 16 draw their negatives from unlabeled pairs without
 discussion. Third, for 12 of the 19 papers where the question applies (the other two never
 propagate over an interaction graph), it is unclear whether held-out edges are removed from
-the encoder's input (Table~\ref{tab:literature_survey}). The last two
-gaps correspond to two protocol failure modes: popularity-biased negative sampling and
-transductive edge leakage. The first gap is a reporting omission. It is the check that
-would expose the other two. Neither failure mode is novel. Both are already documented
-in the broader link-prediction and knowledge-graph literature, reviewed below. What is
-missing is the connection between that literature and this subfield's reporting practice:
-the checks exist, but these papers do not apply them.
+the encoder's input (Table~\ref{tab:literature_survey}). The last two gaps are protocol failure modes, popularity-biased negative sampling and transductive edge
+leakage; the first is the reporting omission that would expose them. Neither failure mode is novel; both are documented in the broader
+link-prediction and knowledge-graph literature (\S\ref{sec:related}). What is missing is the connection to
+this subfield's reporting practice: the checks exist, but these papers do not apply them.
 
-This paper asks whether these high numbers are inflated by the evaluation protocol, rather
-than reflecting any one model or dataset. The survey of 21 papers shows what they leave
-unreported. We then measure what that costs in eight experiments, labelled E1--E8 and listed in
-Table~\ref{tab:experiments}. We retrain one architecture under both
-protocols on six graphs (our own, which we built, and five taken from the surveyed
-papers; \textbf{E1}), separate the two failure modes on each with model-free heuristics (\textbf{E2}), and compare nine
-further cases against a model-free floor: seven of the surveyed papers, evaluated on their own
-datasets (\textbf{E3}), and two public link-prediction benchmarks (\textbf{E5}). Where a surveyed paper releases
-code that runs, we rerun its own model, first as released and then with its protocol
-corrected; fourteen do (\textbf{E4}). We also ask why the floor is high on some graphs (\textbf{E6}). Our own graph
-is one of the six. Because we built it, it is also the one on which we can dissect the mechanism
-in full (\textbf{E7}) and test a task that is not link prediction (\textbf{E8}).
-This paper makes six contributions.
+This paper asks whether these high numbers are inflated by the evaluation protocol rather than
+reflecting any one model or dataset. Eight experiments measure what the survey's gaps cost
+(Table~\ref{tab:experiments}): one architecture retrained under both protocols on six graphs, our own and
+five taken from the surveyed papers (\textbf{E1}), with the two failure modes separated on each by
+model-free heuristics (\textbf{E2}); nine further cases read against a model-free floor, seven surveyed
+papers on their own data (\textbf{E3}) and two public benchmarks (\textbf{E5}); fourteen surveyed papers
+rerun from their own released code, as released and then corrected (\textbf{E4}); and why the floor is
+high on some graphs (\textbf{E6}). Our graph is one of the six, and because we built it, it is also where
+the mechanism is dissected in full (\textbf{E7}) and a task that is not link prediction is tested
+(\textbf{E8}). This paper makes six contributions.
 \begin{enumerate}
 \item It quantifies the inflation on six graphs. The conventional protocol overstates AUROC by
 0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.61--0.63
@@ -300,9 +294,9 @@ which can never be positive raise the model-free floor on their own (\S\ref{sec:
 \item It measures the model-free floor on other papers' own data, for seven surveyed papers and
 two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
 \item It reruns fourteen surveyed papers' own models from their released code, first as released
-and then with the protocol corrected step by step. Thirteen of the fourteen codes hold a flaw their
-text does not describe, such as test edges left in the graph, kernels computed from the full
-matrix or an epoch chosen on the test set; once it is removed and negatives are matched, only one
+and then with the protocol corrected step by step. Thirteen of the fourteen codes hold a flaw their text does
+not describe, such as test edges left in the graph or an epoch chosen on the test set; once it is
+removed and negatives are matched, only one
 clears its floor by more than 3.0 points, and only on a fully labelled benchmark whose matched
 negatives are measured non-binding pairs rather than unknown ones (\S\ref{sec:own_code}).
 \item On our own graph, it shows the effect follows the
@@ -311,9 +305,8 @@ included, and a cell-typing task survives the same audit (\S\ref{sec:mechanism},
 \S\ref{sec:celltype}).
 \item It proposes a minimum reporting standard with three requirements (a leak-free edge
 split, matched negative sampling, and a model-free baseline with its margin stated;
-Table~\ref{tab:correct_protocol}) and releases \texttt{protocheck}, an open-source tool
-that runs these checks on a user's own train and held-out pairs, so that anyone can check
-whether their data are ready before reporting a number. On 80 audits whose ground truth is known by
+Table~\ref{tab:correct_protocol}) and releases \texttt{protocheck}, an open-source tool that
+runs these checks on a user's own train and held-out pairs before a number is reported. On 80 audits whose ground truth is known by
 construction it flagged every seeded leak and negative mismatch, with no false alarm
 (\S\ref{sec:standard}).
 \end{enumerate}
