@@ -329,7 +329,19 @@ Popularity-biased negative sampling (Figure~\ref{fig:neg_sampling_mechanism}) is
 aiyappa2024implicit}, and has been documented specifically in network biology
 \cite{yilmaz2025biasaware}, the domain this paper's graph is drawn from. It likely descends from
 recommender-systems evaluation, where sampling few negatives per positive was adopted for convenience and
-only later shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured in the survey of \S\ref{sec:data}.
+only later shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured below.
+
+\paragraph{What this subfield reports} We coded the methods sections of 21 graph-learning papers on
+biomolecular association prediction (miRNA-, circRNA- and lncRNA--disease, drug--target, plant
+miRNA--target and gene--disease; six piloted, fifteen added later), two raters with disagreements
+adjudicated, for three things: whether held-out edges leave the encoder's input, how negatives are drawn,
+and whether a model-free baseline is reported with its margin. Table~\ref{tab:literature_survey} gives the
+counts, and the coding of each paper, with the passage it rests on, is released with our analysis code
+(Data availability). It records what each text says; what the released code does is measured in E4
+(\S\ref{sec:own_code}).
+
+\input{tables/table_survey_counts.tex}
+
 
 \begin{figure}[h!]
 \centering
@@ -393,7 +405,7 @@ uniform negative almost for free but only ties a degree-matched one.}
 \subsection{Datasets}
 \label{sec:data}
 Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
-association matrices recovered from the surveyed papers, and two public link-prediction benchmarks from the
+association matrices recovered from the surveyed papers (\S\ref{sec:related}), and two public link-prediction benchmarks from the
 Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets with open leaderboards. They
 carry the claims of E1--E3 and E5--E8; E4 instead uses each rerun paper's own released data, described with
 its rerun in \ref{app:nimgsa}. The two OGB rows count nodes and edges rather than matrix dimensions and
@@ -402,17 +414,6 @@ each graph is used.
 
 \input{tables/table_datasets.tex}
 
-\paragraph{Surveyed papers} The papers behind E3 and E4 come from a survey of 21 graph-learning papers on
-biomolecular association prediction (miRNA-, circRNA- and lncRNA-disease, drug-target, plant miRNA-target and
-gene-disease), six from a pilot sample and fifteen from a later expansion. Two
-raters read each paper's methods section in full and coded, with disagreements adjudicated, three things:
-whether held-out edges are removed from the encoder's input, how negatives are drawn, and whether a model-free
-baseline is reported with its margin. Table~\ref{tab:literature_survey} gives the counts; how each paper was
-coded, together with the passage the coding rests on, is released with our analysis code (Data availability).
-The coding records what each text says; what its released code does is
-measured in E4 (\S\ref{sec:own_code}).
-
-\input{tables/table_survey_counts.tex}
 
 \paragraph{External matrices and OGB} The five miRNA--disease matrices were recovered
 from the surveyed papers; three of the seven papers whose data we
