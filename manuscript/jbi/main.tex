@@ -405,31 +405,15 @@ uniform negative almost for free but only ties a degree-matched one.}
 \subsection{Datasets}
 \label{sec:data}
 Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
-association matrices recovered from the surveyed papers (\S\ref{sec:related}), the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
+association matrices recovered from the surveyed papers (\S\ref{sec:related}) and called the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
 Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets whose open
 leaderboards~\cite{ogb2026leaderboard} we read the model-free baselines against. They
 carry the claims of E1--E3 and E5--E8; the last block of the table summarises the data E4's
 fourteen papers run on, six of them matrices already listed above, with the rest given per paper in
-\ref{app:nimgsa}. The two OGB rows count nodes and edges rather than matrix dimensions and
-positives, so those columns are not comparable across groups. \S\ref{sec:comparison_design} describes how
-each graph is used.
+\ref{app:nimgsa}. \S\ref{sec:comparison_design} describes how each graph is used.
 
 \input{tables/table_datasets.tex}
 
-
-\paragraph{Where the surveyed matrices come from} The five miRNA--disease matrices were recovered
-from the surveyed papers; three of the seven papers whose data we
-could obtain (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa} and
-HLGNN-MDA~\cite{yu2022hlgnnmda}) share a byte-identical HMDD~\cite{li2014hmdd} matrix. Each comes
-from the paper's own repository, or a shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against
-that paper's reported counts. Three further papers were excluded because no usable data was
-recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data. How closely each
-case reproduces its paper's own evaluation is graded case by case in
-Table~\ref{tab:validation_cases}: Tier~1 is the paper's own exact test splits, Tier~2 an exact
-association matrix with a split we generate at the paper's stated ratio. Generated negatives are drawn
-as the paper's released code draws them, uniformly over every unknown pair, or as its text states where
-the split is unreleased (MEAHNE~\cite{huang2022meahne}); CoupleMDA's~\cite{li2025couplemda} sampler
-instead keeps each test positive's disease and draws the miRNA. The floor is averaged over four splits.
 
 \paragraph{Our graph} We build a heterogeneous graph from public multiple-sclerosis
 single-cell RNA-seq data (blood, brain and cerebrospinal fluid) queried from the CZ
@@ -442,6 +426,13 @@ mean expression on genes, a PCA of expression on cells. The disease label attach
 only as provenance and never enters the graph, the model input, the objective or any scoring head. Two
 construction bugs were fixed before the numbers reported here, and every headline number replicates its
 pre-fix value within one standard deviation.
+
+\paragraph{Where the surveyed matrices come from} Each of the five comes from the paper's own repository, or a
+shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against that paper's reported
+counts; three of the seven papers whose data we could obtain (MGCNSS~\cite{tian2024mgcnss},
+NIMGSA~\cite{jin2022nimgsa} and HLGNN-MDA~\cite{yu2022hlgnnmda}) turn out to share a byte-identical
+HMDD~\cite{li2014hmdd} matrix. Three further papers were excluded because no usable data was
+recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data.
 
 
 \subsection{Evaluation protocol}
@@ -489,7 +480,10 @@ v' \sim \mathcal{U}\bigl\{\, j : b(j) = b(v),\ (u,j)\notin E \,\bigr\},
 where $d_{\mathrm{tr}}(j)$ is the in-degree of node $j$ among training edges.
 Evaluation negatives are enumerated from that set rather than sampled, and \ref{app:sampler} gives the
 per-batch draw used in training, the policy for a bin the positive has exhausted and what that policy
-costs the floor. Within any single reported number the same type of negative, uniform or degree-matched, is used
+costs the floor. On a surveyed matrix whose split we generate, negatives are drawn as that paper's
+released code draws them, uniformly over every unknown pair, or as its text states where the split is
+unreleased (MEAHNE~\cite{huang2022meahne}); CoupleMDA's~\cite{li2025couplemda} sampler instead keeps
+each test positive's disease and draws the miRNA, and the floor is averaged over four splits. Within any single reported number the same type of negative, uniform or degree-matched, is used
 at training and at evaluation; mixing the two produces the ``mismatch
 %% STAGE (2026-11-03): evaluation sampler changed to the exact, nearest-bin one after the
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
@@ -630,7 +624,10 @@ peak validation AUROC, before that divergence begins.
 
 \subsection{Published results against a model-free floor (E3)}
 \label{sec:generalization}
-Table~\ref{tab:validation_cases} gives the ten cases: the seven surveyed papers are E3, the two OGB benchmarks E5 (\S\ref{sec:ogb}). Two results stand out for the papers. First, on
+Table~\ref{tab:validation_cases} gives the ten cases: the seven surveyed papers are E3, the two OGB
+benchmarks E5 (\S\ref{sec:ogb}). It grades how closely each reproduces its paper's own evaluation:
+Tier~1 is the paper's own exact test splits, Tier~2 an exact association matrix with a split we
+generate at the paper's stated ratio. Two results stand out for the papers. First, on
 the seven surveyed papers' own matrices the trained models beat the model-free floor by 2.5
 AUROC points on average per paper (1.6 per distinct graph), but the gap runs from $-7.0$
 points (MGCNSS~\cite{tian2024mgcnss}) to $+3.2$: on MEAHNE's~\cite{huang2022meahne} graph the heuristic beats the paper's own model
