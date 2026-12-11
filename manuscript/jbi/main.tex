@@ -853,41 +853,34 @@ and its features, not only the split.
 \subsection{Limitations}
 \label{sec:limitations}
 (i) The cross-architecture grid is one run per model; the inflation is an order of magnitude above the seed
-spread, but a repeated grid would strengthen it. (ii) Our heuristics are local; global ones (Katz \cite{katz1953status}, rooted
-PageRank \cite{liben2007link}) may sit higher, so the 3.6-point margin is an upper bound on how far the model exceeds a floor.
-(iii) None of the four trained models encodes pairwise structure as SEAL \cite{zhang2018seal}, NBFNet
-\cite{zhu2021nbfnet} or BUDDY \cite{chamberlain2023buddy} do, so 3.6 points is not a ceiling for trained models,
-and whether a structure-aware architecture closes it is open. (iv) The six-graph experiment retrains our
-architecture on each paper's graph, not each paper's model (the fourteen papers of E4 are the
-exceptions, Section~\ref{sec:own_code}), and six of the seven audited protocols are
-reconstructed from the paper's matrix and stated negative ratio; it shows that the conventional protocol inflates
-a trained model on those graphs, not that those papers' figures are inflated by that amount; a paper's own
-figure we measured only for these fourteen, NIMGSA's only approximately, since part of its similarity
-input could not be rebuilt without the held-out miRNAs, HybridGNN's on released data that differ from
-the dataset its paper describes, HGDTI's with a model module rebuilt from bytecode, since only a compiled
-one is released, and HiGLDP's with its MATLAB preprocessing ported to Python, which by itself costs 3.4
-points. Three more reruns follow the released code where it departs from the paper: NGCN's released model omits
-the graph convolution its paper describes, kmerPMTF's spectral layer is run with the $K=2$ of its README rather
-than the $K=1$ of its text and code default (Table~\ref{tab:kmerpmtf_rerun} gives both), and DTI-MHAPR is run
-for the 500 epochs its text states rather than the two its \texttt{main.py} sets, so what is measured in each is
-one of the two the paper offers. (v) The survey that
-motivates the study is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not
-itself a result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not
-lift the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
-recorded, and they concentrate on popular columns, which is where degree-matched negatives are drawn. The
-corrected protocol is therefore biased downward, and part of what we attribute to negative sampling is label
-noise. SaeGraphDTI's Davis benchmark is the one case where this does not apply, and it shows what the
-difference is worth: its matrix is fully labelled, so its matched negatives are measured non-binding pairs, and
-it is the only corrected model that keeps a wide margin over its floor, 12.3 to 13.0 points
-(Section~\ref{sec:own_code}). We measured how much on the canonical HMDD matrix, the one graph whose source release (HMDD v2.0) has a
-later one (v3.2) that its names can be matched against: v3.2 records 25\% of its degree-matched negatives as
-associations, against 10\% of its uniform ones (21 seeds, on the 201 of 380 diseases whose names match).
-Dropping those negatives lowers the heuristics' held-out drop from uniform to degree-matched negatives
-(Table~\ref{tab:protocol_grid}) from 0.31 to 0.26, so the associations known today explain about a sixth of it.
-This is a lower bound: v3.2 is itself incomplete, and the hidden positives it records score above the held-out
-positives on average, so a larger share cannot be ruled out. On our own graph, whose labels are miRDB
-predictions, it cannot be measured (\texttt{analysis/hmdd\_hidden\_positives.py}). We also leave unexplained why the margin over the floor widens under the corrected
-protocol on the five external graphs but narrows on ours (Section~\ref{sec:collapse_general}).
+spread, but a repeated grid would strengthen it. (ii) Our heuristics are local; global ones (Katz
+\cite{katz1953status}, rooted PageRank \cite{liben2007link}) may sit higher, so the 3.6-point margin is an
+upper bound on how far the model exceeds a floor. (iii) None of the four trained models encodes pairwise
+structure as SEAL \cite{zhang2018seal}, NBFNet \cite{zhu2021nbfnet} or BUDDY \cite{chamberlain2023buddy} do,
+so 3.6 points is not a ceiling for trained models, and whether a structure-aware architecture closes it is
+open. (iv) The six-graph experiment retrains our architecture on each paper's graph, not each paper's model
+(E4's fourteen papers are the exceptions, Section~\ref{sec:own_code}), and six of the seven audited protocols
+are reconstructed from the paper's matrix and stated negative ratio: it shows that the conventional protocol
+inflates a trained model on those graphs, not that those papers' figures are inflated by that amount. Four of
+the fourteen reruns are approximations, since NIMGSA's similarity input cannot be rebuilt without the held-out
+miRNAs, HybridGNN's released data differ from the dataset its paper describes, HGDTI ships its model module
+only compiled, and HiGLDP's MATLAB preprocessing had to be ported, which by itself costs 3.4 points. Three
+more (NGCN, kmerPMTF, DTI-MHAPR) follow the released code where it departs from the text, so each measures
+one of the two versions the paper offers; \ref{app:nimgsa} gives every case. (v) The survey that motivates
+the study is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a
+result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not lift
+the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
+recorded, and they concentrate on popular columns, which is where degree-matched negatives are drawn, so the
+corrected protocol is biased downward and part of what we attribute to negative sampling is label noise. On
+the canonical HMDD matrix, the one graph whose source release can be matched against a later one, the
+associations known today explain about a sixth of the drop from uniform to degree-matched negatives, and
+that share is a lower bound (\ref{app:sampler}); on our own graph, whose labels are miRDB predictions, it
+cannot be measured at all. SaeGraphDTI's Davis benchmark is the
+one case where the problem does not arise, and it shows what the difference is worth: its matrix is fully
+labelled, so its matched negatives are measured non-binding pairs, and it is the only corrected model that
+keeps a wide margin over its floor, 12.3 to 13.0 points (Section~\ref{sec:own_code}). We also leave
+unexplained why the margin over the floor widens under the corrected protocol on the five external graphs but
+narrows on ours (Section~\ref{sec:collapse_general}).
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1190,7 +1183,7 @@ query edge from its input and is then shown queries whose edge is absent; we did
 
 \input{tables/tableS8_kmerpmtf_rerun.tex}
 
-\section{Negative sampler implementation}
+\section{Negatives: sampler implementation and label noise}
 \label{app:sampler}
 During training, degree-matched negatives are drawn per batch with up to 16 draws from the set of
 Equation~\ref{eq:matched} and a uniform non-target of $u$ as the fallback. Evaluation negatives are
@@ -1199,6 +1192,15 @@ the bin, they come from the nearest bin that is not. On our graph the bins never
 external graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
 raises the model-free floor by 0.016--0.046 AUROC; the test that measures this is released with our
 analysis code (Data availability).
+
+How much of the uniform-to-matched drop is label noise rather than difficulty
+(Section~\ref{sec:limitations}, (vii)) is measurable on the canonical HMDD matrix alone, because the release
+its papers use (v2.0) has a later one (v3.2) that its names can be matched against. Over 21 seeds, on the 201
+of 380 diseases whose names match, v3.2 records 25\% of the degree-matched negatives as associations against
+10\% of the uniform ones. Dropping those negatives lowers the heuristics' held-out drop from uniform to
+degree-matched negatives (Table~\ref{tab:protocol_grid}) from 0.31 to 0.26, so the associations known today
+explain about a sixth of it. This is a lower bound: v3.2 is itself incomplete, and the hidden positives it
+records score above the held-out positives on average, so a larger share cannot be ruled out.
 \FloatBarrier
 
 \section{\texttt{protocheck}: implementation, validation and seven published evaluations}
