@@ -443,13 +443,15 @@ only as provenance and never enters the graph, the model input, the objective or
 construction bugs were fixed before the numbers reported here, and every headline number replicates its
 pre-fix value within one standard deviation.
 
-\paragraph{Candidate columns} The candidate columns of a graph are the diseases or genes a row can be paired with. A column is \emph{empty} when no association is known for it, so it can never hold a positive.
 
 \subsection{Evaluation protocol}
+\label{sec:protocol}
 Link prediction scores node pairs $(u,v)$. Let $E$ be the set of target edges, the links
 to predict: miRNA$\to$gene edges in our graph, miRNA--disease associations in the surveyed
 matrices, and the benchmark's own edges in OGB. Any other edge types a graph has (in ours,
-cell$\to$gene and gene--gene) are never held out. We evaluate every model under two
+cell$\to$gene and gene--gene) are never held out. The pairs a model may be asked to score are the rows of
+$E$ against its \emph{candidate columns}, the diseases or genes a row can be paired with; a candidate
+column is \emph{empty} when no association is known for it anywhere, so it can never hold a positive. We evaluate every model under two
 protocols. The \emph{conventional} protocol holds nothing out: every edge of $E$ stays in
 the message-passing graph and is also a supervision and evaluation target (``edges
 seen''), and negatives are drawn uniformly at random. The \emph{corrected} protocol holds test edges out of the message-passing graph and
@@ -690,7 +692,7 @@ essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy}
 
 \subsection{Why the floor is high on some graphs: empty columns (E6)}
 \label{sec:dead_columns}
-Under uniform negatives, empty candidate columns (\S\ref{sec:data}) supply negatives that any
+Under uniform negatives, empty candidate columns (\S\ref{sec:protocol}) supply negatives that any
 degree-aware scorer rejects for free. MEAHNE~\cite{huang2022meahne} has 11{,}783 disease columns, 92.4\% of them empty, and CoupleMDA~\cite{li2025couplemda}
 55.7\%, while the other three surveyed graphs have none (Table~\ref{tab:protocol_grid}).
 
