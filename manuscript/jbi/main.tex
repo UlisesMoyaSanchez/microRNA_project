@@ -321,23 +321,21 @@ construction it flagged every seeded leak and negative mismatch, with no false a
 \section{Related Work}
 \label{sec:related}
 Both failure modes have a history outside this subfield.
-Transductive edge leakage, where a held-out edge stays in the graph the encoder propagates over (Figure~\ref{fig:edge_split}), traces at least to the inverse-relation leak documented
-in FB15k, a knowledge-graph benchmark derived from Freebase \cite{toutanova2015observed}, and is actively
-being re-examined in the broader link-prediction literature
-\cite{zhu2023pitfalls,li2023evaluating}. The same failure recurs closer to this paper's
-own domain: a leakage problem inflating reported performance has been independently
-identified in miRNA--disease association prediction \cite{dong2020mirnaleakage}, and,
-contemporaneously, train/test redundancy has been shown to inflate knowledge-graph-embedding
-link prediction across several biomedical graphs, although that study's own permutation
-test found no evidence its models exploit node degree specifically, a useful contrast to
-the degree-driven bias we quantify below \cite{briere2026kgeleakage}.
+Transductive edge leakage (Figure~\ref{fig:edge_split}) traces at least to the inverse-relation leak
+documented in FB15k, a Freebase-derived knowledge-graph benchmark \cite{toutanova2015observed}, and is
+actively being re-examined in the broader link-prediction literature
+\cite{zhu2023pitfalls,li2023evaluating}. It recurs closer to this paper's own domain: a leakage problem inflating reported performance has been
+identified independently in miRNA--disease association prediction \cite{dong2020mirnaleakage}, and,
+contemporaneously, train/test redundancy has been shown to inflate knowledge-graph-embedding link
+prediction across several biomedical graphs, although that study's own permutation test found no evidence
+its models exploit node degree specifically, a useful contrast to the degree-driven bias we quantify below
+\cite{briere2026kgeleakage}.
 
 Popularity-biased negative sampling (Figure~\ref{fig:neg_sampling_mechanism}) is a known, quantified bias in link prediction generally \cite{kotnis2017analysis,
 aiyappa2024implicit}, and has been documented specifically in network biology
-\cite{yilmaz2025biasaware}, the domain this paper's graph is drawn from. Its likely
-historical root is recommender-systems evaluation practice, where sampling a small set
-of negatives per positive was adopted for computational convenience and only later
-shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured in the survey of \S\ref{sec:data}.
+\cite{yilmaz2025biasaware}, the domain this paper's graph is drawn from. It likely descends from
+recommender-systems evaluation, where sampling few negatives per positive was adopted for convenience and
+only later shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured in the survey of \S\ref{sec:data}.
 
 \begin{figure}[h!]
 \centering
