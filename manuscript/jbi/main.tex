@@ -135,13 +135,13 @@ Biomedical Interaction Graphs}
 %% affiliations). Keep Moya S\'anchez as last author unless told otherwise.
 
 \begin{abstract}
-\textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and our tool \texttt{protocheck} prevent it.
+\textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and \texttt{protocheck} prevent it.
 
-\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five published) and scored four model-free heuristics (topology-only scores) on ten cases: those graphs, two Open Graph Benchmark datasets and seven of 21 surveyed papers. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models and cell typing on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
+\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five published) and scored four model-free heuristics (topology only) on ten cases: those graphs, two Open Graph Benchmark datasets and seven of 21 surveyed papers. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models and cell typing on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five published graphs, a sixth or more of it label noise on the one graph we could check; on ours the two failures compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, and the heuristic won on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five published graphs, part of it label noise; on ours the two compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, the heuristic winning on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs, and thirteen of the fourteen codes held a flaw their text omits. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
 
-\textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a minimum reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
+\textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
 %% 2026-10-12: Abstract rewritten to follow the five contributions (C1 six graphs, C2 sources,
 %% C3 floor on other papers' data, C4 protocol not model, C5 standard + protocheck) and the
@@ -160,7 +160,7 @@ Biomedical Interaction Graphs}
 \begin{highlights}
 \item Correcting the protocol drops AUROC from 0.88--0.99 to 0.61--0.63 on six graphs.
 \item Negatives drive most of the loss on five graphs; empty columns alone raise the floor.
-\item On 7 of 21 papers' own data, trained models beat a model-free floor by 2.5 points.
+\item Rerun with their own code, 14 papers clear their floor by 3.0 pts at most, if at all.
 \item Four trained models inflate by 0.24--0.31 on our graph, a graph-free MLP included.
 \item Standard: leak-free split, matched negatives, baseline with margin; tool: protocheck.
 \end{highlights}
