@@ -443,7 +443,7 @@ only as provenance and never enters the graph, the model input, the objective or
 construction bugs were fixed before the numbers reported here, and every headline number replicates its
 pre-fix value within one standard deviation.
 
-\paragraph{Candidate columns} For each graph we report two properties of its candidate columns, the diseases or genes a row can be paired with. A column is \emph{empty} when no association is known for it, and \emph{Empty} is the fraction of such columns. \emph{Gini} is the Gini coefficient of the column degrees, taken over all columns including the empty ones: 0 when every column is equally connected, 1 when all edges fall on one column.
+\paragraph{Candidate columns} The candidate columns of a graph are the diseases or genes a row can be paired with. A column is \emph{empty} when no association is known for it, so it can never hold a positive.
 
 \subsection{Evaluation protocol}
 Link prediction scores node pairs $(u,v)$. Let $E$ be the set of target edges, the links
@@ -690,8 +690,8 @@ essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy}
 
 \subsection{Why the floor is high on some graphs: empty columns (E6)}
 \label{sec:dead_columns}
-An empty candidate column (\S\ref{sec:data}) can never hold a positive, so under uniform negatives such
-columns supply negatives that any degree-aware scorer rejects for free. MEAHNE~\cite{huang2022meahne} has 11{,}783 disease columns, 92.4\% of them empty, and CoupleMDA~\cite{li2025couplemda}
+Under uniform negatives, empty candidate columns (\S\ref{sec:data}) supply negatives that any
+degree-aware scorer rejects for free. MEAHNE~\cite{huang2022meahne} has 11{,}783 disease columns, 92.4\% of them empty, and CoupleMDA~\cite{li2025couplemda}
 55.7\%, while the other three surveyed graphs have none (Table~\ref{tab:protocol_grid}).
 
 \input{tables/table6_protocol_grid.tex}
