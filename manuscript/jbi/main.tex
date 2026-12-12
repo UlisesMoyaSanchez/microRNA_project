@@ -327,7 +327,7 @@ its models exploit node degree specifically, a useful contrast to the degree-dri
 
 Popularity-biased negative sampling (Figure~\ref{fig:neg_sampling_mechanism}) is a known, quantified bias in link prediction generally \cite{kotnis2017analysis,
 aiyappa2024implicit}, and has been documented specifically in network biology
-\cite{yilmaz2025biasaware}, the domain this paper's graph is drawn from. It likely descends from
+\cite{yilmaz2025biasaware}, the domain our graph is drawn from. It likely descends from
 recommender-systems evaluation, where sampling few negatives per positive was adopted for convenience and
 only later shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured below.
 
@@ -570,15 +570,15 @@ alongside the design.
 
 \subsection{Inflation across six graphs (E1, E2)}
 \label{sec:collapse_general}
-We retrain this paper's architecture from scratch under both protocols on six graphs
+We retrain our architecture from scratch under both protocols on six graphs
 (Table~\ref{tab:discrimination}). AUROC falls from
 0.879--0.992 under the conventional protocol to 0.612--0.633 once test edges are held out
 and negatives are degree-matched, an inflation of 0.263 to 0.380 on every graph. Six graphs
 that differ in size, density and source, one of them with different node types, land in the same 0.022-wide band. Our own
 graph's $+0.359$ is inside that range, near its upper end: it is a member of the
-distribution, not an outlier. The trained arm is our architecture on their graphs, not each
-paper's own model, so the table is evidence about the protocol, not about their reported
-numbers (Discussion); fourteen papers' own models are rerun in E4 (Section~\ref{sec:own_code}).
+distribution, not an outlier. The trained arm is our architecture, not each paper's model, so the table
+bears on the protocol and not on the papers' reported numbers (\S\ref{sec:limitations}); E4 reruns
+fourteen papers' own models (\S\ref{sec:own_code}).
 
 \input{tables/table7_discrimination.tex}
 
@@ -875,7 +875,7 @@ heuristic wins outright on MEAHNE's graph; rerun with their own released code, f
 above its floor on unknown pairs, and thirteen of the fourteen codes hold a flaw their text does not describe; on OGB the heuristic ranks 30th of 32 on ogbl-ddi and 14th of 27 on ogbl-ppa.
 On our graph the inflation recurs across four trained models, a graph-free MLP included, and
 cell typing survives the same audit by 32 points, so the effect follows the evaluation protocol, not the model.
-Under the corrected protocol our model exceeds its model-free floor by 3.6 points.
+Under the corrected protocol our architecture exceeds its model-free floor by 3.6 points.
 
 We propose a minimum reporting standard with three requirements: a leak-free edge split, matched negative
 sampling, and a model-free baseline with its margin stated. We release \texttt{protocheck}, an open-source
