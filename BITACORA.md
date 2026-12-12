@@ -2431,3 +2431,71 @@ results/comparison/saegraphdti_rerun.json ahora trae los 4 conjuntos (3 semillas
 MEDIDOS (la matriz está completa), no de pares desconocidos; el margen grande es contra no-unión medida y debe
 decirse así en el texto. SaeGraphDTI queda como el artículo con margen más claro de E4.
 Siguiente: integrar SaeGraphDTI y DTI-MHAPR en E4 (lista de pendientes de 2026-12-07 noche).
+
+---
+
+## 2026-12-11/12 — Revisión del manuscrito: recorte, vocabulario y estructura de Métodos y Resultados
+
+**Cambio de alcance.** El recorte a 6,000 palabras pasó de diferido a trabajo activo. El cuerpo
+bajó de 7,744 a ~6,530 palabras y de 62 a 61 páginas; el abstract está en 298 de 300. Siguen
+sobrando ~530. Los dos bloques grandes sin tocar son protocheck (718) y la Introducción (647).
+
+**Dimensiones de los datos de E4, leídas en el DGX** (`ssh login`, solo lecturas sobre
+`/raid/home/umoya/scripts/external_code/`). Dos hechos que no sabíamos:
+
+- **HGDTI, NGCN y el benchmark DC de DTI-MHAPR son la misma matriz**: 708 fármacos × 1,512
+  proteínas, 1,923 interacciones, la de DTINet. Tres de los catorce artículos de E4 comparten un
+  dataset, igual que otros tres comparten la HMDD canónica.
+- **HMCDA**: su hoja circRNA–enfermedad tiene 2,160 renglones pero **2,007 pares distintos**. Es la
+  duplicación que su rerun ya corregía; el conteo nunca se había establecido. En las tablas va 2,007.
+- Davis tiene **28.4 %** de densidad contra 0.9–3.0 % de los tres conjuntos de Yamanishi: es la
+  medición detrás de «fully labelled» y del porqué su columna matched no es comparable.
+
+Las veinte filas por artículo están en la tabla nueva del Apéndice B; la Tabla 1 lleva solo un bloque
+resumido de cuatro renglones por dominio.
+
+**Patrón encontrado y corregido: definiciones donde las dejó una versión anterior.** Siete casos, la
+mayoría detectados por el usuario leyendo:
+
+| Término | Qué pasaba | Dónde quedó |
+|---|---|---|
+| `external matrices` | Etiqueta falsa: nuestro grafo también viene de fuentes públicas. Cuatro nombres para el mismo conjunto | `surveyed matrices`, acuñado en §3.1 |
+| `our model` / `our architecture` | Tres nombres para lo entrenado, junto a 18 usos de `our graph` para el dato | `our graph` = dato, `our architecture` = modelo |
+| `candidate column` | Definido en §3.1 y **redefinido** al abrir E6 | §3.2, con `empty`; glosado en la contribución 2 |
+| `Empty` / `Gini` | Definidos en §3.1, columnas en la Tabla 9 | Caption; **Gini pasó a Métodos como Ec. 1** |
+| `transductive edge leakage` | Nota terminológica suelta; nada decía que nombra la condición «edges seen» | §3.2, atado al protocolo convencional |
+| `protocol grid` | Estructura definida en §3.2 **sin nombre**; seis variantes en circulación | Acuñado en §3.2; se conservan `headline` y `model-free` como las dos instancias |
+| piso / heurísticas | §3.3 decía «son lo que se corre en E2, E3, E5 y E6», que **enunciaba la conflación** | Dos trabajos: *floor* (E1, E3–E5, E7) y *stand-in* (E2, E6) |
+
+**La métrica implícita.** Tres tablas no decían qué miden: la 6 (AUROC), la 8 (AUROC en los catorce
+renglones, verificado uno por uno) y E5, donde el piso es **Hits@K y no AUROC** —§3.3 lo dice una vez y
+ni §4.4 ni la Tabla 5 lo repetían—. Corregido en los tres.
+
+**Reestructura de Métodos.** El orden era datos → protocolo → experimentos → instrumentos, así que el
+lector encontraba «las cuatro heurísticas» en §3.3 antes de que §3.4 dijera qué es una heurística.
+Ahora es **datos → protocolo → instrumentos → experimentos**, con la tabla de experimentos cerrando
+Métodos justo antes de Resultados. La encuesta de 21 artículos volvió a Related Work.
+
+**Material eliminado por decisión del autor**, con lo que el paper ya no dice:
+
+- La Figura 3 (colapso en seis grafos): era un subconjunto estricto de la Tabla 6, que además tiene los
+  pisos y los márgenes. Se perdió la imagen del colapso; los números están todos en la tabla.
+- Que nuestro grafo **no es un caso atípico** (+0.359 dentro del rango). Solo se puede inferir ya de los
+  renglones de la Tabla 6.
+- El párrafo de la asimetría de discriminación. Su hallazgo —que con el protocolo convencional un
+  modelo entrenado y un conteo de grados son indistinguibles, margen entre −0.63 y +0.33 puntos, y el
+  corregido los separa por 7.0–10.7— **se reinstaló en una oración en la Discusión**. Lo que sí quedó
+  fuera: la anomalía de nuestro grafo (margen que se cierra de +0.053 a +0.036) y que la hipótesis de
+  memorización se probó y quedó refutada.
+
+**Lección operativa.** Al reemplazar un bloque de §4.5 borré sin darme cuenta la línea `\input` de la
+Tabla 9. Las verificaciones pasaron —0 referencias indefinidas— porque el `.aux` de la corrida anterior
+todavía tenía la etiqueta. Lo delató que el conteo de palabras subió cuando debía bajar. **Cuando una
+edición borra un bloque, reconstruir desde cero** (`rm -f main.aux main.log ...`) antes de confiar en
+los chequeos.
+
+**Pendiente.** No se ha hecho push: 70+ commits locales en `feat/lp-audit`. Siguen los bloques
+`[STAGE / TODO]` de CRediT, financiamiento, agradecimientos y ética, que **se imprimen literalmente en
+el PDF**, más `TODO city` en la afiliación del IIEG y los DOI de Zenodo. La Tabla 5 es donde se acumulan
+los desajustes al editar Resultados —hoy E2 quedó describiendo una oración que ya no existía—: conviene
+re-verificarla entera antes de enviar.
