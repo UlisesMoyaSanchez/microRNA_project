@@ -504,8 +504,10 @@ and the margin is the model's score minus that floor. In link prediction it is a
 parameter-free topological heuristic: it ranks candidate pairs from the training-visible
 structure of the graph alone, so it measures how much of a reported AUROC the topology
 already provides. We use four (Table~\ref{tab:heuristics}), computed on the training edges
-only, and call them the model-free heuristics. They are the whole of what is run in E2, E3, E5 and E6,
-and they bound the trained models of E1, E4 and E7. The model-free floor is the AUROC of the best of them on the
+only, and call them the model-free heuristics. They do two jobs. As a \emph{floor} they bound a trained
+model's score, ours in E1 and E7 and the papers' own in E3, E4 and E5. As a \emph{stand-in} they are
+run in place of a trained model through the whole protocol grid, in E2 and E6, to show what the
+protocol does to a score when there is no learning in it at all. The model-free floor is the AUROC of the best of them on the
 same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
 own floor, and the two are reported separately wherever both are measured
 (Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
