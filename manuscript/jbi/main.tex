@@ -137,9 +137,9 @@ Biomedical Interaction Graphs}
 \begin{abstract}
 \textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and \texttt{protocheck} prevent it.
 
-\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five surveyed) and scored four model-free heuristics (topology only) on ten cases: those graphs, two Open Graph Benchmark datasets and seven of 21 surveyed papers. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models and cell typing on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
+\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five surveyed) and scored four model-free heuristics (topology only) on ten cases: those graphs, two Open Graph Benchmark datasets and seven of 21 surveyed papers. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs, part of it label noise; on ours the two compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, the heuristic winning on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs, and thirteen of the fourteen codes held a flaw their text omits. Four trained models inflated by 0.24--0.31, a graph-free MLP included; cell typing kept a 32-point margin. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs, part of it label noise; on ours the two compound. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, the heuristic winning on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs, and thirteen of the fourteen codes held a flaw their text omits. Four trained models inflated by 0.24--0.31, a graph-free MLP included. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -200,8 +200,8 @@ Biomedical Interaction Graphs}
 %% the kind of overreach this paper is about. Dropped from the bullet for length: that five
 %% of the six graphs come from published papers. If the 21-paper audit ever gets the
 %% highlight it still lacks, "published" belongs there instead.
-%% Bullet 3 now names our graph as the substrate -- it is where the architecture grid and
-%% the cell-typing control both run. This does not reopen the 2026-09-02 de-scaling of
+%% Bullet 3 now names our graph as the substrate -- it is where the architecture grid runs
+%% (the cell-typing control that also ran there was dropped on 2026-12-12). This does not reopen the 2026-09-02 de-scaling of
 %% our graph to "one graph among several": that decision was about not centring the
 %% paper's claim on it, and bullet 1 still carries the headline over all six graphs.
 %% 2026-09-09: bullet 3 trimmed from 93 to 81 chars, and "architectures" dropped for
@@ -280,8 +280,7 @@ model-free heuristics (\textbf{E2}); nine further cases read against a model-fre
 papers on their own data (\textbf{E3}) and two public benchmarks (\textbf{E5}); fourteen surveyed papers
 rerun from their own released code, as released and then corrected (\textbf{E4}); and why the floor is
 high on some graphs (\textbf{E6}). Our graph is one of the six, and because we built it, it is also where
-the mechanism is dissected in full (\textbf{E7}) and a task that is not link prediction is tested
-(\textbf{E8}). This paper makes six contributions.
+the mechanism is dissected in full (\textbf{E7}). This paper makes six contributions.
 \begin{enumerate}
 \item It quantifies the inflation on six graphs. The conventional protocol overstates AUROC by
 0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.61--0.63
@@ -302,8 +301,7 @@ clears its floor by more than 3.0 points, and only on a fully labelled benchmark
 negatives are measured non-binding pairs rather than unknown ones (\S\ref{sec:own_code}).
 \item On our own graph, it shows the effect follows the
 protocol and not the model. It recurs across four trained models, a graph-free MLP
-included, and a cell-typing task survives the same audit (\S\ref{sec:mechanism},
-\S\ref{sec:celltype}).
+included (\S\ref{sec:mechanism}).
 \item It proposes a minimum reporting standard with three requirements (a leak-free edge
 split, matched negative sampling, and a model-free baseline with its margin stated;
 Table~\ref{tab:correct_protocol}) and releases \texttt{protocheck}, an open-source tool that
@@ -408,7 +406,7 @@ Table~\ref{tab:datasets} describes the data this paper uses: eight distinct grap
 association matrices recovered from the surveyed papers (\S\ref{sec:related}) and called the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
 Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets whose open
 leaderboards~\cite{ogb2026leaderboard} we read the model-free baselines against. They
-carry the claims of E1--E3 and E5--E8; the last block of the table summarises the data E4's
+carry the claims of E1--E3 and E5--E7; the last block of the table summarises the data E4's
 fourteen papers run on, six of them matrices already listed above, with the rest given per paper in
 \ref{app:nimgsa}. \S\ref{sec:comparison_design} describes how each graph is used.
 
@@ -518,17 +516,13 @@ same pairs, and against the same negatives, as the model it bounds: each arm of 
 own floor, and the two are reported separately wherever both are measured
 (Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
 negatives it should sit near 0.5 by construction. On the surveyed matrices the floor is an
-AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards. For cell typing
-the equivalent comparator is a graph-free classifier on the same input features: nearest
-centroid, which has no fitted parameters beyond the class means, and logistic regression, a
-fitted linear model, both trained directly on the raw PCA features without message passing.
+AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards.
 
 \input{tables/table_heuristics.tex}
 
 On the two OGB graphs, which are homogeneous and undirected, we use the textbook one-hop forms of the same scores on the symmetrized training edges, plus Resource Allocation \cite{zhou2009local}, the strongest heuristic on ogbl-ppa's leaderboard; negatives are OGB's official ones.
 
-\paragraph{Models} A heterogeneous graph transformer carries E1 and the headline protocol grid of E7, and E8 scores
-that same trained model against the two graph-free controls above. E7 adds a homogeneous GCN, a
+\paragraph{Models} A heterogeneous graph transformer carries E1 and the headline protocol grid of E7, which adds a homogeneous GCN, a
 co-expression-ablation variant of the transformer and a graph-free MLP, plus a random-score reference
 that marks chance level, to separate what the protocol causes from what the architecture does.
 \ref{app:grid} gives the configurations; E3 and E4 train no model of ours.
@@ -541,9 +535,8 @@ inflation is a property of the protocol rather than of any single graph or model
 measured rather than assumed; our own graph (\S\ref{sec:data}) is one case among them, not
 the case they are built around. E1--E3 and E5 cover ten cases (our graph, seven surveyed
 papers and two OGB benchmarks) on eight distinct graphs, because three of the papers
-share one matrix; E4 reruns fourteen surveyed papers' own code. E6 asks what separates the graphs, and E7 and E8 use the one graph whose
-construction and training we control: E7 asks why the inflation arises, and E8 asks whether the
-audit also deflates a different task on that graph, cell typing, which is not link prediction.
+share one matrix; E4 reruns fourteen surveyed papers' own code. E6 asks what separates the graphs, and E7 uses the one graph whose
+construction and training we control, to ask why the inflation arises.
 
 \paragraph{The rerun procedure (E4)}
 \label{sec:methods_own_code}
@@ -714,21 +707,6 @@ so the levels are comparable with one another but not with Figure~\ref{fig:proto
 (\ref{app:grid}).
 
 
-\subsection{Cell-type classification control (E8)}
-\label{sec:celltype}
-The audit does not deflate every number it touches. This control moves to a different task on the
-same graph: classifying each cell's type (node classification). The label is the highest
-marker-gene score computed from the cell's expression and the only cell feature is a PCA of that
-same expression, so the 0.9916 test accuracy could be the model recomputing its own label. Two
-graph-free controls on the PCA features test this: nearest-centroid reaches 0.4654 and logistic
-regression 0.6692 (Table~\ref{tab:celltype_control}). The trained model's 32-point gap to the
-better control is an order of magnitude above the 3.6 points the corrected link-prediction
-protocol leaves between the trained model and its model-free floor. Here the graph does
-substantial work and the same methodology leaves the number intact: the audit is discriminating
-rather than indiscriminate.
-
-\input{tables/table4_celltype_control.tex}
-
 \section{Discussion}
 \label{sec:discussion}
 
@@ -760,7 +738,7 @@ the other two visible.
 None of this is specific to our graph or to one model. Five surveyed matrices that share no data
 with ours each lose 0.26--0.38 AUROC between the protocols and land in the same 0.612--0.633 band
 (Table~\ref{tab:discrimination}); four trained models inflate by 0.24--0.31, a graph-free MLP
-included, and cell typing on the same graph survives the same audit by 32 points (Section~\ref{sec:celltype}). The
+included (\S\ref{sec:mechanism}). The
 weakness against a floor also appears in published work. Across the seven surveyed papers the trained models
 beat the floor by 2.5 points on average, from 7.0 points above it (MGCNSS~\cite{tian2024mgcnss}) to 3.2 below it (MEAHNE~\cite{huang2022meahne}), and on
 ogbl-ppa a zero-parameter formula ranks 14th of 27, tied with BUDDY~\cite{chamberlain2023buddy}. OGB's leaderboards already list such heuristics~\cite{ogb2026leaderboard}, and the
@@ -858,8 +836,8 @@ Against the surveyed papers' own numbers, trained models beat that floor by 2.5 
 heuristic wins outright on MEAHNE's graph; rerun with their own released code, fourteen papers' models fall from
 0.78--1.00 to 0.50--0.90 once their leaks are removed and negatives are matched, none more than 3.0 points
 above its floor on unknown pairs, and thirteen of the fourteen codes hold a flaw their text does not describe; on OGB the heuristic ranks 30th of 32 on ogbl-ddi and 14th of 27 on ogbl-ppa.
-On our graph the inflation recurs across four trained models, a graph-free MLP included, and
-cell typing survives the same audit by 32 points, so the effect follows the evaluation protocol, not the model.
+On our graph the inflation recurs across four trained models, a graph-free MLP included,
+so the effect follows the evaluation protocol, not the model.
 Under the corrected protocol our architecture exceeds its model-free floor by 3.6 points.
 
 We propose a minimum reporting standard with three requirements: a leak-free edge split, matched negative

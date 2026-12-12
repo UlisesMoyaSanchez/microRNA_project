@@ -15,7 +15,6 @@ E4 & Does a paper's own model clear the floor once its protocol is corrected? & 
 E5 & Does the model-free floor behave the same outside this literature? & ogbl-ddi, ogbl-ppa~\cite{hu2020ogb}: one-hop forms of the same heuristics, leak-checked at runtime, read against the public leaderboards in Hits@$K$ & The heuristics reproduce the leaderboards: 30th of 32 on ogbl-ddi, 14th of 27 on ogbl-ppa~\cite{ogb2026leaderboard} & \S\ref{sec:ogb} \\
 E6 & Why is the model-free floor high on some graphs? & The five surveyed matrices, positives thinned from 100\% to 10\% (five seeds per point), and the canonical HMDD~\cite{li2014hmdd} matrix with empty candidate columns added; floor measured & Empty candidate columns alone raise the floor from 0.859 to 0.982 & \S\ref{sec:dead_columns} \\
 E7 & Does the inflation follow the protocol or the model? & Our graph: the transformer over the protocol grid (four seeds), and four trained models over it (one run each) with a random-score reference, all against the model-free floor & The transformer falls from 0.9867 to 0.6276, and four trained models inflate by 0.24--0.31, a graph-free MLP included & \S\ref{sec:mechanism} \\
-E8 & Does the audit also deflate cell typing, a different task? & Our graph's cell-type labels: the trained model against two graph-free controls (PCA features only) & Cell typing reaches 0.9916 against 0.4654 and 0.6692 for the graph-free controls, a 32-point gap, so the audit leaves it intact & \S\ref{sec:celltype} \\
 \hline
 \end{tabularx}}
 \end{table}
