@@ -456,11 +456,10 @@ positive.
 
 \input{tables/table_protocol_arms.tex}
 
-We use \emph{transductive edge leakage} for the specific condition audited here: a
-held-out edge left in the message-passing graph when its score is computed, so the
-encoder can, in effect, observe the edge it is later asked to predict, narrower than
-the general transductive/inductive distinction in graph learning, which is not itself a
-source of leakage. In the corrected protocol, 10\% of the edges of $E$ are held
+The edges seen'' condition of the conventional protocol is a leak, and we call it \emph{transductive
+edge leakage}: a held-out edge left in the message-passing graph when its score is computed, so the
+encoder can, in effect, observe the edge it is later asked to predict. The term is narrower than the
+general transductive/inductive distinction in graph learning, which is not itself a source of leakage. In the corrected protocol, 10\% of the edges of $E$ are held
 out for validation and 10\% for testing at random, and each held-out edge, with its
 automatically-added reverse relation, is removed from the message-passing graph in both
 directions. An automated battery of checks verifies this before any downstream number is
