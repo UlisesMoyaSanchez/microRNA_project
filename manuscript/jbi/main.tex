@@ -659,7 +659,10 @@ a counterexample, with 47.5\% empty columns and a floor indistinguishable from t
 evidence is instead a manipulation: adding empty columns to the canonical HMDD~\cite{li2014hmdd} matrix,
 which has none, and changing nothing else, raises its model-free floor from $0.859 \pm 0.014$ to
 $0.982 \pm 0.006$, and at 92.9\% empty columns it reaches $0.979$, the $0.9848$ that
-MEAHNE's~\cite{huang2022meahne} own graph gives under the same negatives.
+MEAHNE's~\cite{huang2022meahne} own graph gives under the same negatives. In this grid the uniform
+cells keep each positive's miRNA and draw the disease, the gene on our graph, and the canonical HMDD
+matrix appears twice because MGCNSS~\cite{tian2024mgcnss} is scored on its own five bundled folds: that
+row is their mean, and it has no negative-sampling axis because it carries the paper's own negatives.
 
 \input{tables/table6_protocol_grid.tex}
 
