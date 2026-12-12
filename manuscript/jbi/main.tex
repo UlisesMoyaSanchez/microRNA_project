@@ -473,13 +473,7 @@ A uniform negative pairs the source node $u$ of a positive with a target node dr
 uniformly at random. A degree-matched negative pairs it instead with a non-target node of
 similar popularity: target nodes are placed in eight log-spaced bins of in-degree,
 computed from training edges only, and each positive $(u,v)$ receives a negative $(u,v')$
-with $v'$ in the same bin as $v$:
-\begin{equation}
-v' \sim \mathcal{U}\bigl\{\, j : b(j) = b(v),\ (u,j)\notin E \,\bigr\},
-\qquad b(j)=\mathrm{bin}_8\bigl(\log(1+d_{\mathrm{tr}}(j))\bigr),
-\label{eq:matched}
-\end{equation}
-where $d_{\mathrm{tr}}(j)$ is the in-degree of node $j$ among training edges.
+drawn uniformly from the non-targets of $u$ whose bin is that of $v$.
 Evaluation negatives are enumerated from that set rather than sampled, and \ref{app:sampler} gives the
 per-batch draw used in training, the policy for a bin the positive has exhausted and what that policy
 costs the floor. On a surveyed matrix whose split we generate, negatives are drawn as that paper's
@@ -491,19 +485,10 @@ at training and at evaluation; mixing the two produces the ``mismatch
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
 %%   (BITACORA 2026-11-02/03; jobs 566-659, 670). Own graph unaffected (fallback 0%).
 trap'', an apparent difficulty measurement that is in fact an artifact of the distribution
-mismatch (Figure~\ref{fig:neg_sampling_mechanism}). In the headline grid
-(Figure~\ref{fig:protocol_grid}), the edges-seen row reports the uniform-negative-trained model
-under both evaluation regimes, and the edges-held-out row each model scored with the negative
-type it was trained on. The third requirement of the standard we
-propose concerns reporting rather than the protocol itself: a model-free baseline, whose
-margin over the trained model is stated alongside the headline number
-(\S\ref{sec:baselines}).
+mismatch (Figure~\ref{fig:neg_sampling_mechanism}).
 
 We report AUROC for link prediction, and accuracy and macro-F1 for cell
-typing, averaged over four random seeds where feasible. The model grid is a
-single run per model, on one GPU, by a driver separate from the multi-GPU
-headline runs; Results gives the effect-size argument for the single run and the
-comparability limit the driver difference imposes.
+typing, averaged over four random seeds where feasible. The model grid is a single run per model (\S\ref{sec:mechanism}).
 
 %% RESOLVED (2026-10-12): the minimum-reporting checklist (tab:correct_protocol) lives in the Discussion,
 %% in the subsection on the standard and protocheck (sec:standard), with the validation paragraph.
@@ -719,7 +704,9 @@ rather than a decomposition.
 
 \begin{figure}[h!]
 \includegraphics[width=\textwidth]{../../results/figures/manuscript/fig1_protocol_grid.pdf}
-\caption{Headline protocol grid: AUROC (mean $\pm$ std, 4 seeds) by edge split and negative sampler.}
+\caption{Headline protocol grid: AUROC (mean $\pm$ std, 4 seeds) by edge split and negative sampler.
+The edges-seen row reports the uniform-negative-trained model under both evaluation regimes; the
+edges-held-out row reports each model scored with the negative type it was trained on.}
 \label{fig:protocol_grid}
 \end{figure}
 
@@ -1184,8 +1171,15 @@ query edge from its input and is then shown queries whose edge is absent; we did
 
 \section{Negatives: sampler implementation and label noise}
 \label{app:sampler}
-During training, degree-matched negatives are drawn per batch with up to 16 draws from the set of
-Equation~\ref{eq:matched} and a uniform non-target of $u$ as the fallback. Evaluation negatives are
+Writing $d_{\mathrm{tr}}(j)$ for the in-degree of node $j$ among training edges, a degree-matched
+negative for the positive $(u,v)$ is
+\begin{equation}
+v' \sim \mathcal{U}\bigl\{\, j : b(j) = b(v),\ (u,j)\notin E \,\bigr\},
+\qquad b(j)=\mathrm{bin}_8\bigl(\log(1+d_{\mathrm{tr}}(j))\bigr).
+\label{eq:matched}
+\end{equation}
+During training these are drawn per batch with up to 16 draws from that set and a uniform non-target of
+$u$ as the fallback. Evaluation negatives are
 enumerated from that set instead of sampled; when it is empty, because $u$ already targets every node in
 the bin, they come from the nearest bin that is not. On our graph the bins never run out, but on the five
 surveyed graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
