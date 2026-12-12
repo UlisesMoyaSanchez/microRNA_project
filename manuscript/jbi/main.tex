@@ -578,19 +578,10 @@ that differ in size, density and source, one of them with different node types, 
 
 \input{tables/table7_discrimination.tex}
 
-Running the same $2\times2$ grid (Figure~\ref{fig:protocol_grid}) with the four model-free
-heuristics (Table~\ref{tab:heuristics}) instead of a trained model
-(Table~\ref{tab:protocol_grid}, in \S\ref{sec:dead_columns}) shows the inflation is not something only a trained model
-produces. Within a row only the adjacency the heuristics may see changes, so the inflation
-is attributable to the protocol alone: $+0.335$ to $+0.464$ across the six graphs, with our
-graph's $+0.342$ inside the range. How it divides between the two failures differs. On the
-five surveyed graphs the negative-sampling axis carries almost the whole effect
-($0.30$--$0.45$) and the edge split only $0.01$--$0.02$, because these association matrices
-are small and their heuristics lean on node degree, which a handful of masked edges barely
-moves. On the canonical HMDD matrix at least a sixth of the negative-sampling share is label
-noise (Section~\ref{sec:limitations}, (vii)). On our own graph both contribute and compound super-additively: the two axes sum to $0.272$ against a total of $0.342$. The
-canonical HMDD~\cite{li2014hmdd} matrix appears twice because MGCNSS~\cite{tian2024mgcnss} is scored on its own five bundled folds, and
-MGCNSS has no negative-sampling axis because it carries the paper's own negatives.
+Run with the four model-free heuristics instead of a trained model, the same grid inflates by $+0.335$
+to $+0.464$ across the six graphs (Table~\ref{tab:protocol_grid}). Within a row only the adjacency the
+heuristics may see changes, so the inflation is attributable to the protocol alone, and it is not
+something only a trained model produces.
 
 One asymmetry in Table~\ref{tab:discrimination} is measured but not explained. On the five
 surveyed graphs the conventional protocol leaves the trained model within 0.7 points of the
@@ -762,7 +753,12 @@ named in the literature is the interaction between the two failures: prior work 
 or popularity-biased negative sampling in isolation (Section~\ref{sec:related}),
 but on our graph they are super-additive (Figure~\ref{fig:protocol_grid}), so auditing for one and not the other
 can still miss an inflated headline: the \emph{compounded evaluation inflation} of
-\S\ref{sec:intro}. Empty candidate
+\S\ref{sec:intro}. How the two divide depends on the graph. Without a trained model
+(\S\ref{sec:collapse_general}) the negative-sampling axis carries almost the whole effect on the five
+surveyed matrices, $0.30$--$0.45$ against $0.01$--$0.02$ for the edge split, because they are small and
+their heuristics lean on node degree, which a handful of masked edges barely moves; on the canonical
+HMDD~\cite{li2014hmdd} matrix at least a sixth of that share is label noise
+(\S\ref{sec:limitations}, (vii)). On our graph the two axes sum to $0.272$ against a total of $0.342$. Empty candidate
 columns act through the second failure: under uniform negatives they supply negatives that any degree-aware
 scorer rejects for free, raising the model-free floor from 0.859 to 0.982 with no learning
 (Section~\ref{sec:dead_columns}). The model-free baseline is not a third source of inflation; it is what makes
