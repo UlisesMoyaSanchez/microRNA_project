@@ -1,11 +1,11 @@
 \begin{table}[!htbp]
-\caption{The inflation on every graph with a trained protocol grid (our architecture, mean of 4 seeds), and its margin over the best model-free heuristic. Conventional = edges seen, uniform negatives; corrected = edges held out, degree-matched negatives (exact sampler with nearest-bin fallback, \S\ref{sec:methods_negatives}). Model-free floors on the five surveyed graphs are means over the same four splits as the trained model.}
+\caption{The inflation on every graph with a trained protocol grid, and the margin over the best model-free heuristic. Every entry is AUROC, the mean of 4 seeds; margin is the trained score minus the model-free one in the same arm. Conventional = edges seen, uniform negatives; corrected = edges held out, degree-matched negatives (exact sampler with nearest-bin fallback, \S\ref{sec:methods_negatives}). Model-free floors on the five surveyed graphs are means over the same four splits as the trained model.}
 \label{tab:discrimination}
 \footnotesize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \hline
- & \multicolumn{3}{c}{Conventional protocol} & \multicolumn{3}{c}{Corrected protocol} \\
+ & \multicolumn{3}{c}{Conventional protocol (AUROC)} & \multicolumn{3}{c}{Corrected protocol (AUROC)} \\
 \cline{2-4}\cline{5-7}
 Graph & Our architecture & Model-free & Margin & Our architecture & Model-free & Margin \\
 \hline

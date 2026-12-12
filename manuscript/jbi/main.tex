@@ -571,7 +571,7 @@ alongside the design.
 \subsection{Inflation across six graphs (E1, E2)}
 \label{sec:collapse_general}
 We retrain this paper's architecture from scratch under both protocols on six graphs
-(Figure~\ref{fig:cross_graph_collapse}, Table~\ref{tab:discrimination}). AUROC falls from
+(Table~\ref{tab:discrimination}). AUROC falls from
 0.879--0.992 under the conventional protocol to 0.612--0.633 once test edges are held out
 and negatives are degree-matched, an inflation of 0.263 to 0.380 on every graph. Six graphs
 that differ in size, density and source, one of them with different node types, land in the same 0.022-wide band. Our own
@@ -579,12 +579,6 @@ graph's $+0.359$ is inside that range, near its upper end: it is a member of the
 distribution, not an outlier. The trained arm is our architecture on their graphs, not each
 paper's own model, so the table is evidence about the protocol, not about their reported
 numbers (Discussion); fourteen papers' own models are rerun in E4 (Section~\ref{sec:own_code}).
-
-\begin{figure}[h!]
-\includegraphics[width=\textwidth]{../../results/figures/manuscript/fig4_cross_graph_collapse.pdf}
-\caption{The same inflation on six graphs: this paper's architecture under the conventional and corrected protocols (mean over 4 seeds). Rows are sorted by inflation, our graph is in bold, and the band marks 0.612--0.633.}
-\label{fig:cross_graph_collapse}
-\end{figure}
 
 \input{tables/table7_discrimination.tex}
 
