@@ -537,28 +537,24 @@ share one matrix; E4 reruns fourteen surveyed papers' own code. E6 asks what sep
 construction and training we control: E7 asks why the inflation arises, and E8 asks whether the
 audit also deflates a different task on that graph, cell typing, which is not link prediction.
 
-\paragraph{Reruns with the papers' own code (E4)}
+\paragraph{The rerun procedure (E4)}
 \label{sec:methods_own_code}
 Every surveyed paper whose released code runs is rerun. ``Runs'' means it runs in the environment it pins, with
 only compatibility fixes (a missing import bridged, a module rebuilt from its released bytecode, MATLAB
 preprocessing ported line by line); the model and the training loop are imported unmodified. A paper is excluded,
 with the reason stated, when it releases no code (Orro~\cite{orro2026mirnadisease}, DGNMDA~\cite{lu2024dgnmda}),
 when its code link is empty or broken (GONNMDA~\cite{zeng2025gonnmda}, GPS-DTI~\cite{xiong2025gpsdti}), or when the code needs
-inputs it does not release (MEAHNE's~\cite{huang2022meahne} metapath lists and splits, iNGNN-DTI's~\cite{sun2024ingnndti} splits and
-contact maps, ModulePred's~\cite{jia2024modulepred} cross-validation folds and negative counts). ModulePred is the
-least obvious of the three, since it does ship a runnable script: that script is a case study which trains on
-every association and never evaluates, and the fold files and negative counts its cross-validation functions
-read are absent. Fourteen papers qualify. Each rerun follows the same steps.
+inputs it does not release (MEAHNE~\cite{huang2022meahne}, iNGNN-DTI~\cite{sun2024ingnndti},
+ModulePred~\cite{jia2024modulepred}). Fourteen papers qualify. Each rerun follows the same steps.
 \emph{As released} is the code's own pipeline run end to end --- its data, its split, its negatives, its
 epoch selection and its own metric --- with nothing changed but the compatibility fixes above, so what it
 yields is the number the paper's own evaluation prints. The remaining steps correct that run one at a time:
 each leak the code holds removed in turn (test edges or test-derived kernels
 recomputed from the training pairs only); the epoch chosen on a validation split cut from the training pairs
 where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
-with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as
-its code trains it, so it asks whether what the published model learned goes beyond popularity, not how well the
-architecture could do if trained on matched negatives; where we tested the latter (HLGNN-MDA, HGDTI),
-\ref{app:nimgsa} reports it. Three to five seeds per paper;
+with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as its code trains it, so it asks whether
+what the published model learned goes beyond popularity, not what the architecture could reach if trained on
+matched negatives (\ref{app:nimgsa} tests that for HLGNN-MDA and HGDTI). Three to five seeds per paper;
 every scored set is audited by \texttt{protocheck} 0.2.0, and its floor (\S\ref{sec:baselines}) is computed on
 those same pairs. The code runs from separate clones and is not redistributed, since most of it carries no licence.
 
@@ -907,6 +903,9 @@ correction. Steps are cumulative unless a table says otherwise; ``as released'' 
 negatives and epoch choice; degree-matched negatives use the exact sampler (\S\ref{sec:methods_negatives}); and the
 floor is \texttt{protocheck}'s best model-free score on the same pairs, which under leakage includes the input
 handed back. None of these codes is redistributed: each runs from a separate clone at the commit given.
+ModulePred~\cite{jia2024modulepred} is the least obvious of the three exclusions for unreleased inputs, since
+it does ship a runnable script: that script is a case study which trains on every association and never
+evaluates, and the fold files and negative counts its cross-validation functions read are absent.
 Table~\ref{tab:e4_datasets} gives the data each one runs on, read from the files its repository releases.
 
 \input{tables/tableS17_e4_datasets.tex}
