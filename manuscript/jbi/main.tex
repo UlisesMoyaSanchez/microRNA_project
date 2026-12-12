@@ -668,7 +668,9 @@ row is their mean, and it has no negative-sampling axis because it carries the p
 
 \subsection{Sources of the inflation on our graph (E7)}
 \label{sec:mechanism}
-The two corrections are not redundant. From the conventional 0.9867, matched negatives alone
+Holding test edges out of the message-passing graph and drawing degree-matched negatives, the two
+changes the corrected protocol makes (\S\ref{sec:protocol}), are not redundant. From the conventional
+0.9867, matched negatives alone
 lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while together they
 lower it by 0.359 (Figure~\ref{fig:protocol_grid}): the pair
 is super-additive. How the total divides depends on which is applied first (the negatives
