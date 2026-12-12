@@ -442,9 +442,12 @@ every target edge stays in the message-passing graph and is also a supervision a
 (``edges seen''), and negatives are drawn uniformly at random. The \emph{corrected} protocol holds test
 edges out of the message-passing graph and draws degree-matched negatives. The data, labels, model and
 metric are the same in both; the two differ only in what the encoder sees and how negatives are drawn
-(Table~\ref{tab:protocol_arms}). Crossing the two choices gives a $2\times2$ grid of edge split by
-negative sampler (Figure~\ref{fig:protocol_grid} gives the four cells for our model), which lets us
-attribute the inflation to each failure separately (\S\ref{sec:mechanism}).
+(Table~\ref{tab:protocol_arms}). Every number under either protocol is reported against a model-free
+floor computed on that arm's own pairs and negatives, so each arm carries its own floor
+(\S\ref{sec:baselines}). Crossing the two choices gives a
+$2\times2$ grid of edge split by negative sampler, which lets us attribute the inflation to each
+failure separately: E7 runs the full grid on our graph (Figure~\ref{fig:protocol_grid}) and E1 and E2
+run it across all six (\S\ref{sec:comparison_design}).
 
 Both protocols act on the same edges. Link prediction scores node pairs $(u,v)$, and $E$ is the set of
 target edges, the links to predict: miRNA$\to$gene edges in our graph, miRNA--disease associations in
@@ -540,7 +543,8 @@ and the margin is the model's score minus that floor. In link prediction it is a
 parameter-free topological heuristic: it ranks candidate pairs from the training-visible
 structure of the graph alone, so it measures how much of a reported AUROC the topology
 already provides. We use four (Table~\ref{tab:heuristics}), computed on the training edges
-only, and call them the model-free heuristics. The model-free floor is the AUROC of the best of them on the
+only, and call them the model-free heuristics. They are the whole of what is run in E2, E3, E5 and E6,
+and they bound the trained models of E1, E4 and E7. The model-free floor is the AUROC of the best of them on the
 same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
 own floor, and the two are reported separately wherever both are measured
 (Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
@@ -554,10 +558,11 @@ fitted linear model, both trained directly on the raw PCA features without messa
 
 On the two OGB graphs, which are homogeneous and undirected, we use the textbook one-hop forms of the same scores on the symmetrized training edges, plus Resource Allocation \cite{zhou2009local}, the strongest heuristic on ogbl-ppa's leaderboard; negatives are OGB's official ones.
 
-\paragraph{Models} The link-prediction experiments compare these baselines with four
-trained models (a heterogeneous graph transformer, a homogeneous GCN, a
-co-expression-ablation variant of the transformer, and a graph-free MLP) plus a
-random-score reference that ignores its input and marks chance level.
+\paragraph{Models} A heterogeneous graph transformer carries E1 and E7's headline grid, and E8 scores
+that same trained model against the two graph-free controls above. E7 adds a homogeneous GCN, a
+co-expression-ablation variant of the transformer and a graph-free MLP, plus a random-score reference
+that marks chance level, to separate what the protocol causes from what the architecture does.
+\ref{app:grid} gives the configurations; E3 and E4 train no model of ours.
 
 \section{Results}
 \label{sec:results}
