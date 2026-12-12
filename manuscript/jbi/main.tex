@@ -607,6 +607,10 @@ is a number transferred from other papers, not measured on its own data.
 E3 sets a published number against a floor; it cannot say what the paper's model does once its protocol is
 corrected. Fourteen of the 21 surveyed papers are rerun from their released code (\S\ref{sec:methods_own_code}), and
 Table~\ref{tab:own_code} gives each: as released, with its leak removed, and against degree-matched negatives.
+Its corrected floor is E3's floor recomputed on the pairs that paper's own corrected run scores, so for the
+six papers in both tables the two agree where the correction leaves the scored pairs alone
+(DiGAMN~\cite{liu2024digamn}, CoupleMDA~\cite{li2025couplemda}, CKSNP-GNN~\cite{li2022cksnpgnn}) and differ
+where it does not, by up to 4.5 points for NIMGSA~\cite{jin2022nimgsa}.
 Three results follow. First, the released code reproduces or exceeds the published number in thirteen of the
 fourteen, within 0.5 points in eight; HMCDA's~\cite{liang2023hmcda} does not (0.832 against 0.9135), because its
 own early stopping keeps the first epoch in seven of ten runs. Second, thirteen of the fourteen codes hold a
