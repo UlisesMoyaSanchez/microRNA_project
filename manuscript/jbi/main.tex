@@ -678,7 +678,7 @@ lower it by 0.062 with edges seen but 0.182 with edges held out), so we report t
 rather than a decomposition.
 
 \begin{figure}[h!]
-\includegraphics[width=\textwidth]{../../results/figures/manuscript/fig1_protocol_grid.pdf}
+\includegraphics[width=0.72\textwidth]{../../results/figures/manuscript/fig1_protocol_grid.pdf}
 \caption{Headline protocol grid: AUROC (mean $\pm$ std, 4 seeds) by edge split and negative sampler.
 The edges-seen row reports the uniform-negative-trained model under both evaluation regimes; the
 edges-held-out row reports each model scored with the negative type it was trained on.}
@@ -691,7 +691,7 @@ uniform-negative training teaches popularity rather than miRNA-specific target i
 fall occurs in every trained architecture in the grid (Figure~\ref{fig:negative_sampler_collapse}).
 
 \begin{figure}[h!]
-\includegraphics[width=\textwidth]{../../results/figures/manuscript/fig3_negative_sampler_collapse.pdf}
+\includegraphics[width=0.8\textwidth]{../../results/figures/manuscript/fig3_negative_sampler_collapse.pdf}
 \caption{Every architecture trained with uniform negatives, scored under both regimes. Chance is a random scorer; the gene in-degree heuristic is in Table~\ref{tab:heuristics}.}
 \label{fig:negative_sampler_collapse}
 \end{figure}
@@ -700,10 +700,9 @@ fall occurs in every trained architecture in the grid (Figure~\ref{fig:negative_
 
 Nor is the inflation specific to one model. Four trained models (the transformer, a
 homogeneous GCN, a co-expression ablation and a graph-free MLP) inflate by 0.24--0.31 AUROC
-between the two protocols, the MLP included (Figure~\ref{fig:architecture_inflation}), while a
-random scorer stays at chance in every cell ($-0.004$), as it must. Left untrained, the same
-transformer and GCN also stay at chance over five initialisations ($-0.004 \pm 0.013$ and
-$-0.006 \pm 0.024$; Table~\ref{tab:architecture_grid}), so on our graph the inflation comes with
+between the two protocols, the MLP included, while a random scorer stays at chance in every cell
+($-0.004$). Left untrained, the same transformer and GCN also stay at chance over five
+initialisations ($-0.004 \pm 0.013$ and $-0.006 \pm 0.024$; Table~\ref{tab:architecture_grid}), so on our graph the inflation comes with
 training under the protocol; this is architecture-specific, since an untrained GCN with a
 dot-product decoder over a bipartite association matrix can already rank by degree. Each trained
 row is a single run on one GPU,
@@ -714,11 +713,6 @@ row is a single run on one GPU,
 so the levels are comparable with one another but not with Figure~\ref{fig:protocol_grid}
 (\ref{app:grid}).
 
-\begin{figure}[h!]
-\includegraphics[width=\textwidth]{../../results/figures/manuscript/fig2_architecture_inflation.pdf}
-\caption{Inflation across four trained models, with a random-score reference at chance level (single seed, one GPU; \ref{app:grid}).}
-\label{fig:architecture_inflation}
-\end{figure}
 
 \subsection{Cell-type classification control (E8)}
 \label{sec:celltype}
@@ -875,7 +869,7 @@ on biomedical interaction graphs can audit before reporting a headline number.
 
 \appendix
 \setcounter{table}{0}
-\section{\texorpdfstring{AUROC behind Figure~\ref{fig:architecture_inflation}}{AUROC behind the architecture comparison}}
+\section{AUROC of each architecture under the protocol grid}
 \label{app:grid}
 
 \input{tables/tableS1_architecture_grid.tex}
