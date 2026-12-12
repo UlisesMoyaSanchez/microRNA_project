@@ -455,7 +455,13 @@ the surveyed matrices, and the benchmark's own edges in OGB. Any other edge type
 cell$\to$gene and gene--gene) are never held out. The pairs a model may be asked to score are the rows
 of $E$ against its \emph{candidate columns}, the diseases or genes a row can be paired with; a
 candidate column is \emph{empty} when no association is known for it anywhere, so it can never hold a
-positive.
+positive. How unevenly the known associations fall across those columns is their Gini coefficient: writing
+$d_{(1)} \le \cdots \le d_{(n)}$ for the column degrees in ascending order,
+\begin{equation}
+G = \frac{\sum_{i=1}^{n}\,(2i-n-1)\,d_{(i)}}{n \sum_{i=1}^{n} d_{(i)}},
+\label{eq:gini}
+\end{equation}
+which is 0 when every column is equally connected and 1 when all the edges fall on one.
 
 \input{tables/table_protocol_arms.tex}
 
