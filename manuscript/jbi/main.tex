@@ -583,16 +583,6 @@ to $+0.464$ across the six graphs (Table~\ref{tab:protocol_grid}). Within a row 
 heuristics may see changes, so the inflation is attributable to the protocol alone, and it is not
 something only a trained model produces.
 
-The corrected protocol is also the one that discriminates. On the five surveyed graphs the
-conventional protocol leaves the trained model within 0.7 points of the best heuristic and behind it
-on two, so a trained model and a degree count cannot be told apart; the corrected protocol opens that
-margin to 7.0--10.7 points (Table~\ref{tab:discrimination}). Our graph is the exception: its margin
-narrows instead, from $+0.053$ to $+0.036$. Memorisation of training edges does not explain that ---
-per-epoch losses diverge the same way on the five graphs with nothing to memorise --- and we report it
-as an open observation, like the candidate-space correlation in \S\ref{sec:dead_columns}; it does not
-affect the figures, since every checkpoint is selected at peak validation AUROC, before that
-divergence begins.
-
 \subsection{Published results against a model-free floor (E3)}
 \label{sec:generalization}
 Table~\ref{tab:validation_cases} gives the ten cases: the seven surveyed papers are E3, the two OGB
