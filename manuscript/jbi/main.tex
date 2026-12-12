@@ -710,11 +710,13 @@ so the levels are comparable with one another but not with Figure~\ref{fig:proto
 \section{Discussion}
 \label{sec:discussion}
 
-Collapsing to chance the moment gene in-degree is closed off (Table~\ref{tab:model_free_baselines}) is the
-signature of shortcut learning \cite{geirhos2020shortcut}, not of a harder evaluation. The corrected
-protocol is also the one that discriminates: on the five surveyed graphs the conventional protocol
-leaves the trained model's margin over the best heuristic between $-0.63$ and $+0.33$ points, while
-the corrected protocol opens it to $+7.0$ to $+10.7$ (Table~\ref{tab:discrimination}).
+The corrected protocol is not merely a harder test; it is the one that discriminates. On the five
+surveyed graphs the conventional protocol leaves the trained model's margin over the best heuristic
+between $-0.63$ and $+0.33$ points, while the corrected protocol opens it to $+7.0$ to $+10.7$
+(\S\ref{sec:collapse_general}, Table~\ref{tab:discrimination}). On our own graph the architecture
+collapses to chance once gene in-degree is closed off (\S\ref{sec:mechanism},
+Table~\ref{tab:model_free_baselines}), the signature of shortcut learning
+\cite{geirhos2020shortcut} rather than of a harder evaluation.
 
 What we have not found named in the literature is the interaction between the two failures: prior work
 studies transductive edge leakage or popularity-biased negative sampling in isolation
