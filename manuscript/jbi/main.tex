@@ -555,8 +555,10 @@ where the code chose it on the test set; and the corrected model scored against 
 with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as its code trains it, so it asks whether
 what the published model learned goes beyond popularity, not what the architecture could reach if trained on
 matched negatives (\ref{app:nimgsa} tests that for HLGNN-MDA and HGDTI). Three to five seeds per paper;
-every scored set is audited by \texttt{protocheck} 0.2.0, and its floor (\S\ref{sec:baselines}) is computed on
-those same pairs. The code runs from separate clones and is not redistributed, since most of it carries no licence.
+every scored set is audited by \texttt{protocheck} 0.2.0 --- the open-source checker we release, which reads
+an experiment's saved pairs and negatives and reports for each requirement whether it holds, fails, or could
+not be checked (\S\ref{sec:standard}) --- and its floor (\S\ref{sec:baselines}) is computed on those same
+pairs. The code runs from separate clones and is not redistributed, since most of it carries no licence.
 
 \input{tables/table_experiments.tex}
 
