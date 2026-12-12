@@ -445,8 +445,8 @@ metric are the same in both; the two differ only in what the encoder sees and ho
 (Table~\ref{tab:protocol_arms}). Every number under either protocol is reported against a model-free
 floor computed on that arm's own pairs and negatives, so each arm carries its own floor
 (\S\ref{sec:baselines}). Crossing the two choices gives a
-$2\times2$ grid of edge split by negative sampler, which lets us attribute the inflation to each
-failure separately: E7 runs the full grid on our graph (Figure~\ref{fig:protocol_grid}) and E1 and E2
+$2\times2$ \emph{protocol grid} of edge split by negative sampler, which lets us attribute the inflation
+to each failure separately: E7 runs it on our graph (Figure~\ref{fig:protocol_grid}) and E1 and E2
 run it across all six (\S\ref{sec:comparison_design}).
 
 Both protocols act on the same edges. Link prediction scores node pairs $(u,v)$, and $E$ is the set of
@@ -527,7 +527,7 @@ fitted linear model, both trained directly on the raw PCA features without messa
 
 On the two OGB graphs, which are homogeneous and undirected, we use the textbook one-hop forms of the same scores on the symmetrized training edges, plus Resource Allocation \cite{zhou2009local}, the strongest heuristic on ogbl-ppa's leaderboard; negatives are OGB's official ones.
 
-\paragraph{Models} A heterogeneous graph transformer carries E1 and E7's headline grid, and E8 scores
+\paragraph{Models} A heterogeneous graph transformer carries E1 and the headline protocol grid of E7, and E8 scores
 that same trained model against the two graph-free controls above. E7 adds a homogeneous GCN, a
 co-expression-ablation variant of the transformer and a graph-free MLP, plus a random-score reference
 that marks chance level, to separate what the protocol causes from what the architecture does.
