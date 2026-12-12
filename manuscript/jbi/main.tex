@@ -651,20 +651,17 @@ essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy}
 \subsection{Why the model-free floor is high on some graphs: empty columns (E6)}
 \label{sec:dead_columns}
 Two of the surveyed graphs carry empty candidate columns (\S\ref{sec:protocol}) and three carry none
-(Table~\ref{tab:protocol_grid}), and the floor is higher where they are.
+(Table~\ref{tab:protocol_grid}). Sparsity is not what separates them: thinning the positives of each
+graph lowers the model-free floor on all five instead of raising it (Spearman $\rho = +0.60$ to $+1.00$
+against density). Nor does any descriptive statistic separate the six significantly (empty-column
+fraction $\rho = +0.70$, $p = 0.12$; column-degree Gini $\rho = +0.77$, $p = 0.07$), and our own graph is
+a counterexample, with 47.5\% empty columns and a floor indistinguishable from the graphs with none. The
+evidence is instead a manipulation: adding empty columns to the canonical HMDD~\cite{li2014hmdd} matrix,
+which has none, and changing nothing else, raises its model-free floor from $0.859 \pm 0.014$ to
+$0.982 \pm 0.006$, and at 92.9\% empty columns it reaches $0.979$, the $0.9848$ that
+MEAHNE's~\cite{huang2022meahne} own graph gives under the same negatives.
 
 \input{tables/table6_protocol_grid.tex}
-
-Sparsity is not the explanation: thinning the positives of each graph lowers the
-model-free floor on all five surveyed graphs (Spearman $\rho = +0.60$ to $+1.00$ against
-density) instead of raising it. Across the six graphs no descriptive statistic separates
-them significantly (empty-column fraction $\rho = +0.70$, $p = 0.12$; column-degree Gini
-$\rho = +0.77$, $p = 0.07$), and our own graph is a counterexample, with 47.5\% empty columns
-and a floor indistinguishable from the graphs with none. The direct evidence is a
-manipulation. Adding empty columns to the canonical HMDD~\cite{li2014hmdd} matrix, which has none, and nothing
-else, raises its model-free floor from $0.859 \pm 0.014$ to $0.982 \pm 0.006$. At 92.9\%
-empty columns, close to MEAHNE's 92.4\%, it reaches $0.979$, reproducing the $0.9848$ that MEAHNE's own graph gives under the same
-negatives (Table~\ref{tab:protocol_grid}) from a graph that shares none of its data.
 
 \subsection{Sources of the inflation on our graph (E7)}
 \label{sec:mechanism}
