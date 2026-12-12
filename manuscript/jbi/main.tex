@@ -604,11 +604,10 @@ is a number transferred from other papers, not measured on its own data.
 
 \subsection{The papers' own models, with their protocols corrected (E4)}
 \label{sec:own_code}
-E3 measures each published number against the floor of Table~\ref{tab:validation_cases}, the best
-heuristic on that paper's own matrix and negatives, but it never runs the paper's model, so it cannot
-say how that model scores once the flaws in its protocol are removed. Fourteen of the 21 surveyed papers are rerun from their released code (\S\ref{sec:methods_own_code}), and
+Fourteen of the 21 surveyed papers are rerun from their released code (\S\ref{sec:methods_own_code}), and
 Table~\ref{tab:own_code} gives each: as released, with its leak removed, and against degree-matched negatives.
-Its corrected floor is E3's floor recomputed on the pairs that paper's own corrected run scores, so for the
+Its corrected floor is the floor E3 measures (\S\ref{sec:generalization}) recomputed on the pairs that
+paper's own corrected run scores, so for the
 six papers in both tables the two agree where the correction leaves the scored pairs alone
 (DiGAMN~\cite{liu2024digamn}, CoupleMDA~\cite{li2025couplemda}, CKSNP-GNN~\cite{li2022cksnpgnn}) and differ
 where it does not, by up to 4.5 points for NIMGSA~\cite{jin2022nimgsa}.
