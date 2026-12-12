@@ -496,10 +496,39 @@ typing, averaged over four random seeds where feasible. The model grid is a sing
 %% RESOLVED (2026-10-12): the minimum-reporting checklist (tab:correct_protocol) lives in the Discussion,
 %% in the subsection on the standard and protocheck (sec:standard), with the validation paragraph.
 
+\subsection{Baselines and models}
+\label{sec:baselines}
+\paragraph{Model-free baselines} A model-free baseline is a comparator that does not use
+the machinery of the model under test. Its score is the floor a trained model must clear,
+and the margin is the model's score minus that floor. In link prediction it is a
+parameter-free topological heuristic: it ranks candidate pairs from the training-visible
+structure of the graph alone, so it measures how much of a reported AUROC the topology
+already provides. We use four (Table~\ref{tab:heuristics}), computed on the training edges
+only, and call them the model-free heuristics. They are the whole of what is run in E2, E3, E5 and E6,
+and they bound the trained models of E1, E4 and E7. The model-free floor is the AUROC of the best of them on the
+same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
+own floor, and the two are reported separately wherever both are measured
+(Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
+negatives it should sit near 0.5 by construction. On the surveyed matrices the floor is an
+AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards. For cell typing
+the equivalent comparator is a graph-free classifier on the same input features: nearest
+centroid, which has no fitted parameters beyond the class means, and logistic regression, a
+fitted linear model, both trained directly on the raw PCA features without message passing.
+
+\input{tables/table_heuristics.tex}
+
+On the two OGB graphs, which are homogeneous and undirected, we use the textbook one-hop forms of the same scores on the symmetrized training edges, plus Resource Allocation \cite{zhou2009local}, the strongest heuristic on ogbl-ppa's leaderboard; negatives are OGB's official ones.
+
+\paragraph{Models} A heterogeneous graph transformer carries E1 and E7's headline grid, and E8 scores
+that same trained model against the two graph-free controls above. E7 adds a homogeneous GCN, a
+co-expression-ablation variant of the transformer and a graph-free MLP, plus a random-score reference
+that marks chance level, to separate what the protocol causes from what the architecture does.
+\ref{app:grid} gives the configurations; E3 and E4 train no model of ours.
+
 \subsection{Experimental design}
 \label{sec:comparison_design}
-The protocol defined above is applied in eight experiments, ordered as Results reports
-them; Table~\ref{tab:experiments} gives each one's question, data and main result. E1--E5 compare graphs and papers, so that whether the
+The protocol and comparators defined above are applied in eight experiments, ordered as Results
+reports them; Table~\ref{tab:experiments} gives each one's question, data and main result. E1--E5 compare graphs and papers, so that whether the
 inflation is a property of the protocol rather than of any single graph or model can be
 measured rather than assumed; our own graph (\S\ref{sec:data}) is one case among them, not
 the case they are built around. E1--E3 and E5 cover ten cases (our graph, seven surveyed
@@ -534,35 +563,6 @@ every scored set is audited by \texttt{protocheck} 0.2.0, and its floor (\S\ref{
 those same pairs. The code runs from separate clones and is not redistributed, since most of it carries no licence.
 
 \input{tables/table_experiments.tex}
-
-\subsection{Baselines and models}
-\label{sec:baselines}
-\paragraph{Model-free baselines} A model-free baseline is a comparator that does not use
-the machinery of the model under test. Its score is the floor a trained model must clear,
-and the margin is the model's score minus that floor. In link prediction it is a
-parameter-free topological heuristic: it ranks candidate pairs from the training-visible
-structure of the graph alone, so it measures how much of a reported AUROC the topology
-already provides. We use four (Table~\ref{tab:heuristics}), computed on the training edges
-only, and call them the model-free heuristics. They are the whole of what is run in E2, E3, E5 and E6,
-and they bound the trained models of E1, E4 and E7. The model-free floor is the AUROC of the best of them on the
-same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
-own floor, and the two are reported separately wherever both are measured
-(Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
-negatives it should sit near 0.5 by construction. On the surveyed matrices the floor is an
-AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards. For cell typing
-the equivalent comparator is a graph-free classifier on the same input features: nearest
-centroid, which has no fitted parameters beyond the class means, and logistic regression, a
-fitted linear model, both trained directly on the raw PCA features without message passing.
-
-\input{tables/table_heuristics.tex}
-
-On the two OGB graphs, which are homogeneous and undirected, we use the textbook one-hop forms of the same scores on the symmetrized training edges, plus Resource Allocation \cite{zhou2009local}, the strongest heuristic on ogbl-ppa's leaderboard; negatives are OGB's official ones.
-
-\paragraph{Models} A heterogeneous graph transformer carries E1 and E7's headline grid, and E8 scores
-that same trained model against the two graph-free controls above. E7 adds a homogeneous GCN, a
-co-expression-ablation variant of the transformer and a graph-free MLP, plus a random-score reference
-that marks chance level, to separate what the protocol causes from what the architecture does.
-\ref{app:grid} gives the configurations; E3 and E4 train no model of ours.
 
 \section{Results}
 \label{sec:results}
