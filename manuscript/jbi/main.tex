@@ -633,11 +633,11 @@ ones (\ref{app:nimgsa}).
 
 \input{tables/table_own_code.tex}
 
-\subsection{The floor outside this literature (E5)}
+\subsection{The model-free floor outside this literature (E5)}
 \label{sec:ogb}
-E5 asks whether the floor behaves the same on benchmarks whose leaderboards already list
-model-free entries. On OGB the
-heuristics reproduce the leaderboards exactly and the floor is not uniform: on ogbl-ddi the
+E5 asks whether the model-free floor (\S\ref{sec:baselines}) behaves the same on benchmarks whose
+leaderboards already list model-free entries. On OGB it is Hits@$K$ against the official negatives
+rather than an AUROC; the heuristics reproduce the leaderboards exactly, and the floor is not uniform: on ogbl-ddi the
 best heuristic ranks 30th of 32~\cite{ogb2026leaderboard}, while on ogbl-ppa a zero-parameter formula ranks 14th of 27,
 essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy} (0.4933 vs.\
 0.4934 Hits@100).
