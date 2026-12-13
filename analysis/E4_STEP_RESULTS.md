@@ -1,18 +1,58 @@
-# E4: step-by-step results of eight reruns
+# E4: step-by-step results of the fourteen reruns
 
-These are the full correction sequences for eight of the fourteen papers of experiment E4. The
-manuscript reports the endpoints of every paper (published, as released, corrected, and against
-degree-matched negatives) in its Table 8, and keeps the step tables of the six reruns its `protocheck`
-validation audits: NIMGSA, HybridGNN, CoupleMDA, HGDTI, NGCN and kmerPMTF. The remaining eight are here.
+The full correction sequence for every paper of experiment E4. The manuscript reports each paper's
+endpoints (published, as released, corrected, and against degree-matched negatives) in its Table 8, and
+the `protocheck` audits of seven published evaluations in its Table D.1; these are the intermediate steps
+behind both.
 
 Each table reads top to bottom: steps are cumulative unless a row says otherwise. "As released" is the
 code's own split, negatives and epoch choice. The floor is `protocheck` 0.2.0's best model-free score on
 the same pairs, the higher of the two orientations, which under leakage includes the input handed back.
 A blank cell means the value above it spans both columns.
 
-How each code was obtained and what had to be bridged is in [E4_RERUNS.md](E4_RERUNS.md).
+How each code was obtained and what had to be bridged is in [E4_RERUNS.md](E4_RERUNS.md); the audits
+themselves are in [PROTOCHECK_AUDITS.md](PROTOCHECK_AUDITS.md).
 
 ## miRNA–disease
+
+### NIMGSA
+
+|   | Whole matrix | Held-out rows, | Held-out rows, |
+|---|---|---|---|
+|   | (published evaluation) | all unlabeled negatives | degree-matched negatives |
+| NIMGSA, published similarity | 0.9366 | 0.9210 | 0.5417 |
+| NIMGSA, similarity kernel recomputed per fold | 0.8971 | 0.8559 | 0.5264 |
+| *Model-free* |   |   |   |
+| Disease training degree | 0.8647 | 0.8517 | 0.5254 |
+| Input matrix handed back unchanged | 0.9702 | 0.8517 | 0.5254 |
+| Similarity vote, published similarity | 0.9211 | 0.8860 | 0.5637 |
+| Similarity vote, recomputed similarity | 0.9263 | 0.8917 | 0.5531 |
+
+NIMGSA rerun on the canonical HMDD matrix (495 × 383), AUROC as the mean over five seeds of the five-fold mean (seed SD ≤ 0.0024, fold SD 0.004–0.013). "Recomputed": the entries of the miRNA and disease similarity that equal a kernel of the full matrix (73.6% and 17.3%) replaced, per fold, by the same kernel on the fold's training rows. Model-free rows use no training. The paper reports 0.9354.
+
+### HybridGNN
+
+|   | Released data |   | Canonical HMDD |   |
+|---|---|---|---|---|
+| cline{2-3}cline{4-5}
+Step | HybridGNN | Floor | HybridGNN | Floor |
+| 1. As released (full-matrix graph and features, epoch by test AUROC) | 0.9762 | 1.000 | 0.9523 | 1.000 |
+| 2. Epoch selected on a validation split | 0.9759 | 1.000 | 0.9477 | 1.000 |
+| 3. Graph, kernel and factorisation features from training edges only | 0.9302 | 0.9225 | 0.8643 | 0.8919 |
+| 4. Degree-matched test negatives | 0.5180 | 0.5230 | 0.5357 | 0.5334 |
+
+HybridGNN rerun with the paper's hyper-parameters, AUROC as the mean over five seeds of the five-fold mean (seed SD ≤ 0.0076). Step~4 scores the step-3 model. Released data: the HMDD v4.0 file in the repository (1,911 × 2,360, 31,461 associations); canonical: the HMDD matrix of Table~ref{tab:datasets} (495 × 383). The paper reports 0.9765, and 0.9625 on the canonical matrix.
+
+### CoupleMDA
+
+| Test negatives | CoupleMDA | Floor | Floor heuristic |
+|---|---|---|---|
+| As released: each positive's disease kept, its miRNA replaced at random | 0.949 ± 0.004 | 0.946 | miRNA degree |
+| Uniform random pairs, 1:1 (the paper's text) | 0.950 ± 0.010 | 0.970 | preferential attachment |
+| Disease kept, miRNA degree-matched | 0.525 ± 0.003 | 0.537 | miRNA degree |
+| miRNA kept, disease degree-matched | 0.515 ± 0.004 | 0.538 | Adamic–Adar |
+
+CoupleMDA rerun as released, AUROC as the mean ± SD over three seeds of one model per seed, trained and selected on validation and scored on the same 1,523 test positives against four sets of test negatives. Its own negatives keep each positive's disease, which already matches disease popularity. Because 42 test positives are also training edges, the floor in rows 1 and 3 is the input handed back with miRNA degree as tie-breaker, in effect miRNA degree. The paper reports 0.9536 ± 0.0035.
 
 ### DiGAMN
 
@@ -91,7 +131,7 @@ HMCDA rerun as released (a MAGNN adaptation; 1,556 circRNAs, 243 diseases), AURO
 
 HiGLDP rerun as released (1,821 lncRNAs × 185 diseases; 11,311 associations and as many negatives, classified as pair nodes; its five released folds, 200 epochs), AUROC as the mean ± SD over three seeds (its own, 123, and two more). "Best test epoch": the maximum test AUROC over the epochs, as released. Step~2 runs its MATLAB preprocessing ported to Python, against which the leak is measured (Data availability). The paper reports 0.9696.
 
-## Drug–target
+## Drug–target and plant miRNA–target
 
 ### SaeGraphDTI
 
@@ -119,3 +159,42 @@ Step | Forest | HAN | Floor | Forest | HAN | Floor |
 | 5. Step 3, target kept, drug degree-matched | 0.6534 ± 0.0086 | –- | 0.732 | 0.6501 ± 0.0042 | –- | 0.713 |
 
 DTI-MHAPR rerun with its single parameter setting over five folds, AUROC as the mean ± SD over three seeds. "Forest": the random forest on the PCA-reduced embeddings, the number the paper reports; "HAN": the network's own test AUROC, for reference. The paper reports 0.9950 (DC) and 0.9890 (FSL).
+
+### HGDTI
+
+|   | Reliable negatives (as released) |   | Random-trained |
+|---|---|---|---|
+| cline{2-3}
+Step | HGDTI | Floor | HGDTI |
+| 1. As released (adjacency from the test labels, reliable test negatives) | 0.9995 | 1.000 | – |
+| 2. Propagation over training edges only | 0.9462 | 0.8865 | 0.9234 |
+| 3. Uniform test negatives | 0.8801 | 0.8845 | 0.9016 |
+| 4. Degree-matched test negatives | 0.5728 | 0.7395 | 0.6631 |
+
+HGDTI rerun with its released pipeline (model module rebuilt from the released bytecode), AUROC as the mean over three seeds of the ten-fold mean (seed SD ≤ 0.008). Steps 3–4 score the step-2 model; the floor is protein degree in steps 2–3 and Adamic–Adar in step~4. "Random-trained": the same folds, positives and test sets, with training and validation negatives drawn uniformly from unknown pairs instead of the paper's similarity-filtered "reliable" ones. The paper reports 0.979; its released pipeline run with uniform negatives, the "random sampling" bar of its Fig.~8 (0.953), gives 0.9976.
+
+### NGCN
+
+|   | 1:1 negatives |   | 1:10 negatives |   |
+|---|---|---|---|---|
+| cline{2-3}cline{4-5}
+Step | NGCN | Floor | NGCN | Floor |
+| 1. As released (no validation; last epoch / best test epoch) | 0.9237 / 0.9238 | – | 0.9241 / 0.9245 | – |
+| 2. Epoch selected on a validation split (uniform test negatives) | 0.9182 | 0.8861 | 0.9202 | 0.8853 |
+| 3. Degree-matched test negatives | 0.6714 | 0.7248 | 0.7528 | 0.7248 |
+| DTINet features (steps 2 / 3) | 0.9237 / 0.6943 |   | 0.9235 / 0.7709 |   |
+
+NGCN rerun as released, AUROC as the mean over five seeds of its 80/20 split (seed SD ≤ 0.016), at the paper's two negative ratios (training and test negatives drawn uniformly, as many or ten times as many as the positives). Step~3 scores the step-2 model; the floor is protein degree in step~2 and Adamic–Adar in step~3. "DTINet features": the same model and folds with the feature files released by DTINet, built without any drug–target edge, in place of NGCN's undocumented ones. The paper reports 0.910 at 1:1 (its Table~1); the 0.944–0.975 of its Table~2 could not be checked, as nothing for those benchmarks is released.
+
+### kmerPMTF
+
+|   |   | Released graph | Training graph |   |   | K=1 |
+|---|---|---|---|---|---|---|
+| cline{4-6}
+Species | Paper | as released | as released | degree-matched | all unlabeled | as released |
+| *A. thaliana* | 0.84 | 0.855 | 0.396 (0.561) | 0.510 (0.565) | 0.752 (0.614) | 0.544 (0.561) |
+| *O. sativa* | 0.91 | 0.909 | 0.644 (0.689) | 0.501 (0.631) | 0.857 (0.807) | 0.743 (0.689) |
+| *S. lycopersicum* | 0.80 | 0.883 | 0.566 (0.569) | 0.517 (0.567) | 0.814 (0.651) | 0.719 (0.569) |
+| *P. persica* | 0.82 | 0.865 | 0.500 (0.643) | 0.507 (0.633) | 0.780 (0.691) | 0.624 (0.643) |
+
+kmerPMTF rerun with the README's configuration (spectral layer with K=2), AUROC as the mean over three seeds of the five-fold mean (seed SD ≤ 0.013, except 0.042 for tomato on the released graph with matched negatives), with the floor in parentheses. Released graph: the evaluation graph of the released code, every edge except the fold's training pairs, so every test positive is an input edge. Training graph: the same model evaluated over the fold's training graph. Negatives: the code's 1:1 draw among genes and miRNAs with a positive (as released), degree-matched ones, and every remaining unlabeled pair (the paper's text; sub-sampled to 100 per positive). K=1: the paper's stated simplification.

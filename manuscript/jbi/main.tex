@@ -556,7 +556,7 @@ recomputed from the training pairs only); the epoch chosen on a validation split
 where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
 with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as its code trains it, so it asks whether
 what the published model learned goes beyond popularity, not what the architecture could reach if trained on
-matched negatives (\ref{app:nimgsa} tests that for HGDTI, the analysis code for HLGNN-MDA). Three to five seeds per paper;
+matched negatives (the analysis code tests that for HGDTI and HLGNN-MDA). Three to five seeds per paper;
 every scored set is audited by \texttt{protocheck} 0.2.0 --- the open-source checker we release, which reads
 an experiment's saved pairs and negatives and reports for each requirement whether it holds, fails, or could
 not be checked (\S\ref{sec:standard}) --- and its floor (\S\ref{sec:baselines}) is computed on those same
@@ -860,36 +860,21 @@ headline number.
 \input{tables/tableS1_architecture_grid.tex}
 \FloatBarrier
 
-\section{Surveyed papers rerun with their own code}
+\section{Data of the fourteen E4 papers}
 \label{app:nimgsa}
 \setcounter{table}{0}
-Table~\ref{tab:e4_datasets} gives the data each paper of E4 (\S\ref{sec:methods_own_code}, Table~\ref{tab:own_code}) runs on, read from the files its repository releases. The six step tables that
-follow are those the \texttt{protocheck} validation of \S\ref{sec:protocheck_validation} audits; the correction sequences of the other eight papers are in the analysis code, as
-\texttt{analysis/E4\_STEP\_RESULTS.md} (Data availability). Steps are cumulative unless a table says
+Table~\ref{tab:e4_datasets} gives the data each paper of E4 (\S\ref{sec:methods_own_code},
+Table~\ref{tab:own_code}) runs on, read from the files its repository releases. The correction sequence of
+each rerun, step by step, is in the analysis code, as \texttt{analysis/E4\_STEP\_RESULTS.md}; the source and
+commit of each code, its licence, and what had to be bridged for it to run are in
+\texttt{analysis/E4\_RERUNS.md} (Data availability). Steps there are cumulative unless a table says
 otherwise; ``as released'' is the code's own split, negatives and epoch choice; degree-matched negatives use
 the exact sampler (\S\ref{sec:methods_negatives}); and the floor is \texttt{protocheck} 0.2.0's best
 model-free score on the same pairs, the higher of the two orientations, which under leakage includes the
 input handed back. None of these codes is redistributed: each runs from a separate clone at the commit
-given, and no released module was modified. The source and commit of each, its licence, and what had to be
-bridged for it to run are recorded beside the rerun scripts, as \texttt{analysis/E4\_RERUNS.md}.
+given, and no released module was modified.
 
 \input{tables/tableS17_e4_datasets.tex}
-
-\emph{miRNA--disease.}
-
-\input{tables/tableS2_nimgsa_rerun.tex}
-
-\input{tables/tableS4_hybridgnn_rerun.tex}
-
-\input{tables/tableS7_couplemda_rerun.tex}
-
-\emph{Drug--target and plant miRNA--target.}
-
-\input{tables/tableS5_hgdti_rerun.tex}
-
-\input{tables/tableS6_ngcn_rerun.tex}
-
-\input{tables/tableS8_kmerpmtf_rerun.tex}
 
 \section{Negatives: sampler implementation and label noise}
 \label{app:sampler}
