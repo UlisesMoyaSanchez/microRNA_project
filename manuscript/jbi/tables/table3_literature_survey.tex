@@ -47,7 +47,7 @@ the test labels (\ref{app:nimgsa}). NGCN's released code confirms its row: its m
 drug--target edge (\ref{app:nimgsa}). kmerPMTF's released code evaluates over a graph that holds the
 held-out positives as edges. CoupleMDA's released code confirms its row, except that 42 of its 1,523 test
 positives are also training edges; its negatives keep each positive's disease and draw the miRNA at random, not
-uniform pairs as its text says (\ref{app:nimgsa}). HLGNN-MDA's released code confirms its row: it masks the test
+uniform pairs as its text says (Data availability). HLGNN-MDA's released code confirms its row: it masks the test
 positives in both directions and reports the last epoch, though its script runs one 90/10 split, not the
 tenfold cross-validation its text reports, and it draws its negatives as (disease, miRNA) pairs and its positives as (miRNA, disease); at four hops the model separates them by that order, and the same negatives in the positives' order lower it from 0.968 to 0.783. MEAHNE's released code cannot settle its row: it reads metapath
 neighbour lists and splits that it does not release, and the adjacency it does release holds every association. CKSNP-GNN's released code propagates at test time over every sampled pair,

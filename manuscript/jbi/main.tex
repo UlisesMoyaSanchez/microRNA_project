@@ -556,7 +556,7 @@ recomputed from the training pairs only); the epoch chosen on a validation split
 where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
 with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as its code trains it, so it asks whether
 what the published model learned goes beyond popularity, not what the architecture could reach if trained on
-matched negatives (\ref{app:nimgsa} tests that for HLGNN-MDA and HGDTI). Three to five seeds per paper;
+matched negatives (\ref{app:nimgsa} tests that for HGDTI, the analysis code for HLGNN-MDA). Three to five seeds per paper;
 every scored set is audited by \texttt{protocheck} 0.2.0 --- the open-source checker we release, which reads
 an experiment's saved pairs and negatives and reports for each requirement whether it holds, fails, or could
 not be checked (\S\ref{sec:standard}) --- and its floor (\S\ref{sec:baselines}) is computed on those same
@@ -638,7 +638,7 @@ floor. Third, with degree-matched negatives twelve of the fourteen end under or 
 floor and the other two clear it by at most 3.0 points. SaeGraphDTI's Davis benchmark is the one place
 where a corrected model keeps a wide margin, 12.3 to 13.0 points, and it is not comparable with the rest:
 that matrix is fully labelled, so its matched negatives are measured non-binding pairs rather than unknown
-ones (\ref{app:nimgsa}).
+ones (Data availability).
 
 \input{tables/table_own_code.tex}
 
@@ -811,7 +811,7 @@ open. (iv) The six-graph experiment retrains our architecture on each paper's gr
 are reconstructed from the paper's matrix and stated negative ratio: it shows that the conventional protocol
 inflates a trained model on those graphs, not that those papers' figures are inflated by that amount. Seven of
 the fourteen reruns are approximations, or follow the released code where it departs from the text and so
-measure one of the two versions their paper offers; \ref{app:nimgsa} gives every case. (v) The survey that motivates
+measure one of the two versions their paper offers; the analysis code gives every case (Data availability). (v) The survey that motivates
 the study is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a
 result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not lift
 the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
@@ -863,16 +863,15 @@ headline number.
 \section{Surveyed papers rerun with their own code}
 \label{app:nimgsa}
 \setcounter{table}{0}
-One table per paper of E4 (\S\ref{sec:methods_own_code}, Table~\ref{tab:own_code}), each giving what its
-released code does that its text does not say, and every step of the correction. Steps are cumulative unless
-a table says otherwise; ``as released'' is the code's own split, negatives and epoch choice; degree-matched
-negatives use the exact sampler (\S\ref{sec:methods_negatives}); and the floor is \texttt{protocheck}
-0.2.0's best model-free score on the same pairs, the higher of the two orientations, which under leakage
-includes the input handed back. None of these codes
-is redistributed: each runs from a separate clone at the commit given, and no released module was modified.
-The source and commit of each, its licence, and what had to be bridged for it to run are recorded beside the
-rerun scripts, as \texttt{analysis/E4\_RERUNS.md} (Data availability). Table~\ref{tab:e4_datasets} gives the data each one runs on,
-read from the files its repository releases.
+Table~\ref{tab:e4_datasets} gives the data each paper of E4 (\S\ref{sec:methods_own_code}, Table~\ref{tab:own_code}) runs on, read from the files its repository releases. The six step tables that
+follow are those the \texttt{protocheck} validation of \S\ref{sec:protocheck_validation} audits; the correction sequences of the other eight papers are in the analysis code, as
+\texttt{analysis/E4\_STEP\_RESULTS.md} (Data availability). Steps are cumulative unless a table says
+otherwise; ``as released'' is the code's own split, negatives and epoch choice; degree-matched negatives use
+the exact sampler (\S\ref{sec:methods_negatives}); and the floor is \texttt{protocheck} 0.2.0's best
+model-free score on the same pairs, the higher of the two orientations, which under leakage includes the
+input handed back. None of these codes is redistributed: each runs from a separate clone at the commit
+given, and no released module was modified. The source and commit of each, its licence, and what had to be
+bridged for it to run are recorded beside the rerun scripts, as \texttt{analysis/E4\_RERUNS.md}.
 
 \input{tables/tableS17_e4_datasets.tex}
 
@@ -884,25 +883,7 @@ read from the files its repository releases.
 
 \input{tables/tableS7_couplemda_rerun.tex}
 
-\input{tables/tableS11_digamn_rerun.tex}
-
-\input{tables/tableS12_hlgnn_rerun.tex}
-
-\input{tables/tableS9_cksnp_rerun.tex}
-
-\input{tables/tableS13_mgcnss_rerun.tex}
-
-\emph{Other RNA--disease.}
-
-\input{tables/tableS10_hmcda_rerun.tex}
-
-\input{tables/tableS14_higldp_rerun.tex}
-
 \emph{Drug--target and plant miRNA--target.}
-
-\input{tables/tableS15_saegraphdti_rerun.tex}
-
-\input{tables/tableS16_mhapr_rerun.tex}
 
 \input{tables/tableS5_hgdti_rerun.tex}
 
@@ -1104,7 +1085,8 @@ distributing large binaries in the repository. The coding of the 21 surveyed pap
 cell rests on, is in that repository, as \texttt{results/literature\_survey\_final.tsv}. The surveyed papers' code, most of which has
 no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
 at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
-recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}.
+recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, and the correction sequences of the eight
+reruns not tabulated here as \texttt{analysis/E4\_STEP\_RESULTS.md}.
 [STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
 analysis-code URL at the release tag that matches the submitted manuscript.]
 %% STAGE (2026-11-03): protocheck split into its own repository (MIT, v0.1.0, CI on Python
