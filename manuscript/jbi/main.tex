@@ -710,10 +710,11 @@ so the levels are comparable with one another but not with Figure~\ref{fig:proto
 \section{Discussion}
 \label{sec:discussion}
 
-On these graphs a reported AUROC is not by itself evidence of learning: most of it is what the
-evaluation protocol supplies, not what the model found. The model-free floor is not a third source of
-inflation; it is what makes the other two visible. Nor is the corrected protocol merely a harder test:
-it is the arm that can tell a trained model from a degree count.
+Taken together the experiments show that a reported AUROC on these graphs is not by itself evidence of
+learning: most of it is what the evaluation protocol supplies, not what the model found (E3--E5). The
+model-free floor is not a third source of inflation; it is what makes the other two visible (E2, E6).
+Nor is the corrected protocol merely a harder test: it is the arm that can tell a trained model from a
+degree count (E1).
 
 What we have not found named in the literature is the interaction between the two failures. Prior work
 studies transductive edge leakage or popularity-biased negative sampling in isolation
