@@ -827,20 +827,23 @@ margin over the floor widens under the corrected protocol on the five surveyed g
 
 \section{Conclusion}
 \label{sec:conclusion}
-Under conventions common in this subfield, a trained link predictor scores AUROC 0.879--0.992 on six
-biomedical interaction graphs, five of them other groups' published matrices. Correcting both conventions
-drops every one into 0.612--0.633, a loss of 0.26--0.38, so the inflation is not a property of one dataset
-(E1); under the corrected protocol our architecture exceeds its model-free floor by 3.6 points. With no
-trained model at all, negative sampling carries most of that loss on the five surveyed graphs, part of it
-label noise (E2). Against the surveyed papers' own numbers, trained models beat the floor by 2.5 points on
-average and the heuristic wins outright on MEAHNE's graph (E3); rerun with their own released code,
+This work shows that on biomedical interaction graphs a reported AUROC is set more by the evaluation
+protocol than by the model or the dataset. Two conventions produce it: the encoder sees the edges it is
+scored on, and the evaluation negatives are drawn uniformly over unknown pairs, so node popularity alone
+separates the classes. The two are not independent. On our graph they compound, so auditing for one and
+not the other can still leave a headline inflated.
+
+Under those conventions a trained link predictor scores AUROC 0.879--0.992 on six graphs, five of them
+other groups' published matrices; correcting both drops every one into 0.612--0.633, a loss of 0.26--0.38
+(E1), and under the corrected protocol our architecture exceeds its model-free floor by 3.6 points. With
+no trained model at all, negative sampling carries most of that loss on the five surveyed graphs, part of
+it label noise (E2). Against the surveyed papers' own numbers, trained models beat the floor by 2.5 points
+on average and the heuristic wins outright on MEAHNE's graph (E3); rerun with their own released code,
 fourteen papers' models fall from 0.78--1.00 to 0.50--0.90 once their leaks are removed and negatives are
 matched, none more than 3.0 points above its floor on unknown pairs, and thirteen of the fourteen codes
 hold a flaw their text does not describe (E4). On OGB the best heuristic ranks 30th of 32 on ogbl-ddi and
-14th of 27 on ogbl-ppa (E5). Candidate columns that can never be positive raise the model-free floor on
-their own (E6). On our graph the two failures compound, so auditing for one and not the other can still
-leave a headline inflated, and the inflation recurs across four trained models, a graph-free MLP included,
-so the effect follows the evaluation protocol, not the model (E7).
+14th of 27 on ogbl-ppa (E5). Candidate columns that can never be positive raise the floor on their own
+(E6), and on our graph the inflation recurs across four trained models, a graph-free MLP included (E7).
 
 We propose a minimum reporting standard with three requirements: a leak-free edge split, matched negative
 sampling, and a model-free baseline with its margin stated. We release \texttt{protocheck}, an open-source
