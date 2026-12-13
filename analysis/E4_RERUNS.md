@@ -46,3 +46,23 @@ repository ships no licence we say so, since that is the reason it is not vendor
 **ModulePred** is the least obvious of the exclusions for unreleased inputs, since it does ship a
 runnable script: that script is a case study which trains on every association and never evaluates,
 and the fold files and negative counts its cross-validation functions read are absent.
+
+## Observations from the reruns not reported in the manuscript
+
+These came out of the reruns but are not claims the manuscript makes. They are recorded here so the
+runs are fully documented.
+
+- **NIMGSA.** With the similarity recomputed from each fold's training rows, the model-free similarity
+  vote (similarity times the training matrix) scores *above* the model. We do not explain this; the
+  functional-similarity part the vote keeps may carry signal, or residual leakage.
+- **HGDTI.** Its reliable negatives are scored with all interactions and drawn once, before the split,
+  and 1,088 of its 1,512 proteins have no interaction at all, so 74% of its test negatives sit on
+  proteins that a degree score already rules out.
+- **NGCN.** The adjacencies the released model is passed are unused: the spectral graph convolution the
+  paper describes as its feature update is not in the code, and the construction of the feature files it
+  reads instead is not documented. This is why the manuscript records no *evaluation* flaw for NGCN
+  while still reporting that its own features are undocumented.
+- **HybridGNN.** Its text describes a `RandomLinkSplit` into 80/10/10 with a validation set and early
+  stopping; the code has no validation set and keeps the epoch with the best test AUROC.
+- **CoupleMDA.** On its negatives the paper says only that they "were sampled from node pairs that did
+  not have any existing edges".

@@ -866,8 +866,9 @@ headline number.
 One table per paper of E4 (\S\ref{sec:methods_own_code}, Table~\ref{tab:own_code}), each giving what its
 released code does that its text does not say, and every step of the correction. Steps are cumulative unless
 a table says otherwise; ``as released'' is the code's own split, negatives and epoch choice; degree-matched
-negatives use the exact sampler (\S\ref{sec:methods_negatives}); and the floor is \texttt{protocheck}'s best
-model-free score on the same pairs, which under leakage includes the input handed back. None of these codes
+negatives use the exact sampler (\S\ref{sec:methods_negatives}); and the floor is \texttt{protocheck}
+0.2.0's best model-free score on the same pairs, the higher of the two orientations, which under leakage
+includes the input handed back. None of these codes
 is redistributed: each runs from a separate clone at the commit given, and no released module was modified.
 The source and commit of each, its licence, and what had to be bridged for it to run are recorded beside the
 rerun scripts, as \texttt{analysis/E4\_RERUNS.md} (Data availability). Table~\ref{tab:e4_datasets} gives the data each one runs on,
