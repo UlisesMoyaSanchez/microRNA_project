@@ -722,16 +722,14 @@ studies transductive edge leakage or popularity-biased negative sampling in isol
 \S\ref{sec:intro} --- so auditing for one and not the other can still miss an inflated headline. How the
 two divide depends on the graph.
 
-On the five surveyed graphs, which share no data with ours, our architecture, retrained on each paper's
-matrix, loses 0.26--0.38 AUROC between the protocols and lands in the same 0.612--0.633 band, and its
-margin over the best heuristic opens from $-0.63$ to $+0.33$ points under the conventional protocol to
-$+7.0$ to $+10.7$ under the corrected one (E1, \S\ref{sec:collapse_general},
-Table~\ref{tab:discrimination}); on our own graph it narrows instead (\S\ref{sec:limitations}). With no
-trained model at all the negative-sampling axis carries almost the whole effect on those five matrices,
-$0.30$--$0.45$ against $0.01$--$0.02$ for the edge split, because they are small and their heuristics
-lean on node degree, which a handful of masked edges barely moves; on the canonical HMDD~\cite{li2014hmdd}
-matrix at least a sixth of that share is label noise (E2, \S\ref{sec:collapse_general};
-\S\ref{sec:limitations}, (vii)).
+The five surveyed graphs share no data with ours, yet retraining our architecture on each paper's
+matrix lands every one in the same narrow band (E1, \S\ref{sec:collapse_general},
+Table~\ref{tab:discrimination}): the inflation tracks the protocol, not the dataset and not the
+architecture. On our own graph the margin narrows rather than widening (\S\ref{sec:limitations}). Nor
+does it need a trained model at all --- on those five matrices the negative-sampling axis carries almost
+the whole effect, because they are small and their heuristics lean on node degree, which a handful of
+masked edges barely moves, though on the canonical HMDD~\cite{li2014hmdd} matrix at least a sixth of
+that share is label noise (E2, \S\ref{sec:collapse_general}; \S\ref{sec:limitations}, (vii)).
 
 Against the surveyed papers' own published numbers the trained models beat the floor by 2.5 points on
 average, from 7.0 points above it (MGCNSS~\cite{tian2024mgcnss}) to 3.2 below it
