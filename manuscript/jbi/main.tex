@@ -724,12 +724,13 @@ two divide depends on the graph.
 On the five surveyed graphs, which share no data with ours, our architecture, retrained on each paper's
 matrix, loses 0.26--0.38 AUROC between the protocols and lands in the same 0.612--0.633 band, and its
 margin over the best heuristic opens from $-0.63$ to $+0.33$ points under the conventional protocol to
-$+7.0$ to $+10.7$ under the corrected one (\S\ref{sec:collapse_general},
+$+7.0$ to $+10.7$ under the corrected one (E1, \S\ref{sec:collapse_general},
 Table~\ref{tab:discrimination}); on our own graph it narrows instead (\S\ref{sec:limitations}). With no
 trained model at all the negative-sampling axis carries almost the whole effect on those five matrices,
 $0.30$--$0.45$ against $0.01$--$0.02$ for the edge split, because they are small and their heuristics
 lean on node degree, which a handful of masked edges barely moves; on the canonical HMDD~\cite{li2014hmdd}
-matrix at least a sixth of that share is label noise (\S\ref{sec:limitations}, (vii)).
+matrix at least a sixth of that share is label noise (E2, \S\ref{sec:collapse_general};
+\S\ref{sec:limitations}, (vii)).
 
 Against the surveyed papers' own published numbers the trained models beat the floor by 2.5 points on
 average, from 7.0 points above it (MGCNSS~\cite{tian2024mgcnss}) to 3.2 below it
@@ -738,11 +739,11 @@ their released code draws negatives over every unknown pair, so the popularity o
 separates the classes, while keeping each positive's miRNA and replacing the disease
 (Table~\ref{tab:protocol_grid}) puts the floor 2.9--4.7 points lower on the three graphs with no empty
 candidate columns and widens the mean gap to 4.7 points; with degree-matched negatives every heuristic
-falls to 0.55--0.58.
+falls to 0.55--0.58 (E3, \S\ref{sec:generalization}).
 
 Where a paper releases its code the gap can be measured on its own model: of the fourteen we reran,
 thirteen hold a flaw their text does not describe, and with degree-matched negatives none clears its
-floor by more than 3.0 points on unknown pairs (Section~\ref{sec:own_code}). Reading the texts does not
+floor by more than 3.0 points on unknown pairs (E4, \S\ref{sec:own_code}). Reading the texts does not
 substitute for running the code: of those fourteen, six describe a clean split and seven leave it
 unclear, yet thirteen hold a flaw, and SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the
 very inflation its own code produces.
@@ -750,17 +751,18 @@ very inflation its own code produces.
 Outside this literature the same weakness appears: on ogbl-ppa a zero-parameter formula ranks 14th of 27,
 tied with BUDDY~\cite{chamberlain2023buddy}. OGB's leaderboards already list such
 heuristics~\cite{ogb2026leaderboard}, and the gap persists, so reporting a baseline does not by itself
-raise the bar. A headline within a few points of the floor is hard to read as evidence of learning.
+raise the bar. A headline within a few points of the floor is hard to read as evidence of learning
+(E5, \S\ref{sec:ogb}).
 
 Empty candidate columns act through the second failure: under uniform negatives they supply negatives
 that any degree-aware scorer rejects for free, raising the model-free floor from 0.859 to 0.982 with no
-learning (Section~\ref{sec:dead_columns}).
+learning (E6, \S\ref{sec:dead_columns}).
 
 On our own graph the two failures are super-additive (Figure~\ref{fig:protocol_grid}), the two axes
 summing to $0.272$ against a total of $0.342$, and the trained architecture collapses to chance once gene
 in-degree is closed off (Table~\ref{tab:model_free_baselines}) --- the signature of shortcut learning
 \cite{geirhos2020shortcut}. Nor is the inflation specific to one model: four trained models inflate by
-0.24--0.31, a graph-free MLP included (\S\ref{sec:mechanism}).
+0.24--0.31, a graph-free MLP included (E7, \S\ref{sec:mechanism}).
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
