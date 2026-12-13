@@ -754,42 +754,39 @@ Given how directly the inflation problem responds to a small set of checks, we p
 
 \input{tables/table5_correct_protocol_checklist.tex}
 
-\texttt{protocheck} takes the train and held-out pairs of a link-prediction experiment and, optionally, the edges the encoder sees, the training and evaluation negatives and the model's AUROC. It reports each check as ok, warn or fail; a check whose input was not supplied is reported as unchecked, never as passed. When held-out edges reach the encoder, the floor also includes handing the encoder's input back unchanged, and the margin is never reported as ok. It also runs a fourth, diagnostic check for candidate columns that carry no positive anywhere (Section~\ref{sec:dead_columns}), which is not part of the standard. The tool inspects the experiment's data, not the model: the user runs it on the saved splits and negatives before reporting a number, and revises the split or the sampler if a check fails. It takes the supplied edges as given, so it shows that the files are consistent with the protocol, not that the user's code behaves as the files say. It cannot see leakage that does not pass through exact edges, such as node features derived from held-out labels, and it does not show that any published number is inflated. Its thresholds are heuristics, not validated cut-offs. \ref{app:protocheck_cases} gives what it needs to run, its command-line behaviour, and how the degree-profile check separates a real distance from sampling noise.
+\texttt{protocheck} inspects the experiment's data, not the model: the user runs it on the saved splits
+and negatives before reporting a number, and revises the split or the sampler if a check fails. It also
+runs a fourth, diagnostic check for candidate columns that carry no positive anywhere
+(\S\ref{sec:dead_columns}), which is not part of the standard. It takes the supplied edges as given, so
+it shows that the files are consistent with the protocol, not that the user's code behaves as the files
+say. It cannot see leakage that does not pass through exact edges, such as node features derived from
+held-out labels, and it does not show that any published number is inflated. Its thresholds are
+heuristics, not validated cut-offs. \ref{app:protocheck_cases} gives what it needs to run and how the
+degree-profile check separates a real distance from sampling noise.
 
-We validated the implementation, not the claim. On the five HMDD-type graphs under the $2\times2$ grid,
-where the true state of every cell is known by construction (four seeds, 80 audits), the leakage check
-flagged all 40 audits with a leak and the negative-matching check all 40 with mismatched negatives, with no
-false alarm in the 40 clean audits of either kind. On ogbl-ddi (one seed, four cells) both checks were
-2/2 and OGB's official negatives triggered the matching warning. Its model-free floor agrees with our
-earlier measurement to within 0.011 AUROC on all five graphs, against gaps of about 0.3 that this paper
-measures. These results show that the implementation reproduces our audit scripts. They do not show that
-its thresholds are right or that it finds leakage beyond exact edges; no model was trained, so the margin
-check was exercised only as a floor computation, and the empty-column check is not independently
-validated. \ref{app:protocheck_cases} reports the parity with the OGB repository's own baseline, a
-pre-registered criterion we had to replace after it failed, and an independent stress test built to break
-the tool.
+We validated the implementation, not the claim. On the five HMDD-type graphs under the protocol grid,
+where the true state of every cell is known by construction, the leakage and negative-matching checks
+flagged all 40 audits of each kind with no false alarm in the 40 clean ones, and on ogbl-ddi both were
+2/2 (four seeds, 80 audits; \ref{app:protocheck_cases}). That shows the implementation reproduces our
+audit scripts. It does not show that its thresholds are right or that it finds leakage beyond exact
+edges: no model was trained, so the margin check was exercised only as a floor computation, and the
+empty-column check is not independently validated.
+
 %% STAGE (2026-11-02): fixes E-1..E-6 from the independent audit (BITACORA 2026-11-02), commit f091c10;
 %%   validation re-run as job 565 (b621390): 40/40, 40/40, 0 false alarms, ddi 2/2, parity 7.35e-10.
 %%   Only change: dead_candidates goes warn -> info on the degree-matched cells of MEAHNE/CoupleMDA.
-
-On two published papers' own evaluations the tool behaves as intended, and they also mark where it stops
-(\ref{app:protocheck_cases}, Table~\ref{tab:protocheck_cases}). Given the split files alone, it
-can check the negatives and the floor but reports leakage as unchecked, because a split does not show what
-the encoder sees. Given the encoder's input as well, the leakage check fails for both: every held-out
-positive of every MGCNSS~\cite{tian2024mgcnss} fold is in the network its model reads, and
-NIMGSA~\cite{jin2022nimgsa} scores its training rows together with its held-out ones, so 77--83\% of the
-positives it scores are in the input. Handing that input back then matches or beats both reported figures
-(1.000 against 0.9874; 0.966--0.974 against 0.934--0.938), so neither margin can be read. On NIMGSA,
-scoring only the held-out rows passes every edge check with a margin of 6.1--8.8 points, yet rebuilding its
-similarity graph without those rows removes 6.5 of them (Section~\ref{sec:own_code}): that leak runs
-through a node feature, which the tool cannot see. A leak-free claim therefore needs the encoder's edges
-and its features, not only the split.
 %% STAGE (2026-11-14): this paragraph condensed the MGCNSS-only one into both cases; the detail
 %%   (index bases, TV values, the two choices the tool cannot see) moved to Appendix C. protocheck
 %%   0.2.0 adds input_echo to the floor under leakage: the MGCNSS margin reads -1.3 points against
 %%   it (the four topology heuristics still sit 2.6-4.1 points below 0.9874). Validation re-run with
 %%   0.2.0 as jobs 3716/3719: 40/40, 40/40, 0 false alarms, ddi 2/2, parity 7.35e-10, x-check
 %%   unchanged; only the reference floor of the leaked cells changes.
+
+A leak-free claim needs the encoder's edges and its features, not only the split. On NIMGSA~\cite{jin2022nimgsa}
+the tool passes every edge check once only the held-out rows are scored, yet rebuilding its similarity
+graph without those rows removes 6.5 points of its margin (\S\ref{sec:own_code}): that leak runs through
+a node feature, which the tool cannot see (\ref{app:protocheck_cases},
+Table~\ref{tab:protocheck_cases}).
 
 \subsection{Limitations}
 \label{sec:limitations}
