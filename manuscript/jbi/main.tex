@@ -718,15 +718,15 @@ degree count (E1).
 
 What we have not found named in the literature is the interaction between the two failures. Prior work
 studies transductive edge leakage or popularity-biased negative sampling in isolation
-(Section~\ref{sec:related}), but they compound --- the \emph{compounded evaluation inflation} of
-\S\ref{sec:intro} --- so auditing for one and not the other can still miss an inflated headline. How the
+(Section~\ref{sec:related}), but they compound. This is the \emph{compounded evaluation
+inflation} of \S\ref{sec:intro}: auditing for one and not the other can still miss an inflated headline. How the
 two divide depends on the graph.
 
 The five surveyed graphs share no data with ours, yet retraining our architecture on each paper's
 matrix lands every one in the same narrow band (E1, \S\ref{sec:collapse_general},
 Table~\ref{tab:discrimination}): the inflation tracks the protocol, not the dataset and not the
 architecture. On our own graph the margin narrows rather than widening (\S\ref{sec:limitations}). Nor
-does it need a trained model at all --- on those five matrices the negative-sampling axis carries almost
+does it need a trained model at all: on those five matrices the negative-sampling axis carries almost
 the whole effect, because they are small and their heuristics lean on node degree, which a handful of
 masked edges barely moves, though on the canonical HMDD~\cite{li2014hmdd} matrix at least a sixth of
 that share is label noise (E2, \S\ref{sec:collapse_general}; \S\ref{sec:limitations}, (vii)).
@@ -759,7 +759,7 @@ learning (E6, \S\ref{sec:dead_columns}).
 
 On our own graph the two failures are super-additive (Figure~\ref{fig:protocol_grid}), the two axes
 summing to $0.272$ against a total of $0.342$, and the trained architecture collapses to chance once gene
-in-degree is closed off (Table~\ref{tab:model_free_baselines}) --- the signature of shortcut learning
+in-degree is closed off (Table~\ref{tab:model_free_baselines}), the signature of shortcut learning
 \cite{geirhos2020shortcut}. Nor is the inflation specific to one model: four trained models inflate by
 0.24--0.31, a graph-free MLP included (E7, \S\ref{sec:mechanism}).
 
