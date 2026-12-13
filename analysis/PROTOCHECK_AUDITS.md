@@ -8,7 +8,10 @@ All seven cases use `protocheck` 0.2.0; the audit script for each is in this rep
 
 ## Implementation
 
-`protocheck` needs only numpy, scipy and scikit-learn, and runs from the command line, from Python, or in a Colab notebook on the user's own files (Data availability). It requires the train and held-out pairs of the experiment, and takes optionally the edges the encoder sees, the training and evaluation negatives, and the model's AUROC. Each check is reported as ok, warn or fail, and a check whose input was not supplied as unchecked, never as passed; when held-out edges reach the encoder the floor also includes handing the encoder's input back unchanged, and the margin is never reported as ok. The degree-profile check compares each distance with what sampling noise alone produces at the observed sample sizes, so a small test set is not flagged for histogram noise, and it warns outright when fewer than 30 held-out positives are given; from the command line, a run whose leakage check could not be performed exits with a non-zero status rather than as a pass.
+The tool documents itself: its inputs, its verdicts, the sampling-noise model behind the
+degree-profile check, the exit statuses and the limits of what it can detect are in the README of the
+[protocheck repository](https://github.com/UlisesMoyaSanchez/protocheck) (sections *Reading the report*
+and *What it cannot tell you*). This file does not repeat them.
 
 ## The seven cases
 
