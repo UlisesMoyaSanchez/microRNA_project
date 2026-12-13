@@ -780,7 +780,14 @@ the inflation specific to one model: it recurs across four trained models, a gra
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
-Given how directly the inflation problem responds to a small set of checks, we propose these as a minimum reporting standard for evaluation methodology in this subfield. First, a leak-free edge split, with an automated check that held-out edges are unreachable to the encoder during message passing. Second, matched negative sampling, in two senses: the evaluation negatives match the degree profile of the held-out positives, and the same sampler is used at training and at evaluation rather than assumed compatible (Table~\ref{tab:correct_protocol}). Third, at least one model-free baseline reported alongside any trained model, \emph{and the margin over it stated}. Six of the surveyed papers report such a comparator and none reads its own margin, and OGB\'s leaderboards already list such heuristics while the gap persists (E5, \S\ref{sec:ogb}), so reporting a baseline does not by itself raise the bar. We release \texttt{protocheck}, a tool that verifies whether an evaluation meets the standard on the user's own splits. Table~\ref{tab:correct_protocol} gives the three requirements and the check of \texttt{protocheck} that verifies each.
+Given how directly the inflation problem responds to a small set of checks, we propose three as a minimum
+reporting standard for evaluation methodology in this subfield: a leak-free edge split, matched negative
+sampling, and at least one model-free baseline with \emph{the margin over it stated}.
+Table~\ref{tab:correct_protocol} gives each with the failure it prevents and the check that verifies it.
+Six of the surveyed papers report such a comparator and none reads its own margin, and OGB's leaderboards
+already list such heuristics while the gap persists (E5, \S\ref{sec:ogb}), so reporting a baseline does
+not by itself raise the bar. We release \texttt{protocheck}, a tool that verifies whether an evaluation
+meets the standard on the user's own splits.
 
 \input{tables/table5_correct_protocol_checklist.tex}
 
