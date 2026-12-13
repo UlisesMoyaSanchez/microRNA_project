@@ -729,16 +729,11 @@ architecture. On our own graph the margin narrows rather than widening (\S\ref{s
 does it need a trained model at all: on those five matrices the negative-sampling axis carries almost
 the whole effect, because they are small and their heuristics lean on node degree, which a handful of
 masked edges barely moves, though on the canonical HMDD~\cite{li2014hmdd} matrix at least a sixth of
-that share is label noise (E2, \S\ref{sec:collapse_general}; \S\ref{sec:limitations}, (vii)).
-
-Against the surveyed papers' own published numbers the trained models beat the floor by 2.5 points on
-average, from 7.0 points above it (MGCNSS~\cite{tian2024mgcnss}) to 3.2 below it
-(MEAHNE~\cite{huang2022meahne}), and the sampler sets how far above the floor a published number sits:
-their released code draws negatives over every unknown pair, so the popularity of both endpoints
-separates the classes, while keeping each positive's miRNA and replacing the disease
-(Table~\ref{tab:protocol_grid}) puts the floor 2.9--4.7 points lower on the three graphs with no empty
-candidate columns and widens the mean gap to 4.7 points; with degree-matched negatives every heuristic
-falls to 0.55--0.58 (E3, \S\ref{sec:generalization}).
+that share is label noise (E2, \S\ref{sec:collapse_general}; \S\ref{sec:limitations}, (vii)). The floor
+itself moves with the sampler: the code of the seven papers E3 scores draws negatives over every unknown
+pair, and keeping each positive's miRNA instead puts the floor 2.9--4.7 points lower
+(E3, \S\ref{sec:generalization}, Table~\ref{tab:protocol_grid}), so beating a baseline is not a
+protocol-independent claim.
 
 Where a paper releases its code the gap can be measured on its own model: of the fourteen we reran,
 thirteen hold a flaw their text does not describe, and with degree-matched negatives none clears its
