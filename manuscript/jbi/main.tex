@@ -740,12 +740,6 @@ describe a clean split and seven leave it unclear, yet thirteen hold a flaw thei
 (E4, \S\ref{sec:own_code}), and SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very
 inflation its own code produces.
 
-Outside this literature the same weakness appears: on ogbl-ppa a zero-parameter formula ranks 14th of 27,
-tied with BUDDY~\cite{chamberlain2023buddy}. OGB's leaderboards already list such
-heuristics~\cite{ogb2026leaderboard}, and the gap persists, so reporting a baseline does not by itself
-raise the bar. A headline within a few points of the floor is hard to read as evidence of learning
-(E5, \S\ref{sec:ogb}).
-
 Empty candidate columns act through the second failure: under uniform negatives they supply negatives
 that any degree-aware scorer rejects for free, raising the model-free floor from 0.859 to 0.982 with no
 learning (E6, \S\ref{sec:dead_columns}).
@@ -758,7 +752,7 @@ in-degree is closed off (Table~\ref{tab:model_free_baselines}), the signature of
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
-Given how directly the inflation problem responds to a small set of checks, we propose these as a minimum reporting standard for evaluation methodology in this subfield. First, a leak-free edge split, with an automated check that held-out edges are unreachable to the encoder during message passing. Second, matched negative sampling, in two senses: the evaluation negatives match the degree profile of the held-out positives, and the same sampler is used at training and at evaluation rather than assumed compatible (Table~\ref{tab:correct_protocol}). Third, at least one model-free baseline reported alongside any trained model, \emph{and the margin over it stated}. Six of the surveyed papers report such a comparator and none reads its own margin. We release \texttt{protocheck}, a tool that verifies whether an evaluation meets the standard on the user's own splits. Table~\ref{tab:correct_protocol} gives the three requirements and the check of \texttt{protocheck} that verifies each.
+Given how directly the inflation problem responds to a small set of checks, we propose these as a minimum reporting standard for evaluation methodology in this subfield. First, a leak-free edge split, with an automated check that held-out edges are unreachable to the encoder during message passing. Second, matched negative sampling, in two senses: the evaluation negatives match the degree profile of the held-out positives, and the same sampler is used at training and at evaluation rather than assumed compatible (Table~\ref{tab:correct_protocol}). Third, at least one model-free baseline reported alongside any trained model, \emph{and the margin over it stated}. Six of the surveyed papers report such a comparator and none reads its own margin, and OGB\'s leaderboards already list such heuristics while the gap persists (E5, \S\ref{sec:ogb}), so reporting a baseline does not by itself raise the bar. We release \texttt{protocheck}, a tool that verifies whether an evaluation meets the standard on the user's own splits. Table~\ref{tab:correct_protocol} gives the three requirements and the check of \texttt{protocheck} that verifies each.
 
 \input{tables/table5_correct_protocol_checklist.tex}
 
