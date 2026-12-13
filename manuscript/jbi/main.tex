@@ -735,12 +735,10 @@ pair, and keeping each positive's miRNA instead puts the floor 2.9--4.7 points l
 (E3, \S\ref{sec:generalization}, Table~\ref{tab:protocol_grid}), so beating a baseline is not a
 protocol-independent claim.
 
-Where a paper releases its code the gap can be measured on its own model: of the fourteen we reran,
-thirteen hold a flaw their text does not describe, and with degree-matched negatives none clears its
-floor by more than 3.0 points on unknown pairs (E4, \S\ref{sec:own_code}). Reading the texts does not
-substitute for running the code: of those fourteen, six describe a clean split and seven leave it
-unclear, yet thirteen hold a flaw, and SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the
-very inflation its own code produces.
+Reading the texts does not substitute for running the code. Of the fourteen papers we reran, six
+describe a clean split and seven leave it unclear, yet thirteen hold a flaw their text does not describe
+(E4, \S\ref{sec:own_code}), and SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very
+inflation its own code produces.
 
 Outside this literature the same weakness appears: on ogbl-ppa a zero-parameter formula ranks 14th of 27,
 tied with BUDDY~\cite{chamberlain2023buddy}. OGB's leaderboards already list such
