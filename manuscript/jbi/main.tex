@@ -733,16 +733,14 @@ that share is label noise (E2, \S\ref{sec:collapse_general}; \S\ref{sec:limitati
 itself moves with the sampler: the code of the seven papers E3 scores draws negatives over every unknown
 pair, and keeping each positive's miRNA instead puts the floor 2.9--4.7 points lower
 (E3, \S\ref{sec:generalization}, Table~\ref{tab:protocol_grid}), so beating a baseline is not a
-protocol-independent claim.
+protocol-independent claim. Empty candidate columns raise it the same way: under uniform negatives they
+supply negatives that any degree-aware scorer rejects for free, lifting the floor from 0.859 to 0.982
+with no learning at all (E6, \S\ref{sec:dead_columns}).
 
 Reading the texts does not substitute for running the code. Of the fourteen papers we reran, six
 describe a clean split and seven leave it unclear, yet thirteen hold a flaw their text does not describe
 (E4, \S\ref{sec:own_code}), and SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very
 inflation its own code produces.
-
-Empty candidate columns act through the second failure: under uniform negatives they supply negatives
-that any degree-aware scorer rejects for free, raising the model-free floor from 0.859 to 0.982 with no
-learning (E6, \S\ref{sec:dead_columns}).
 
 On our own graph the two failures are super-additive (Figure~\ref{fig:protocol_grid}), the two axes
 summing to $0.272$ against a total of $0.342$, and the trained architecture collapses to chance once gene
