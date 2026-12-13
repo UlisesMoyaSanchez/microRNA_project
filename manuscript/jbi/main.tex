@@ -743,11 +743,10 @@ describe a clean split and seven leave it unclear, yet thirteen hold a flaw thei
 (E4, \S\ref{sec:own_code}), and SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very
 inflation its own code produces.
 
-On our own graph the two failures are super-additive (Figure~\ref{fig:protocol_grid}), the two axes
-summing to $0.272$ against a total of $0.342$, and the trained architecture collapses to chance once gene
-in-degree is closed off (Table~\ref{tab:model_free_baselines}), the signature of shortcut learning
-\cite{geirhos2020shortcut}. Nor is the inflation specific to one model: four trained models inflate by
-0.24--0.31, a graph-free MLP included (E7, \S\ref{sec:mechanism}).
+On our own graph the two failures are super-additive, and the trained architecture collapses to chance
+once gene in-degree is closed off, the signature of shortcut learning \cite{geirhos2020shortcut}. Nor is
+the inflation specific to one model: it recurs across four trained models, a graph-free MLP included
+(E7, \S\ref{sec:mechanism}).
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
