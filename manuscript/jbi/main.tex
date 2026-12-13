@@ -638,7 +638,7 @@ floor. Third, with degree-matched negatives twelve of the fourteen end under or 
 floor and the other two clear it by at most 3.0 points. SaeGraphDTI's Davis benchmark is the one place
 where a corrected model keeps a wide margin, 12.3 to 13.0 points, and it is not comparable with the rest:
 that matrix is fully labelled, so its matched negatives are measured non-binding pairs rather than unknown
-ones (Data availability).
+ones (analysis repository; Data availability).
 
 \input{tables/table_own_code.tex}
 
@@ -870,7 +870,7 @@ headline number.
 \setcounter{table}{0}
 Table~\ref{tab:e4_datasets} gives the data each paper of E4 (\S\ref{sec:methods_own_code},
 Table~\ref{tab:own_code}) runs on, read from the files its repository releases. The correction sequence of
-each rerun, step by step, is in the analysis code, as \texttt{analysis/E4\_STEP\_RESULTS.md}; the source and
+each rerun, step by step, is in the analysis repository, as \texttt{analysis/E4\_STEP\_RESULTS.md}; the source and
 commit of each code, its licence, and what had to be bridged for it to run are in
 \texttt{analysis/E4\_RERUNS.md} (Data availability). Steps there are cumulative unless a table says
 otherwise; ``as released'' is the code's own split, negatives and epoch choice; degree-matched negatives use
@@ -913,9 +913,10 @@ records score above the held-out positives on average, so a larger share cannot 
 \setcounter{table}{0}
 Table~\ref{tab:protocheck_cases} gives seven published evaluations audited with \texttt{protocheck} 0.2.0,
 scenario by scenario; each scenario is what someone holding a given set of files could audit. The audit
-script for each, the tool's inputs and verdicts, and the case-by-case account of what every number rests on
-and which choices behind it the tool cannot see are released with our analysis code, as
-\texttt{analysis/PROTOCHECK\_AUDITS.md} (Data availability).
+script for each, and the case-by-case account of what every number rests on and which choices behind it the
+tool cannot see, are in the analysis repository, as \texttt{analysis/PROTOCHECK\_AUDITS.md}; the tool's own
+inputs, verdicts and command-line behaviour are documented in the \texttt{protocheck} repository (Data
+availability).
 
 \input{tables/tableS3_protocheck_cases.tex}
 
@@ -928,21 +929,23 @@ relationships that could have appeared to influence the work reported in this pa
 (Conceptualization, Methodology, Software, Validation, Writing, ...).]
 
 \section*{Data availability}
-\texttt{protocheck}, the checker for the reporting standard, is released as an open-source Python
-package under the MIT license at \url{https://github.com/UlisesMoyaSanchez/protocheck}; this paper
-uses version 0.2.0. It depends only on numpy, scipy and scikit-learn, installs with \texttt{pip}, and
-includes a Colab notebook for running it on one's own files. The analysis code, including a frozen
+Two repositories accompany this paper. The \emph{\texttt{protocheck} repository} holds the checker for the
+reporting standard, released as an open-source Python package under the MIT license at
+\url{https://github.com/UlisesMoyaSanchez/protocheck}; this paper uses version 0.2.0, and the tool's
+installation and command-line documentation is there. It depends only on numpy, scipy and scikit-learn, installs with \texttt{pip}, and
+includes a Colab notebook for running it on one's own files. The \emph{analysis repository}, including a frozen
 copy of \texttt{protocheck} 0.2.0 so the reported numbers can be regenerated without a separate
-install, is at \url{https://github.com/UlisesMoyaSanchez/microRNA_project}. Large data and
+install, is at \url{https://github.com/UlisesMoyaSanchez/microRNA_project}. Everything below, and every
+reference to the analysis code elsewhere in this paper, is in that second repository. Large data and
 checkpoints are intentionally untracked: the public sources (a CZ CELLxGENE Census query, release
 2025-11-08, retrieved 2026-05-28; miRDB v6.0; and the published matrices of the surveyed papers)
 and the exact build scripts are documented so every graph is reconstructible, rather than
 distributing large binaries in the repository. The coding of the 21 surveyed papers, with the passage each
-cell rests on, is in that repository, as \texttt{results/literature\_survey\_final.tsv}. The surveyed papers' code, most of which has
+cell rests on, is there, as \texttt{results/literature\_survey\_final.tsv}. The surveyed papers' code, most of which has
 no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
 at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
-recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, and the correction sequences of the eight
-reruns not tabulated here as \texttt{analysis/E4\_STEP\_RESULTS.md}, and the case-by-case account behind
+recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, the correction sequences of all fourteen
+reruns, step by step, as \texttt{analysis/E4\_STEP\_RESULTS.md}, and the case-by-case account behind
 Table~\ref{tab:protocheck_cases} as \texttt{analysis/PROTOCHECK\_AUDITS.md}.
 [STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
 analysis-code URL at the release tag that matches the submitted manuscript.]
