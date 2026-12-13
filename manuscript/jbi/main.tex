@@ -808,12 +808,9 @@ so 3.6 points is not a ceiling for trained models, and whether a structure-aware
 open. (iv) The six-graph experiment retrains our architecture on each paper's graph, not each paper's model
 (E4's fourteen papers are the exceptions, Section~\ref{sec:own_code}), and six of the seven audited protocols
 are reconstructed from the paper's matrix and stated negative ratio: it shows that the conventional protocol
-inflates a trained model on those graphs, not that those papers' figures are inflated by that amount. Four of
-the fourteen reruns are approximations, since NIMGSA's similarity input cannot be rebuilt without the held-out
-miRNAs, HybridGNN's released data differ from the dataset its paper describes, HGDTI ships its model module
-only compiled, and HiGLDP's MATLAB preprocessing had to be ported, which by itself costs 3.4 points. Three
-more (NGCN, kmerPMTF, DTI-MHAPR) follow the released code where it departs from the text, so each measures
-one of the two versions the paper offers; \ref{app:nimgsa} gives every case. (v) The survey that motivates
+inflates a trained model on those graphs, not that those papers' figures are inflated by that amount. Seven of
+the fourteen reruns are approximations, or follow the released code where it departs from the text and so
+measure one of the two versions their paper offers; \ref{app:nimgsa} gives every case. (v) The survey that motivates
 the study is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a
 result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not lift
 the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
@@ -822,12 +819,10 @@ corrected protocol is biased downward and part of what we attribute to negative 
 the canonical HMDD matrix, the one graph whose source release can be matched against a later one, the
 associations known today explain about a sixth of the drop from uniform to degree-matched negatives, and
 that share is a lower bound (\ref{app:sampler}); on our own graph, whose labels are miRDB predictions, it
-cannot be measured at all. SaeGraphDTI's Davis benchmark is the
-one case where the problem does not arise, and it shows what the difference is worth: its matrix is fully
-labelled, so its matched negatives are measured non-binding pairs, and it is the only corrected model that
-keeps a wide margin over its floor, 12.3 to 13.0 points (Section~\ref{sec:own_code}). We also leave
-unexplained why the margin over the floor widens under the corrected protocol on the five surveyed graphs but
-narrows on ours (Section~\ref{sec:collapse_general}).
+cannot be measured at all; SaeGraphDTI's Davis benchmark is
+the one case where the problem does not arise (\S\ref{sec:own_code}). (viii) We leave unexplained why the
+margin over the floor widens under the corrected protocol on the five surveyed graphs but narrows on ours
+(\S\ref{sec:collapse_general}).
 
 \section{Conclusion}
 \label{sec:conclusion}
