@@ -1,22 +1,17 @@
 \begin{table}[!htbp]
 \caption{The reporting standard and the \texttt{protocheck} check that verifies each requirement. The first two requirements prevent two independent protocol failures; the third is a reporting requirement.}
 \label{tab:correct_protocol}
-\footnotesize
+\scriptsize
 \begin{tabularx}{\textwidth}{>{\hsize=0.70\hsize}L>{\hsize=1.07\hsize}L>{\hsize=1.23\hsize}L}
 \hline
 Requirement & Problem it prevents & What \texttt{protocheck} checks \\
 \hline
-Leak-free edge split & Transductive edge leakage: the encoder can recover a held-out
-edge from its own neighborhood (Figure~\ref{fig:edge_split}). & \texttt{edge\_leakage}: held-out edges, in either
+Leak-free edge split & Transductive edge leakage: the encoder recovers a held-out edge from its own neighborhood (Figure~\ref{fig:edge_split}). & \texttt{edge\_leakage}: held-out edges, in either
 direction, visible to the encoder, shared with training, or used as evaluation negatives. \\
-Matched negative sampling & Popularity-biased negative sampling and
-the ``mismatch trap'': evaluating against a different negative distribution than
-trained on produces an artifact, not a difficulty measurement (Figure~\ref{fig:neg_sampling_mechanism}). & \texttt{negative\_matching}: training
+Matched negative sampling & Popularity-biased negative sampling, and the ``mismatch trap'': scoring against a different negative distribution than trained on measures an artifact, not difficulty (Figure~\ref{fig:neg_sampling_mechanism}). & \texttt{negative\_matching}: training
 and evaluation negatives with different column-degree profiles, or evaluation negatives that do
 not mirror the held-out positives. \\
-Model-free baseline, with its margin stated & Reporting omission: without a model-free comparator, a model that learned a
-trivial shortcut (e.g.\ popularity) is indistinguishable from one that learned the
-task (Table~\ref{tab:model_free_baselines}). & \texttt{model\_free\_baseline}:
+Model-free baseline, with its margin stated & Reporting omission: without a model-free comparator, a shortcut learner is indistinguishable from one that learned the task (Table~\ref{tab:model_free_baselines}). & \texttt{model\_free\_baseline}:
 computes the four-heuristic floor and, given the model's AUROC, the margin over it. \\
 \hline
 \end{tabularx}
