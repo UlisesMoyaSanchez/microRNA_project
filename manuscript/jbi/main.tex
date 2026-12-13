@@ -918,148 +918,32 @@ explain about a sixth of it. This is a lower bound: v3.2 is itself incomplete, a
 records score above the held-out positives on average, so a larger share cannot be ruled out.
 \FloatBarrier
 
-\section{\texttt{protocheck}: implementation, validation and seven published evaluations}
+\section{\texttt{protocheck}: validation and seven published evaluations}
 \label{app:protocheck_cases}
 \setcounter{table}{0}
-\texttt{protocheck} needs only numpy, scipy and scikit-learn, and runs from the command line, from
-Python, or in a Colab notebook on the user's own files (Data availability). It requires the train and
-held-out pairs of the experiment, and takes optionally the edges the encoder sees, the training and
-evaluation negatives, and the model's AUROC. Each check is reported as ok, warn or fail, and a check
-whose input was not supplied as unchecked, never as passed; when held-out edges reach the encoder the
-floor also includes handing the encoder's input back unchanged, and the margin is never reported as ok. The degree-profile check
-compares each distance with what sampling noise alone produces at the observed sample sizes, so a small
-test set is not flagged for histogram noise, and it warns outright when fewer than 30 held-out positives
-are given; from the command line, a run whose leakage check could not be performed exits with a non-zero
-status rather than as a pass.
+\texttt{protocheck} requires the train and held-out pairs of the experiment, and takes optionally the edges
+the encoder sees, the training and evaluation negatives, and the model's AUROC. Each check is reported as ok,
+warn or fail, and a check whose input was not supplied as unchecked, never as passed. Its dependencies, its
+command-line behaviour and the sampling-noise model behind the degree-profile check are documented with the
+tool itself (Data availability).
+
+Table~\ref{tab:protocheck_cases} gives every scenario of the seven published evaluations fold by fold, as
+ranges. Each scenario is what someone holding a given set of files could audit; all use version 0.2.0. The
+audit script for each is released with our analysis code, which also records case by case what each number
+rests on and which choices behind a published figure the tool cannot see, as
+\texttt{analysis/PROTOCHECK\_AUDITS.md} (Data availability). One of the seven runs against our own reading:
+against every remaining unlabeled pair, the negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its
+code does not use, a leak-free evaluation leaves its model 4.7 to 19.6 points above the floor.
 
 In the validation of \S\ref{sec:standard}, the tool's heuristic scores match the OGB repository's own
 baseline to $7\times10^{-10}$ AUROC, and the agreement with our earlier floor measurement holds at Welch
-$|z|\le1.7$. The criterion we had fixed in advance (within two standard deviations of the per-split
-spread) failed on two graphs, DiGAMN and CoupleMDA, because it compared a four-split mean with a
-single-split spread; we replaced it with the Welch comparison after seeing the failure. An independent
-stress test with synthetic cases built to break the tool found no leaked set reported as clean once the
-encoder's edges were supplied; the false alarms it found on small test sets, and the zero exit status of an
-unchecked leakage test, were fixed before the validation was re-run, with unchanged detection counts, and
-it was re-run again with version 0.2.0 with the same counts.
-
-All seven cases below use \texttt{protocheck} 0.2.0; the audit script for each is released with our
-analysis code (Data availability).
-Table~\ref{tab:protocheck_cases} gives every scenario fold by fold as ranges. Each scenario is what someone holding a given set of files could audit.
-
-\paragraph{MGCNSS} Its repository ships five cross-validation folds of 1,086 held-out positives and 1,086
-negatives each, and the precomputed network its model reads; the model builds its propagated adjacency from
-that network's association matrix, so that matrix is the encoder's edge set. The fold files store positives
-1-based and negatives 0-based, and must be read with separate index bases (\texttt{--neg-index-base}): read
-with one base, 11--14 negatives per fold land on known associations and 1--9 fall outside the matrix; with
-the right bases, none does. From the folds alone the tool warns that the evaluation negatives do not mirror
-the positives' column degrees (TV 0.53--0.58, against a sampling-noise quantile of about 0.07), while
-training and evaluation negatives match each other (TV 0.02--0.04), and it finds the reported 0.9874 6.3 to
-9.1 points above a floor that sees only the training edges. With the network supplied it fails the leakage
-check on every fold: all 1,086 held-out positives are in the encoder's input. The four topology heuristics,
-seeing that same input, sit 2.6 to 4.1 points below 0.9874, but returning the input itself separates every
-held-out positive from every negative (AUROC 1.000), so the margin is $-1.3$ points and the check fails.
-Two choices behind the number are outside what the tool can see: the test negatives were picked by the
-paper's own selector, of which it sees only the degree profile, and the public code keeps the epoch with the
-best test AUROC, which is training code, not data.
-
-\paragraph{NIMGSA} The paper ships no split files: its folds are generated by its cross-validation script,
-which sets the rows of 20\% of the miRNAs to zero in the input matrix. They are rebuilt here with the same
-random-number order as the rerun of \ref{app:nimgsa}, which reproduced the paper's 0.9354, and each
-audit is given that fold's measured AUROC, so every margin is per fold. Training negatives are every zero of
-the input matrix, since the reconstruction loss treats each as a zero target. Four scenarios follow, from what
-a reader can check to the corrected protocol.
-\begin{enumerate}
-\item \emph{As published, split only.} The script scores every positive of the matrix (5,430) against every
-zero, so those are the held-out set and its negatives. The tool warns that the negatives do not mirror the
-positives (TV 0.58, sampling-noise quantile 0.02) and finds the model 7.0 to 7.4 points above a disease's
-training degree (0.865); leakage is unchecked.
-\item \emph{As published, with the encoder's input.} Supplying the fold's input matrix fails the leakage check:
-77--83\% of the scored positives are in it, because the training rows are scored too. Returning the input
-then reaches 0.966--0.974, above the model in every fold (margin $-2.9$ to $-3.9$ points), and the margin
-check fails. Version 0.1.0, whose leaked floor held only the four topology heuristics, had reported this
-margin as ok at $+7$ points, because none of them scores a pair by its own edge; that is why 0.2.0 adds the
-returned input to the floor.
-\item \emph{Held-out rows only.} Scoring only the zeroed rows (913--1,225 positives per fold) against their
-zeros passes the leakage check, keeps the negative warning (TV 0.54--0.59) and reports a margin of 6.1 to
-8.8 points, as ok. This is the scenario the tool gets wrong: the miRNA similarity graph the model propagates
-over is fixed across folds and 73.6\% a kernel of the full association matrix, so held-out associations reach
-the model as a node feature. Rebuilding that kernel without the held-out rows lowers the model from 0.921 to
-0.856, 0.4 points above the floor (Table~\ref{tab:nimgsa_rerun}).
-\item \emph{Corrected.} With one degree-matched negative per held-out positive (no uniform fallback; 8--40
-positives per fold took the nearest degree bin) and the AUROC of the model whose similarity was rebuilt, the
-evaluation negatives now mirror the positives (TV 0.01--0.04, under the noise quantile), and the margin is
-$-1.7$ to $+1.2$ points: a warning in three folds and a failure in two. The remaining warning is correct: the
-model still trains on every zero and is scored on matched negatives (TV 0.54--0.58 between the two).
-\end{enumerate}
-The rebuilt similarity in the last scenario is not something the tool checks; it is supplied as the model's
-measured AUROC. What the tool contributes there is the floor and the negative profile.
-
-\paragraph{HybridGNN} Each of its folds is audited with the graph that fold's model propagates over as the
-encoder's edges, on its released data (6,292--6,293 test positives per fold, 25 audits per step;
-Table~\ref{tab:hybridgnn_rerun}). As released, the leakage check fails on every audit: all test positives
-are in the graph, because it is built once from the full matrix. The negatives warn (TV 0.60--0.62), and
-returning the input scores 1.000, so the model's 0.974--0.978 fails the margin check by 2.2 to 2.7 points.
-With the graph and features built from training edges, leakage is ok and the negatives still warn; the
-model clears the best heuristic (Adamic--Adar, 0.918--0.927) by only 0.0 to 1.3 points, a warning on every
-audit. With degree-matched negatives the profile matches (TV 0.03--0.04) and the model sits 0.1 to 1.0 points
-under disease degree, a failure on every audit; the remaining negative warning is again correct, since the
-model trains on uniform negatives. The leak here runs through edges, so the tool sees it, but two parts of it
-are features (the kernel similarity and the factorisation of the full matrix) that it cannot see; it flags the
-evaluation because the graph leaks as well. The epoch kept by test AUROC is training code, outside its scope.
-
-\paragraph{HGDTI} The paper ships no split files: its folds are drawn at run time, so each of the 30 folds of
-the rerun (three seeds of ten, 192--193 test positives each; Table~\ref{tab:hgdti_rerun}) is audited with the
-adjacency its model propagates over at test time as the encoder's edges. As released, the leakage check fails
-on every audit: every test positive is in that adjacency, because it is built from the test labels. The
-negatives warn (TV 0.63--0.75), the dead-candidate check warns (about 1,100 of 1,512 proteins have no training
-positive, and 74\% of the test negatives sit on them), and returning the input scores 1.000, so the model's
-0.998--1.000 fails the margin check; without the returned input the floor would be protein degree, 0.887.
-Propagating over training edges, leakage is ok and the negatives and dead candidates still warn; the model
-clears protein degree by $-0.5$ to $+9.2$ points (22 ok, 7 warn, 1 fail). With uniform test negatives it
-sits 3.1 points under to 2.5 over that floor (17 fail, 13 warn). With degree-matched negatives the profile
-matches (TV 0.00), the dead-candidate check drops to information (12\% of negatives on dead columns), and the
-model fails the margin on every audit, 12.5 to 22.1 points under Adamic--Adar; the negative check now warns
-for the other reason it can, training against evaluation negatives (TV 0.63--0.74), which the random-trained
-arm of Table~\ref{tab:hgdti_rerun} confirms costs the model 9.0 points on that test. The leak runs through an
-edge, so the tool sees it from the released pipeline alone; the reliable negatives, chosen with every
-interaction, are a selection effect the tool reports only through their degree profile.
-
-\paragraph{NGCN} Its split is drawn at run time as well; each seed's split is audited with the validation-selected
-model (Table~\ref{tab:ngcn_rerun}, steps 2--3; 385 test positives per split), and since the model reads no
-drug--target edge the encoder's edges are the training positives. The leakage check is ok on all ten audits
-(five seeds, two ratios). With the released uniform negatives the negative check warns (TV 0.64--0.72), the
-dead-candidate check warns (71--77\% of the test negatives on proteins without a training positive), and the
-model clears protein degree by 2.1 to 5.6 points: ok on two audits, a warning on eight. With degree-matched
-negatives the dead-candidate check drops to information and the floor becomes Adamic--Adar (0.715--0.733);
-the negative check now warns because training and evaluation negatives differ (TV 0.65--0.71). Trained at 1:1
-the model fails the margin on all five audits ($-7.4$ to $-2.7$ points); trained at 1:10 it clears it by 0.4
-to 4.4, a warning on all five. No check flags a leak because there is none; what the tool reports is an easy
-test.
-
-\paragraph{CoupleMDA} Its test set is fixed, so each seed's model is audited on the same 1,523 test positives
-with the training graph as the encoder's edges, in both orientations (miRNAs as rows and as columns, so that the
-column-degree checks cover either side), reporting the one with the higher floor. The leakage check fails on
-every audit, for the 42 test positives (2.8\%) that are also training edges; with so few, returning the input
-scores only what its miRNA-degree tie-breaker scores. With the released negatives, the check of negatives against
-positives passes with diseases as columns, because the sampler keeps the disease, and warns with miRNAs as
-columns (TV 0.77--0.79), which is where the floor sits (0.942--0.948); the model clears it by 0.1 to 0.4 points, a
-warning, since a margin over a leaked floor is not read as evidence of learning. With uniform negatives the
-dead-candidate check warns (55\% of the negatives on empty disease columns) and the model fails the margin by 1.4
-to 3.2 points. With negatives matched on either side, the profile matches on that side, the remaining warning is
-again training against evaluation negatives (TV 0.78--0.79), and the model fails the margin by 1.2 to 2.9 points.
-The leak here is real but small; what drives the number is a negative sampler that matches one side's popularity
-and not the other's, which the tool sees only when the free side is put in the columns.
-
-\paragraph{kmerPMTF} Its folds are drawn at run time; each of the 60 folds (four species, three seeds, five folds;
-$K=2$) is audited with the miRNA--gene edges of the graph the spectral layer propagates over at test time as the
-encoder's edges. As released, the leakage check fails on every audit: every test positive is an edge of the
-evaluation graph, and returning the input scores 1.000, 6.9 to 18.7 points above the model. Over the training
-graph, leakage is ok, the negatives warn (TV 0.31--0.61), and the model fails the margin against common
-neighbours or Adamic--Adar on 53 audits and warns on 7, all on tomato. With degree-matched negatives it fails on all
-60, by 3.8 to 15.4 points. Against every remaining unlabeled pair, the dead-candidate check warns (most such
-pairs fall on genes without a positive) and the model clears preferential attachment or gene degree by 4.7 to
-19.6 points (53 ok, 7 warn): the one scenario of the seven in which a leak-free evaluation leaves a published
-model well above its floor, on unmatched negatives that the paper describes but its code does not use.
+$|z|\le1.7$. The criterion we had fixed in advance, within two standard deviations of the per-split spread,
+failed on two graphs, DiGAMN and CoupleMDA, because it compared a four-split mean with a single-split spread;
+we replaced it with the Welch comparison after seeing the failure. An independent stress test with synthetic
+cases built to break the tool found no leaked set reported as clean once the encoder's edges were supplied;
+the false alarms it found on small test sets, and the zero exit status of an unchecked leakage test, were
+fixed before the validation was re-run, with unchanged detection counts, and it was re-run again with version
+0.2.0 with the same counts.
 
 \input{tables/tableS3_protocheck_cases.tex}
 
@@ -1086,7 +970,8 @@ cell rests on, is in that repository, as \texttt{results/literature\_survey\_fin
 no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
 at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
 recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, and the correction sequences of the eight
-reruns not tabulated here as \texttt{analysis/E4\_STEP\_RESULTS.md}.
+reruns not tabulated here as \texttt{analysis/E4\_STEP\_RESULTS.md}, and the case-by-case account behind
+Table~\ref{tab:protocheck_cases} as \texttt{analysis/PROTOCHECK\_AUDITS.md}.
 [STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
 analysis-code URL at the release tag that matches the submitted manuscript.]
 %% STAGE (2026-11-03): protocheck split into its own repository (MIT, v0.1.0, CI on Python
