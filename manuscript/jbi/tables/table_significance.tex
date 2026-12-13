@@ -1,0 +1,32 @@
+\begin{table}[!t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} X@{}}
+\hline
+\multicolumn{2}{@{}l}{\textbf{Statement of Significance}} \\
+\hline
+\textbf{Problem or Issue} &
+Papers predicting biomolecular associations with graph neural networks report AUROC near 0.95, and it is
+not clear how much of that reflects learning rather than the way the evaluation is set up. Two conventions
+are common and rarely reported: the encoder is shown the edges it is then tested on, and evaluation
+negatives are drawn uniformly over unknown pairs, which lets node popularity separate the classes. \\[5pt]
+\textbf{What is Already Known} &
+Both failures are documented in the general link-prediction and knowledge-graph literature, and
+benchmarks such as the Open Graph Benchmark already list model-free heuristics as baselines. What is not
+known is how much they cost on biomedical interaction graphs, whether they interact, and whether this
+subfield applies the checks: in an audit of 21 such papers, 15 report no model-free baseline and, where
+the question applies, 12 of 19 leave it unclear whether held-out edges reach the encoder. \\[5pt]
+\textbf{What this Paper Adds} &
+Under those conventions one architecture scores AUROC 0.879--0.992 on six graphs, five of them other
+groups' published matrices; correcting both drops every one to 0.612--0.633. Rerun from their own released
+code, fourteen published models end at most 3.0 points above a model-free floor, and thirteen of the
+fourteen codes hold a flaw their text does not describe. On our graph the two failures compound
+super-additively. We propose a three-requirement reporting standard and release \texttt{protocheck}, an
+open-source checker, validated on 80 audits whose true state is known by construction. \\[5pt]
+\textbf{Who would benefit} &
+Researchers and reviewers working on link prediction over biomedical interaction graphs: miRNA--disease,
+miRNA--target, drug--target, and lncRNA-- and circRNA--disease. The standard and the checker run on a
+group's own splits and negatives before a number is reported, and need no retraining. \\
+\hline
+\end{tabularx}
+\end{table}

@@ -127,7 +127,7 @@ Biomedical Interaction Graphs}
 %% names of Zarate and Arroyo before submission (Abraham S\'anchez confirmed by the author).
 
 \address[aff1]{Centro Universitario de Ciencias Biol\'ogicas y Agropecuarias (CUCBA), Universidad de Guadalajara, Zapopan, Jalisco, Mexico}
-\address[aff2]{Instituto de Informaci\'on Estad\'istica y Geogr\'afica del Estado de Jalisco (IIEG), TODO city, Jalisco, Mexico}
+\address[aff2]{Instituto de Informaci\'on Estad\'istica y Geogr\'afica del Estado de Jalisco (IIEG), Zapopan, Jalisco, Mexico}
 \address[aff3]{TSJ Mario Molina, Zapopan, Jalisco, Mexico}
 %% TODO: confirm the full institutional names (IIEG city; the full name of "TSJ Mario Molina").
 %% 2026-10-13: Nancy Ruiz and Miriam D\'iaz added (aff3, TSJ Mario Molina), before the last author.
@@ -254,6 +254,7 @@ evaluation methodology \sep negative sampling \sep heterogeneous graphs
 
 \section{Introduction}
 \label{sec:intro}
+\input{tables/table_significance.tex}
 Graph neural networks are now the default tool for predicting biomolecular associations,
 from microRNA targets and miRNA--disease links to drug--target interactions
 \cite{vidal2011interactome}, and papers in this space report high performance \cite{tian2024mgcnss,jin2022nimgsa,
@@ -961,9 +962,13 @@ analysis-code URL at the release tag that matches the submitted manuscript.]
 [STAGE / TODO]
 
 \section*{Ethics statement}
-[STAGE / TODO -- confirm: public, de-identified cellxgene data; verify whether a
-statement is required at all for secondary analysis of public data, or whether this
-section should say "Not applicable."]
+This study is a secondary analysis of data that are already public and de-identified: a CZ CELLxGENE
+Census query of published human single-cell RNA-seq, miRDB v6.0 target predictions, and the association
+matrices released by the surveyed papers (Data availability). No human or animal subjects were recruited,
+no identifiable personal data were accessed, and no new data were collected, so no ethics approval was
+sought.
+%% STAGE: whether JBI requires this section at all for secondary analysis of public data is still
+%%   unverified against its live guide; if it does not, "Not applicable." replaces the paragraph.
 
 \bibliography{references}
 
