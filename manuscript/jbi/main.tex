@@ -725,7 +725,9 @@ alarm in the 40 clean ones, and on ogbl-ddi both were 2/2 (four seeds, 80 audits
 \ref{app:protocheck_cases}). That shows the implementation reproduces our audit scripts. It does not show
 that its thresholds are right or that it finds leakage beyond exact edges: no model was trained, so the
 margin check was exercised only as a floor computation, and the empty-column check is not independently
-validated.
+validated. The criterion we had fixed in advance for agreement with our earlier floor measurement also
+failed on two graphs, because it compared a four-split mean with a single-split spread; we replaced it with
+a Welch comparison after seeing it fail.
 
 %% STAGE (2026-11-02): fixes E-1..E-6 from the independent audit (BITACORA 2026-11-02), commit f091c10;
 %%   validation re-run as job 565 (b621390): 40/40, 40/40, 0 false alarms, ddi 2/2, parity 7.35e-10.
@@ -811,7 +813,10 @@ open. (iv) The six-graph experiment retrains our architecture on each paper's gr
 are reconstructed from the paper's matrix and stated negative ratio: it shows that the conventional protocol
 inflates a trained model on those graphs, not that those papers' figures are inflated by that amount. Seven of
 the fourteen reruns are approximations, or follow the released code where it departs from the text and so
-measure one of the two versions their paper offers; the analysis code gives every case (Data availability). (v) The survey that motivates
+measure one of the two versions their paper offers; the analysis code gives every case (Data availability).
+And one audited scenario runs against our reading: scored against every remaining unlabeled pair, the
+negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its code does not use, a leak-free
+evaluation leaves its model well above its floor. (v) The survey that motivates
 the study is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a
 result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not lift
 the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
@@ -903,32 +908,14 @@ explain about a sixth of it. This is a lower bound: v3.2 is itself incomplete, a
 records score above the held-out positives on average, so a larger share cannot be ruled out.
 \FloatBarrier
 
-\section{\texttt{protocheck}: validation and seven published evaluations}
+\section{\texttt{protocheck} on seven published evaluations}
 \label{app:protocheck_cases}
 \setcounter{table}{0}
-\texttt{protocheck} requires the train and held-out pairs of the experiment, and takes optionally the edges
-the encoder sees, the training and evaluation negatives, and the model's AUROC. Each check is reported as ok,
-warn or fail, and a check whose input was not supplied as unchecked, never as passed. Its dependencies, its
-command-line behaviour and the sampling-noise model behind the degree-profile check are documented with the
-tool itself (Data availability).
-
-Table~\ref{tab:protocheck_cases} gives every scenario of the seven published evaluations fold by fold, as
-ranges. Each scenario is what someone holding a given set of files could audit; all use version 0.2.0. The
-audit script for each is released with our analysis code, which also records case by case what each number
-rests on and which choices behind a published figure the tool cannot see, as
-\texttt{analysis/PROTOCHECK\_AUDITS.md} (Data availability). One of the seven runs against our own reading:
-against every remaining unlabeled pair, the negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its
-code does not use, a leak-free evaluation leaves its model 4.7 to 19.6 points above the floor.
-
-In the validation of \S\ref{sec:standard}, the tool's heuristic scores match the OGB repository's own
-baseline to $7\times10^{-10}$ AUROC, and the agreement with our earlier floor measurement holds at Welch
-$|z|\le1.7$. The criterion we had fixed in advance, within two standard deviations of the per-split spread,
-failed on two graphs, DiGAMN and CoupleMDA, because it compared a four-split mean with a single-split spread;
-we replaced it with the Welch comparison after seeing the failure. An independent stress test with synthetic
-cases built to break the tool found no leaked set reported as clean once the encoder's edges were supplied;
-the false alarms it found on small test sets, and the zero exit status of an unchecked leakage test, were
-fixed before the validation was re-run, with unchanged detection counts, and it was re-run again with version
-0.2.0 with the same counts.
+Table~\ref{tab:protocheck_cases} gives seven published evaluations audited with \texttt{protocheck} 0.2.0,
+scenario by scenario; each scenario is what someone holding a given set of files could audit. The audit
+script for each, the tool's inputs and verdicts, and the case-by-case account of what every number rests on
+and which choices behind it the tool cannot see are released with our analysis code, as
+\texttt{analysis/PROTOCHECK\_AUDITS.md} (Data availability).
 
 \input{tables/tableS3_protocheck_cases.tex}
 
