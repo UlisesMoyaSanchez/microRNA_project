@@ -898,8 +898,7 @@ graph, the kernel similarity and its matrix-factorisation features once from the
 epoch with the best test AUROC. Its released data preprocess to 1,911 miRNAs, 2,360 diseases and 31,461
 associations, against the paper's 728, 175 and 18,738. The validation set of steps 2--4 is one eighth of each
 fold's training positives and as many training negatives; degree-matched negatives used no uniform fallback
-(1.2--4.6\% of positives per fold took the nearest degree bin). Floors are from \texttt{protocheck} 0.2.0 on the same
-pairs; under leakage they include the returned input.
+(1.2--4.6\% of positives per fold took the nearest degree bin).
 
 \input{tables/tableS4_hybridgnn_rerun.tex}
 
@@ -918,8 +917,7 @@ scored on the same test positives against the four negative sets of Table~\ref{t
 degree-matched sets use the exact sampler with degrees from the training graph, and none needed a fallback.
 Holding the disease fixed already matches disease popularity, so the released test is easy only on the miRNA
 side, and that side alone scores 0.946; with both sides free (uniform pairs) preferential attachment reaches
-0.970 and the model falls below it. The model's 0.949 is therefore within 0.3 points of what miRNA degree gives
-for free, and matching either side's degree leaves it at 0.515--0.525, 1.2 to 2.9 points under the floor.
+0.970 and the model falls below it.
 
 \input{tables/tableS7_couplemda_rerun.tex}
 
@@ -932,9 +930,7 @@ calls DGL's \texttt{remove\_edges} with the pair's two node indices, but that fu
 it deletes the two edges whose identifiers equal those indices, about 40\% of the miRNA-to-disease edges from
 the front of the list, test and training alike, and leaves every test positive's disease-to-miRNA edge in the
 graph. It reports the checkpoint with the best fold-mean test AUPR, after a grid of 448 settings on the same
-folds. Removing the test edges properly costs 1.8 points and leaves the model 2.3 above its floor; choosing the
-checkpoint on validation changes nothing; degree-matched negatives bring it to 0.517, under a floor of 0.526
-(Table~\ref{tab:digamn_rerun}).
+folds.
 
 \input{tables/tableS11_digamn_rerun.tex}
 
@@ -947,10 +943,7 @@ runs one 90/10 split, not the tenfold cross-validation of the text. Its sampler 
 (disease, miRNA) pairs while the positives are (miRNA, disease). At one hop, the README's command, that order
 carries no signal: the same test negatives scored in the positives' order give the same AUROC. At four hops,
 the paper's headline, the model separates the classes by it: as released it scores 0.968, above the paper's
-0.9309, and with the same negatives in the positives' order 0.783, 10.8 points under its floor. With
-degree-matched negatives it scores 0.500--0.535 at either depth, under its floors (Table~\ref{tab:hlgnn_rerun}).
-Trained on degree-matched negatives instead, the one-hop model clears its matched floors by 2.9 to 6.4 points but
-falls to 0.485 against the uniform ones.
+0.9309, and with the same negatives in the positives' order 0.783, 10.8 points under its floor.
 
 \input{tables/tableS12_hlgnn_rerun.tex}
 
@@ -964,8 +957,7 @@ the MeSH semantic similarity where that is non-zero (3.9\% of the entries) and o
 interaction-profile kernel computed once from the full association matrix, test associations included. Neither
 correction moves the model: the released run scores 0.935, and with the kernel recomputed from each fold's
 training positives and only the training pairs as edges it scores 0.935 against a floor of 0.923, a
-1.2-point margin, close to the 1.4 points E3 measured from its reported number (Table~\ref{tab:validation_cases}). Against degree-matched
-negatives it falls to 0.516--0.520, under the floor on both sides (Table~\ref{tab:cksnp_rerun}).
+1.2-point margin, close to the 1.4 points E3 measured from its reported number (Table~\ref{tab:validation_cases}).
 
 \input{tables/tableS9_cksnp_rerun.tex}
 
@@ -998,8 +990,7 @@ also training rows. It trains on one uniform negative per positive (the text say
 negatives; the ``fivefold cross-validation'' is five 70/10/20 rotations of its split script, of which only one
 is released. The rerun does not reproduce the paper's 0.9135: its own early stopping keeps the first epoch's
 checkpoint in seven of ten runs, and the model scores 0.832 on the released split and 0.835 over the rotations,
-at or under the floor. Removing the duplicates changes nothing measurable, and against degree-matched negatives
-the model scores 0.503--0.531, within two points of the floor (Table~\ref{tab:hmcda_rerun}).
+at or under the floor. Removing the duplicates changes nothing measurable.
 
 \input{tables/tableS10_hmcda_rerun.tex}
 
@@ -1014,11 +1005,7 @@ test AUROC over 200 epochs. Its preprocessing is in MATLAB, which the cluster la
 model and training loop unmodified (Python 3.10, PyTorch 1.13.1, PyTorch Geometric 2.3.1, TensorFlow 2.10, as
 its README pins). The port does not reproduce the shipped features exactly: run on the full matrix, it scores
 3.4 points under the released ones, most likely because the autoencoder is unseeded and the intermediate
-random-walk vectors are not released, so the leak is measured against the port (step~2), not against step~1.
-Recomputing the kernel from the training pairs costs 4.2 points and choosing the epoch on validation 1.5 more,
-which leaves the model 2.8 points under its floor; with degree-matched negatives it scores 0.627--0.654 against
-floors of 0.651--0.671, higher than on the miRNA graphs because Adamic--Adar still separates part of the matched
-pairs (Table~\ref{tab:higldp_rerun}).
+random-walk vectors are not released, so the leak is measured against the port (step~2), not against step~1. Its matched floors are higher than on the miRNA graphs because Adamic--Adar still separates part of the matched pairs (Table~\ref{tab:higldp_rerun}).
 
 \input{tables/tableS14_higldp_rerun.tex}
 
@@ -1036,11 +1023,7 @@ labelled both positive and negative, and the shipped configurations are those wi
 \texttt{analysis/saegraphdti\_rerun\_run.py} runs its model and training loop unmodified on three seeds of its
 five folds, with the shipped configuration and the last epoch, as released. It reproduces or exceeds all four
 published numbers, but as released the floor is above the model on two of them (0.794 against 0.776 on GPCR,
-0.979 against 0.949 on Davis). Splitting the folds on unordered pairs costs 1.8 to 3.4 points, rebuilding the two
-similarity networks from each fold's training interactions 1.6 to 7.2 more, and choosing the epoch on a
-validation split 0.4 to 2.4. What remains clears its floor on all four benchmarks, by 3.3 to 5.5 points, the
-widest margins of E4, and with degree-matched negatives it keeps 1.0 to 3.0 points on E, GPCR and IC
-(Table~\ref{tab:saegraphdti_rerun}). Davis is not comparable with the rest: its matrix is fully labelled, so its
+0.979 against 0.949 on Davis). Corrected, it clears its floor on all four benchmarks, the widest margins of E4 (Table~\ref{tab:saegraphdti_rerun}).Davis is not comparable with the rest: its matrix is fully labelled, so its
 matched negatives are drawn among its \emph{measured} non-binding pairs rather than among unknown ones, and the
 12.3 to 13.0 points it keeps there are a margin over measured non-binding, not over unknown pairs.
 
@@ -1058,10 +1041,7 @@ embeddings handed to the forest are saved at the epoch with the best \emph{test}
 scored on that same fold. Its released \texttt{main.py} sets two epochs where the text says 500; the rerun uses
 500, and \texttt{analysis/mhapr\_rerun.py} runs its model and pipeline unmodified on three seeds of five folds. It
 reproduces both published numbers (0.9949 against 0.9950 on DC, 0.9940 against 0.9890 on FSL), but as released the
-floor is 1.000 on both: the graph and the kernels hand the test positives back. Rebuilding both from each fold's
-training positives costs 11.1 points on DC and 10.5 on FSL, and choosing the epoch on a validation split 0.8 and
-0.7 more, which leaves DC 0.4 points under its floor and FSL 1.8 over it; with degree-matched negatives both fall
-6.1 to 8.2 points under theirs (Table~\ref{tab:mhapr_rerun}).
+floor is 1.000 on both: the graph and the kernels hand the test positives back. Corrected, DC falls under its floor and FSL stays just over it, and with degree-matched negatives both fall under theirs (Table~\ref{tab:mhapr_rerun}).
 
 \input{tables/tableS16_mhapr_rerun.tex}
 
