@@ -10,7 +10,6 @@ and the script/job that produces it, rather than silently skipping or guessing.
 Outputs (manuscript/bmc_bioinformatics/tables/):
   table1_headline_grid.tex        — 2x2 protocol grid, mean +/- std, AUROC & AUPRC
   table2_model_free_baselines.tex — 4 no-learning heuristics + trained-model rows
-  table3_literature_survey.tex    — 7-paper pilot survey summary
   table4_celltype_control.tex     — cell-type no-graph controls vs. HGT
   tableS1_architecture_grid.tex   — full 6-architecture x 4-condition AUROC grid
 
@@ -29,12 +28,7 @@ OUT = ROOT / "manuscript" / "jbi" / "tables"
 
 # Tables the manuscript keeps by hand, so a regeneration cannot silently overwrite them.
 # Each value says what the hand-kept file carries that this script does not produce.
-HAND_MAINTAINED = {
-    "table3_literature_survey.tex":
-        "the manuscript copy carries \\cite keys per paper, a rule separating the pilot "
-        "six from the 2026-08-12 expansion, and a prose tally footer; regenerating would "
-        "drop all three. Delete the entry here once the generator emits them.",
-}
+HAND_MAINTAINED: dict[str, str] = {}
 
 PRETTY = {
     "hgt_v2":             "HGT (project model)",
@@ -161,48 +155,6 @@ def table2_model_free_baselines() -> str:
         r" \\"
     )
     lines += [r"\hline", r"\end{tabular}", r"\end{table}"]
-    return "\n".join(lines) + "\n"
-
-
-# ── Table 3 — literature survey summary (pilot, n=7) ──────────────────────────────────
-def table3_literature_survey() -> str:
-    with open(ROOT / "results" / "literature_survey.tsv") as fh:
-        rows = list(csv.DictReader(fh, delimiter="\t"))
-    # One sheet row records a general field convention rather than a paper; it is excluded
-    # from every denominator the survey reports (see results/LITERATURE_SURVEY.md).
-    rows = [r for r in rows if r.get("counted_as_paper", "yes") == "yes"]
-
-    lines = [
-        r"\begin{table}[h!]",
-        r"\caption{Pilot literature survey (n=7): each paper's methods section was read in "
-        r"full and classified on whether held-out edges are removed from the "
-        r"message-passing / similarity-computation graph, how negative pairs are chosen, "
-        r"and whether any model-free baseline is reported. Full evidence quotes and source "
-        r"URLs: \texttt{results/literature\_survey.tsv}.}",
-        r"\label{tab:literature_survey}",
-        r"\footnotesize",
-        r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{lllcl}",
-        r"\hline",
-        r"Paper & Venue/year & Task & Held-out edges & Negative sampling \\",
-        r" & & & removed from graph? & \\",
-        r"\hline",
-    ]
-    for row in rows:
-        lines.append(
-            f"{tex_escape(row['paper'])} & {tex_escape(row['venue_year'])} & "
-            f"{tex_escape(row['task'])} & {tex_escape(row['testedges_removed_from_encoder_graph'])} & "
-            f"{tex_escape(row['negative_sampling'])} \\\\"
-        )
-    lines += [r"\hline", r"\end{tabular}", "}", ""]
-    n_baseline = sum(1 for r in rows if r["model_free_baseline"].strip().lower() == "yes")
-    n_unclear = sum(1 for r in rows if r["model_free_baseline"].strip().lower() == "unclear")
-    lines.append(
-        f"\\medskip\\par Model-free baseline reported: {n_baseline}/{len(rows)} papers "
-        f"({n_unclear} unclear); see results/literature\\_survey\\_d4\\_reaudit.tsv for each "
-        f"untrained comparator and the margin over it."
-    )
-    lines.append(r"\end{table}")
     return "\n".join(lines) + "\n"
 
 
@@ -550,7 +502,6 @@ def main() -> None:
     generators = [
         ("table1_headline_grid.tex", table1_headline_grid),
         ("table2_model_free_baselines.tex", table2_model_free_baselines),
-        ("table3_literature_survey.tex", table3_literature_survey),
         ("table4_celltype_control.tex", table4_celltype_control),
         ("table6_protocol_grid.tex", table6_protocol_grid),
         ("table7_discrimination.tex", table7_discrimination),

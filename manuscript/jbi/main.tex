@@ -135,11 +135,11 @@ Biomedical Interaction Graphs}
 %% affiliations). Keep Moya S\'anchez as last author unless told otherwise.
 
 \begin{abstract}
-\textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and \texttt{protocheck} prevent it.
+\textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and \texttt{protocheck} detect it.
 
 \textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. Together these quantify the inflation and explain where it comes from. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs. Our main finding is that the two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor, and thirteen of the fourteen codes held a flaw their text omits. These evaluations led us to build an new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Of the heuristics' 0.34--0.46 AUROC loss on the five surveyed graphs, negative sampling accounted for 0.30--0.45. Our main finding is that the two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. These evaluations led us to build a new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -160,7 +160,7 @@ Biomedical Interaction Graphs}
 \begin{highlights}
 \item Correcting the protocol drops AUROC from 0.88--0.99 to 0.61--0.63 on six graphs.
 \item Negative sampling, not leakage, carries most of that loss on five of them.
-\item Rerun with their own code, 14 papers clear their floor by 3.0 pts at most.
+\item Rerun on their own code, 14 papers beat the floor on unknown pairs by $\leq$3.0 pts.
 \item The two failures compound; empty candidate columns lift the floor from 0.86 to 0.98.
 \item Standard: leak-free split, matched negatives, baseline with margin; tool: \texttt{protocheck}.
 \end{highlights}
@@ -265,34 +265,27 @@ zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}; howeve
 link-prediction literature has shown that common evaluation protocols inflate GNN link-prediction
 scores \cite{zhu2023pitfalls,li2023evaluating}. An audit of 21 such papers finds three gaps
 (Table~\ref{tab:literature_survey}). Two of them inflate the score: popularity-biased negative sampling
-and transductive edge leakage, neither of them novel (\S\ref{sec:related}). The third inflates nothing,
-it is what leaves the other two unseen: no \emph{model-free baseline}, a comparator with no trained
+and transductive edge leakage, neither of them novel (\S\ref{sec:related}). The third inflates nothing;
+it is what leaves the other two unseen. Most of them report no \emph{model-free baseline}, a comparator with no trained
 parameters, such as node degree, whose score is the \emph{floor} a trained model must clear, the model's
-score minus that floor being its \emph{margin} (\S\ref{sec:baselines}). The checks exist; these papers
-do not apply them.
+score minus that floor being its \emph{margin} (\S\ref{sec:baselines}). The checks exist; most of these
+papers do not apply them.
 
-%An audit of 21 of them found three gaps behind those numbers. First, 15 report no
-%model-free baseline: a comparator with no trained parameters, such as node degree, whose score is the
-%\emph{floor} a trained model must clear; the model's score minus that floor is the \emph{margin}
-%(\S\ref{sec:baselines}). Second, 16 draw their negatives from unlabeled pairs without
-%discussion. Third, for 12 of the 19 papers where the question applies (the other two never
-%propagate over an interaction graph), it is unclear whether held-out edges are removed from
-%the encoder's input (Table~\ref{tab:literature_survey}). The last two gaps are protocol failure modes, popularity-biased negative sampling and transductive edge
-%leakage; the first is the reporting omission that would expose them. Neither failure mode is novel; both are documented in the broader
-%link-prediction and knowledge-graph literature (\S\ref{sec:related}). What is missing is the connection to
-%this subfield's reporting practice: the checks exist, but these papers do not apply them.
+
 
 This paper asks whether these high numbers are inflated by the evaluation protocol rather than
 reflecting any one model or dataset, and whether the two protocol failures act independently or compound.
-Eight experiments measure what the survey's gaps cost
+Eight experiments measure what these two failures cost, and how far the reported margins survive
 (Table~\ref{tab:experiments}): one architecture retrained under both protocols on six graphs, our own and
 five taken from the surveyed papers (\textbf{E1}), with the two failure modes separated on each by
 model-free heuristics (\textbf{E2}); seven surveyed papers read against a model-free floor on their own
 data (\textbf{E3}); fourteen surveyed papers rerun from their own released code, as released and then
-corrected (\textbf{E4}); two public benchmarks read against that same floor (\textbf{E5}); and why the
+corrected (\textbf{E4}); two public benchmarks read against that same floor (\textbf{E5}); and an analysis of why the
 floor is high on some graphs (\textbf{E6}). Our graph is one of the six, and because we built it, it is also where
 the mechanism is dissected in full (\textbf{E7}); and \texttt{protocheck} is validated on audits whose
-ground truth is known by construction (\textbf{E8}). This paper makes six contributions.
+ground truth is known by construction (\textbf{E8}). 
+
+This paper makes six contributions.
 \begin{enumerate}
 \item It quantifies the inflation on six graphs. The conventional protocol overstates AUROC by
 0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.612--0.633
@@ -300,13 +293,13 @@ ground truth is known by construction (\textbf{E8}). This paper makes six contri
 \item It explains where the inflation comes from. It separates the two failure modes, whose
 relative weight depends on the graph, and shows that on our graph they are not independent but
 super-additive, an interaction we call \emph{compounded evaluation inflation}: auditing for one
-failure and not the other can still leave a headline inflated. It also shows that candidate columns --- the diseases or genes a row
-can be paired with --- that can never be positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
+failure and not the other can still leave a headline inflated. It also shows that candidate columns (the diseases or genes a row
+can be paired with) that can never be positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
 \S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
 \item It measures the model-free floor on other papers' own data, for seven surveyed papers and
 two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
 \item It reruns fourteen surveyed papers' own models from their released code, first as released
-and then with the protocol corrected step by step. Thirteen of the fourteen codes hold a flaw their text does
+and then with the protocol corrected step by step. Thirteen of the fourteen codebases hold a flaw their text does
 not describe, such as test edges left in the graph or an epoch chosen on the test set; once it is
 removed and negatives are matched, only one
 clears its floor by more than 3.0 points, and only on a fully labelled benchmark whose matched
@@ -321,6 +314,10 @@ runs these checks on a user's own train and held-out pairs before a number is re
 construction it flagged every seeded leak and negative mismatch, with no false alarm
 (\S\ref{sec:standard}).
 \end{enumerate}
+
+Sections~\ref{sec:related} and~\ref{sec:methods} give the background and the experimental design,
+Section~\ref{sec:results} reports E1--E8, and Section~\ref{sec:discussion} discusses the reporting
+standard and limitations.
 
 \section{Related Work}
 \label{sec:related}
@@ -857,7 +854,7 @@ no trained model at all, negative sampling carries most of that loss on the five
 it label noise (E2). Against the surveyed papers' own numbers, trained models beat the floor by 2.5 points
 on average and the heuristic wins outright on MEAHNE's graph (E3); rerun with their own released code,
 fourteen papers' models fall from 0.78--1.00 to 0.50--0.90 once their leaks are removed and negatives are
-matched, none more than 3.0 points above its floor on unknown pairs, and thirteen of the fourteen codes
+matched, none more than 3.0 points above its floor on unknown pairs, and thirteen of the fourteen codebases
 hold a flaw their text does not describe (E4). On OGB the best heuristic ranks 30th of 32 on ogbl-ddi and
 14th of 27 on ogbl-ppa (E5). Candidate columns that can never be positive raise the floor on their own
 (E6), and on our graph the inflation recurs across four trained models, a graph-free MLP included (E7).
