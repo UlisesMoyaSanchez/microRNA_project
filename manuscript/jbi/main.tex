@@ -262,8 +262,9 @@ ahmad2026hybridgnn,yu2022hgdti,cao2024ngcn,zhang2024kmerpmtf,orro2026mirnadiseas
 li2025couplemda,zeng2025gonnmda,liu2024digamn,lu2024dgnmda,yu2022hlgnnmda,
 huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
 zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}; however, the broader
-link-prediction literature has shown that common evaluation protocols can inflate such numbers
-\cite{zhu2023pitfalls,li2023evaluating}. The two failure modes are popularity-biased negative sampling and
+link-prediction literature has shown that common evaluation protocols inflate GNN link-prediction
+scores \cite{zhu2023pitfalls,li2023evaluating}. The two protocol failure modes are popularity-biased
+negative sampling and
 transductive edge leakage, and a third gap is what would expose them: no \emph{model-free baseline}, a
 comparator with no trained parameters, such as node degree, whose score is the \emph{floor} a trained model
 must clear, the model's score minus that floor being its \emph{margin} (\S\ref{sec:baselines}). Neither
