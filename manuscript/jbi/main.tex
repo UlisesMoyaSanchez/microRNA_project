@@ -139,7 +139,7 @@ Biomedical Interaction Graphs}
 
 \textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. Together these quantify the inflation and explain where it comes from. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs. Our main finding is that the two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor, and thirteen of the fourteen codes held a flaw their text omits. These evaluations led us to build an auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs. Our main finding is that the two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor, and thirteen of the fourteen codes held a flaw their text omits. These evaluations led us to build an new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -159,10 +159,10 @@ Biomedical Interaction Graphs}
 %% - protocheck's validation shows the implementation, not a discovery; the body says so.
 \begin{highlights}
 \item Correcting the protocol drops AUROC from 0.88--0.99 to 0.61--0.63 on six graphs.
-\item Negatives drive most of the loss on five graphs; empty columns alone raise the floor.
-\item Rerun with their own code, 14 papers clear their floor by 3.0 pts at most, if at all.
-\item On our graph the two failures compound; four models inflate 0.24--0.31, MLP included.
-\item Standard: leak-free split, matched negatives, baseline with margin; tool: protocheck.
+\item Negative sampling, not leakage, carries most of that loss on five of them.
+\item Rerun with their own code, 14 papers clear their floor by 3.0 pts at most.
+\item The two failures compound; empty candidate columns lift the floor from 0.86 to 0.98.
+\item Standard: leak-free split, matched negatives, baseline with margin; tool: \texttt{protocheck}.
 \end{highlights}
 %% STAGE: verify highlight count/character limit against JBI's live guide before submission.
 %% 2026-09-07: former highlights 1 and 2 merged. The second ("on our own graph the same
