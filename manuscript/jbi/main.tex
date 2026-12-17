@@ -137,9 +137,13 @@ Biomedical Interaction Graphs}
 \begin{abstract}
 \textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and \texttt{protocheck} prevent it.
 
-\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives). We retrained one architecture on six graphs (ours and five surveyed) and scored four model-free heuristics (topology only) on ten cases: our graph, seven of 21 surveyed papers on their own data, and two Open Graph Benchmark datasets. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
+\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. Together these quantify the inflation and explain where it comes from. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs, part of it label noise; on ours the two compound super-additively, an interaction we call compounded evaluation inflation. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, the heuristic winning on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs, and thirteen of the fourteen codes held a flaw their text omits. Four trained models inflated by 0.24--0.31, a graph-free MLP included. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
+	%We retrained one architecture on six graphs (ours and five surveyed) and scored four model-free heuristics (topology only) on ten cases: our graph, seven of 21 surveyed papers on their own data, and two Open Graph Benchmark datasets. We reran fourteen of those papers' own code, as released and corrected. We added empty candidate columns to a matrix with none, compared four trained models on our graph, and validated \texttt{protocheck} on 80 audits with known ground truth.
+
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Negative sampling carried 0.30--0.45 of the heuristics' loss on the five surveyed graphs. Our main finding is that the two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}.
+
+% five surveyed graphs, part of it label noise; on ours the two compound super-additively, an interaction we call compounded evaluation inflation. Empty candidate columns raised a model-free floor from 0.859 to 0.982. Across seven papers, trained models beat that floor by 2.5 points, the heuristic winning on the sparsest graph; rerun with their own code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above the floor on unknown pairs, and thirteen of the fourteen codes held a flaw their text omits. Four trained models inflated by 0.24--0.31, a graph-free MLP included. \texttt{protocheck} flagged every seeded leak and negative mismatch, without false alarms.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -928,7 +932,7 @@ relationships that could have appeared to influence the work reported in this pa
 
 \section*{CRediT authorship contribution statement}
 \textbf{Asareel Ya\~nez Esparza:} Conceptualization, Validation, Writing -- review \& editing.
-\textbf{Alejandro Zarate:} Methodology.
+\textbf{Alejandro Zarate:} Methodology, Software.
 \textbf{Abraham S\'anchez:} Validation, Writing -- review \& editing.
 \textbf{Renato Arroyo:} Conceptualization, Validation, Writing -- review \& editing.
 \textbf{Nancy Ruiz:} Writing -- review \& editing.
