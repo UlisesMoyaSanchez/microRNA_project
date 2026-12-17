@@ -263,14 +263,13 @@ li2025couplemda,zeng2025gonnmda,liu2024digamn,lu2024dgnmda,yu2022hlgnnmda,
 huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
 zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}; however, the broader
 link-prediction literature has shown that common evaluation protocols inflate GNN link-prediction
-scores \cite{zhu2023pitfalls,li2023evaluating}. The two protocol failure modes are popularity-biased
-negative sampling and
-transductive edge leakage, and a third gap is what would expose them: no \emph{model-free baseline}, a
-comparator with no trained parameters, such as node degree, whose score is the \emph{floor} a trained model
-must clear, the model's score minus that floor being its \emph{margin} (\S\ref{sec:baselines}). Neither
-failure mode is novel (\S\ref{sec:related}); an audit of 21 such papers finds all three gaps
-(Table~\ref{tab:literature_survey}). What is missing is the connection to this subfield's reporting
-practice: the checks exist, but these papers do not apply them.
+scores \cite{zhu2023pitfalls,li2023evaluating}. An audit of 21 such papers finds three gaps
+(Table~\ref{tab:literature_survey}). Two of them inflate the score: popularity-biased negative sampling
+and transductive edge leakage, neither of them novel (\S\ref{sec:related}). The third inflates nothing,
+it is what leaves the other two unseen: no \emph{model-free baseline}, a comparator with no trained
+parameters, such as node degree, whose score is the \emph{floor} a trained model must clear, the model's
+score minus that floor being its \emph{margin} (\S\ref{sec:baselines}). The checks exist; these papers
+do not apply them.
 
 %An audit of 21 of them found three gaps behind those numbers. First, 15 report no
 %model-free baseline: a comparator with no trained parameters, such as node degree, whose score is the
