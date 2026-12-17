@@ -2499,3 +2499,25 @@ los chequeos.
 el PDF**, más `TODO city` en la afiliación del IIEG y los DOI de Zenodo. La Tabla 5 es donde se acumulan
 los desajustes al editar Resultados —hoy E2 quedó describiendo una oración que ya no existía—: conviene
 re-verificarla entera antes de enviar.
+
+## 2026-12-17 — Redacción de Intro y Abstract; tabla vieja de la encuesta eliminada
+
+Commit `875b963`, ya en `origin/feat/lp-audit` (el push incluyó los commits pendientes).
+
+**Correcciones de redacción y coherencia.**
+
+- Abstract, highlight 3 y Statement of Significance: el límite de 3.0 puntos sobre el piso vale **sobre
+  pares desconocidos** (SaeGraphDTI en Davis queda 12.3–13.0 puntos arriba).
+- El 0.30–0.45 del muestreo de negativos son **puntos de AUROC** (de una pérdida de 0.34–0.46), no una
+  fracción.
+- Intro: «most of these papers do not apply them» (6 de los 21 sí reportan baseline); frase del tercer
+  gap separada; contribución 2 sin guiones largos; «codes» → «codebases».
+- Objective: «prevent» → «detect».
+- Se añadió al final de la Introducción un párrafo breve con la organización del artículo.
+
+**Tabla vieja.** Se borró `table3_literature_survey.tex` y su generador en
+`analysis/make_manuscript_tables.py` (no se ejecutó el script; solo se revisó la sintaxis).
+`tab:literature_survey` queda solo en `table_survey_counts.tex`.
+
+**Pendiente.** Guiones largos en Métodos; recontar palabras del cuerpo (estimado 5,925 de 6,000, no
+recontado); revisar el PDF completo con figuras (la compilación de prueba se hizo en una copia sin ellas).
