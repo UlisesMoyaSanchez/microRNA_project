@@ -460,20 +460,24 @@ where feasible; the model grid is a single run per model (\S\ref{sec:mechanism})
 
 \subsection{Baselines and models}
 \label{sec:baselines}
-\paragraph{Model-free baselines} A model-free baseline ranks pairs from the training edges alone, with no
-trained parameters. We use four \emph{model-free heuristics}: gene in-degree (disease in-degree on the
-external graphs), the popularity of $v$; preferential
-attachment~\cite{barabasi1999scaling,liben2007link}, the popularity of both ends; common
-neighbours~\cite{liben2007link}, how many targets $u$ shares with the other nodes linked to $v$; and
-Adamic--Adar~\cite{adamic2003friends}, the same with widely shared targets down-weighted. With $A$ the
-adjacency of the training edges, $N(u)$ the neighbours of $u$ and $d(\cdot)$ the degree, they score a pair
-$(u,v)$ as
+\paragraph{Model-free baselines} A model-free baseline ranks pairs from the graph's edges alone, with no
+trained parameters. We use four \emph{model-free heuristics}: gene in-degree ($s_{\mathrm{deg}}$; disease
+in-degree on the external graphs), the popularity of $v$; preferential attachment
+($s_{\mathrm{PA}}$)~\cite{barabasi1999scaling,liben2007link}, the popularity of both ends; common neighbours
+($s_{\mathrm{CN}}$)~\cite{liben2007link}, how many targets $u$ shares with the other nodes linked to $v$; and
+Adamic--Adar ($s_{\mathrm{AA}}$)~\cite{adamic2003friends}, the same with widely shared targets down-weighted.
+Each scores a pair $(u,v)$ from the visible edges: all of $E$ under the conventional protocol, the training edges
+alone under the corrected one.
 \begin{align}
 s_{\mathrm{deg}}(u,v) &= d(v), \label{eq:h_deg}\\
 s_{\mathrm{PA}}(u,v) &= d(u)\,d(v), \label{eq:h_pa}\\
 s_{\mathrm{CN}}(u,v) &= \sum_{u'\neq u} |N(u)\cap N(u')|\,A_{u'v}, \label{eq:h_cn}\\
 s_{\mathrm{AA}}(u,v) &= \sum_{u'\neq u}\ \sum_{w\in N(u)\cap N(u')} \frac{A_{u'v}}{\log d(w)}. \label{eq:h_aa}
 \end{align}
+Here, over those visible edges, $d(\cdot)$ is the degree of a node and $N(u)$ the set of targets linked to $u$; $u'$ runs over the
+other source nodes, $w$ over the targets that $u$ and $u'$ share, and $A_{u'v}$ is 1 if $u'$ is linked to
+$v$ and 0 otherwise.
+
 The \emph{floor} is the best of the four on the same pairs and negatives as the model it bounds. The
 heuristics serve as that floor (E1, E3--E5, E7) and, in place of a trained model, show what the protocol or
 the graph does to a score without any learning (E2, E6). On OGB, whose graphs are homogeneous, we use
