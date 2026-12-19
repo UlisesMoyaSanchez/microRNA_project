@@ -552,19 +552,21 @@ something only a trained model produces.
 
 \subsection{Published results against a model-free floor (E3)}
 \label{sec:generalization}
-Table~\ref{tab:validation_cases} gives the ten cases: the seven surveyed papers are E3, the two OGB
-benchmarks E5 (\S\ref{sec:ogb}), and the tenth is our own graph, for reference. It grades how closely each reproduces its paper's own evaluation:
-Tier~1 is the paper's own exact test splits, Tier~2 an exact association matrix with a split we
-generate at the paper's stated ratio. The floor is scored on the paper's own split where that is
-published --- MGCNSS over its five published folds, with its own negatives --- and otherwise on a
-random 90/10 split with negatives drawn as \S\ref{sec:methods_negatives} describes; the two OGB rows
-use OGB's official negatives~\cite{hu2020ogb}. What the table cannot show is whether the floor itself
-is right. It
-replicates: the untrained comparators that NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}
-and CKSNP-GNN~\cite{li2022cksnpgnn} report (0.8960, 0.8565 and 0.9190) sit at or below the 0.897 and 0.924 that our
-best heuristic reaches on their matrices with test edges held out, and CKSNP-GNN's
-is a number transferred from other papers, not measured on its own data. 
-Averaged over the five distinct graphs, the papers' best reported AUROC (0.951) exceeds the floor (0.935) by 1.6 points. Over the seven papers the margin is 2.5 points, but three of them share one graph, so that mean counts it three times. Only on MEAHNE's graph does the heuristic win outright (0.984 against 0.952).
+Table~\ref{tab:validation_cases} reads ten cases against the model-free floor: the seven surveyed
+papers (E3), the two OGB benchmarks (E5, \S\ref{sec:ogb}) and our own graph, for reference. Tier~1
+means the paper's own test splits, Tier~2 an exact association matrix with a split we generate at its
+stated ratio.
+
+Averaged over the five distinct graphs, the papers' best reported AUROC exceeds the floor by 1.6
+points, and only on MEAHNE's~\cite{huang2022meahne} does the heuristic win outright. The seven-paper
+mean of 2.5 points is the looser figure, since three of the papers share D2 and it counts that graph
+three times.
+
+What the table cannot show is whether the floor itself is right. It replicates: the untrained
+comparators that NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda} and
+CKSNP-GNN~\cite{li2022cksnpgnn} report (0.8960, 0.8565 and 0.9190) sit at or below the 0.897 and 0.924
+that our best heuristic reaches on their matrices with test edges held out, and CKSNP-GNN's is a
+number transferred from other papers, not measured on its own data.
 
 \input{tables/table5_hmdd_survey_audit.tex}
 
