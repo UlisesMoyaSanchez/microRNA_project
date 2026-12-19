@@ -367,20 +367,21 @@ CKSNP-GNN~\cite{li2022cksnpgnn}, and checked it against the counts the paper rep
 share the canonical HMDD~\cite{li2014hmdd} matrix release byte-identical copies.
 
 
-\subsection{Evaluation protocol}
+\subsection{The two evaluation protocols}
 \label{sec:protocol}
-We evaluate every model under two protocols. The \emph{conventional} protocol holds nothing out:
-every target edge stays in the message-passing graph and is also a supervision and evaluation target
-(``edges seen''), and negatives are drawn uniformly at random. The \emph{corrected} protocol holds test
-edges and their reverse relations out of the message-passing graph and draws each negative from the same
-degree bin $b(\cdot)$ as its positive. The data, labels, model and
-metric are the same in both; the two differ only in what the encoder sees and how negatives are drawn
-(Figure~\ref{fig:edge_split}). Every number under either protocol is reported against a model-free
-floor computed on that arm's own pairs and negatives, so each arm carries its own floor
-(\S\ref{sec:baselines}). Crossing the two choices gives a
-$2\times2$ \emph{protocol grid} of edge split by negative sampler, which lets us attribute the inflation
-to each failure separately: E7 runs it on our graph (Figure~\ref{fig:protocol_grid}) and E1 and E2
-run it across all six (\S\ref{sec:comparison_design}).
+\paragraph{Target edges} Link prediction scores node pairs $(u,v)$. The target edges $E$ are the links to
+predict: miRNA$\to$gene in our graph, miRNA--disease in the external graphs, and the benchmark's own edges
+in OGB; other edge types are never held out. Each $u$ is scored against its \emph{candidate columns}, the
+genes or diseases it can be paired with. A column is \emph{empty} when it has no known association, so it
+can never hold a positive. The Gini coefficient of the column degrees measures how unevenly associations
+are spread (0, evenly; 1, all on one column).
+
+\paragraph{Edge split} The \emph{conventional} protocol holds nothing out: every target edge stays in the
+message-passing graph and is also trained on and scored (``edges seen''). We call this leak
+\emph{transductive edge leakage}: the encoder can observe the edge it is asked to predict
+(Figure~\ref{fig:edge_split}a). The \emph{corrected} protocol holds out 10\% of $E$ for validation and
+10\% for testing, at random, and removes them and their reverse relations from the message-passing graph.
+Within the training edges, 30\% are likewise withheld from the encoder and used only as supervision.
 
 \begin{figure}[h!]
 \centering
@@ -435,54 +436,24 @@ uniform negative almost for free but only ties a degree-matched one.}
 \label{fig:edge_split}\label{fig:neg_sampling_mechanism}
 \end{figure}
 
-Both protocols act on the same edges. Link prediction scores node pairs $(u,v)$, and $E$ is the set of
-target edges, the links to predict: miRNA$\to$gene edges in our graph, miRNA--disease associations in
-the external graphs, and the benchmark's own edges in OGB. Any other edge types a graph has (in ours,
-cell$\to$gene and gene--gene) are never held out. The pairs a model may be asked to score are the rows
-of $E$ against its \emph{candidate columns}, the diseases or genes a row can be paired with; a
-candidate column is \emph{empty} when no association is known for it anywhere, so it can never hold a
-positive. How unevenly the known associations fall across those columns is their Gini coefficient: writing
-$d_{(1)} \le \cdots \le d_{(n)}$ for the column degrees in ascending order,
-\begin{equation}
-G = \frac{\sum_{i=1}^{n}\,(2i-n-1)\,d_{(i)}}{n \sum_{i=1}^{n} d_{(i)}},
-\label{eq:gini}
-\end{equation}
-which is 0 when every column is equally connected and 1 when all the edges fall on one.
-
-
-The edges seen'' condition of the conventional protocol is a leak, and we call it \emph{transductive
-edge leakage}: a held-out edge left in the message-passing graph when its score is computed, so the
-encoder can, in effect, observe the edge it is later asked to predict. The term is narrower than the
-general transductive/inductive distinction in graph learning, which is not itself a source of leakage. In the corrected protocol, 10\% of the edges of $E$ are held
-out for validation and 10\% for testing at random, and each held-out edge, with its
-automatically-added reverse relation, is removed from the message-passing graph in both
-directions. An automated battery of checks verifies this before any downstream number is
-trusted (Figure~\ref{fig:edge_split}a). The same logic applies within the training set: 30\%
-of the training edges are withheld from the encoder's input and used only as supervision
-targets, so the model cannot read a training edge off the graph while being asked to
-predict it.
-
 \phantomsection\label{sec:methods_negatives}%
-A uniform negative pairs the source node $u$ of a positive with a target node drawn
-uniformly at random. A degree-matched negative pairs it instead with a non-target node of
-similar popularity: target nodes are placed in eight log-spaced bins of in-degree,
-computed from training edges only, and each positive $(u,v)$ receives a negative $(u,v')$
-drawn uniformly from the non-targets of $u$ whose bin is that of $v$.
-Evaluation negatives are enumerated from that set rather than sampled, and \ref{app:sampler} gives the
-per-batch draw used in training, the policy for a bin the positive has exhausted and what that policy
-costs the floor. On an external graph whose split we generate, negatives are drawn as that paper's
-released code draws them, uniformly over every unknown pair, or as its text states where the split is
-unreleased (MEAHNE~\cite{huang2022meahne}); CoupleMDA's~\cite{li2025couplemda} sampler instead keeps
-each test positive's disease and draws the miRNA, and the floor is averaged over four splits. Within any single reported number the same type of negative, uniform or degree-matched, is used
-at training and at evaluation; mixing the two produces the ``mismatch
+\paragraph{Negative sampling} The conventional protocol pairs $u$ with a target drawn uniformly at random.
+The corrected one draws a \emph{degree-matched} negative: targets fall in eight log-spaced bins $b(\cdot)$
+of training in-degree, and $(u,v)$ receives a non-target $v'$ of $u$ with $b(v')=b(v)$
+(Figure~\ref{fig:neg_sampling_mechanism}b). Evaluation negatives are enumerated, not sampled
+(\ref{app:sampler}). Training and evaluation use the same type of negative; mixing them produces the
+``mismatch trap'', an apparent difficulty that is an artifact of the distribution mismatch. In E3,
+negatives follow each paper's released code, or its text for MEAHNE~\cite{huang2022meahne}: uniform over
+unknown pairs, except that CoupleMDA~\cite{li2025couplemda} keeps the disease and draws the miRNA. Where we
+generate the split, the floor averages four splits.
 %% STAGE (2026-11-03): evaluation sampler changed to the exact, nearest-bin one after the
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
 %%   (BITACORA 2026-11-02/03; jobs 566-659, 670). Own graph unaffected (fallback 0%).
-trap'', an apparent difficulty measurement that is in fact an artifact of the distribution
-mismatch (Figure~\ref{fig:neg_sampling_mechanism}b).
 
-We report AUROC for link prediction, and accuracy and macro-F1 for cell
-typing, averaged over four random seeds where feasible. The model grid is a single run per model (\S\ref{sec:mechanism}).
+\paragraph{Protocol grid} Crossing the two choices gives a $2\times2$ \emph{protocol grid}, which attributes
+the inflation to each failure separately. Data, labels, model and metric are the same in every cell, and
+each cell has its own model-free floor (\S\ref{sec:baselines}). We report AUROC averaged over four seeds
+where feasible; the model grid is a single run per model (\S\ref{sec:mechanism}).
 
 %% RESOLVED (2026-10-12): the minimum-reporting checklist (tab:correct_protocol) lives in the Discussion,
 %% in the subsection on the standard and protocheck (sec:standard), with the validation paragraph.
