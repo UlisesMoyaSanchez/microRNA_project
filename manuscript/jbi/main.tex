@@ -263,7 +263,7 @@ huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
 zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}; however, the broader
 link-prediction literature has shown that common evaluation protocols inflate GNN link-prediction
 scores \cite{zhu2023pitfalls,li2023evaluating}. Coding 21 such papers, which we call the \emph{surveyed papers}, finds three gaps
-(\S\ref{sec:data}). Two of them inflate the score: popularity-biased negative sampling
+(Data availability). Two of them inflate the score: popularity-biased negative sampling
 and transductive edge leakage, neither of them novel (\S\ref{sec:related}). The third inflates nothing;
 it is what leaves the other two unseen. Most of them report no \emph{model-free baseline}, a comparator with no trained
 parameters, such as node degree, whose score is the \emph{floor} a trained model must clear, the model's
@@ -346,38 +346,21 @@ only later shown to distort ranking metrics \cite{krichene2020sampled}. The thir
 
 \subsection{Datasets}
 \label{sec:data}
-We coded the full text of 21 papers on biomolecular association prediction (miRNA-, circRNA- and
-lncRNA--disease, drug--target, plant miRNA--target and gene--disease; six piloted, fifteen added
-later), the surveyed papers. Two raters coded each for three things, with
-disagreements adjudicated: whether held-out edges leave the encoder's input, how negatives are drawn,
-and whether a model-free baseline is reported with its margin. Of the 21, six state that held-out edges are removed from the encoder's input, one that they are not, and
-twelve leave it unclear (two do not apply); two state a non-uniform negative criterion, and six report a
-model-free baseline against fifteen that do not. The coding of each paper, with the passage it rests on, is
-released with our analysis code (Data availability). It records what each text says; what the released code does is measured in E4
-(\S\ref{sec:own_code}).
-
-Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
-association matrices recovered from the surveyed papers and called the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
-Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets whose open
-leaderboards~\cite{ogb2026leaderboard} we read the model-free baselines against. They
-carry the claims of E1--E3 and E5--E7; the last block of the table summarises the data E4's
-fourteen papers run on, six of them matrices already listed above, with the rest given per paper in
-\ref{app:nimgsa}. \S\ref{sec:comparison_design} describes how each graph is used.
+Table~\ref{tab:datasets} lists the eight graphs this paper uses: one built here, five association
+matrices recovered from the surveyed papers (the \emph{surveyed matrices}), and two benchmarks from the
+Open Graph Benchmark (OGB)~\cite{hu2020ogb}, whose public leaderboards~\cite{ogb2026leaderboard} we
+compare against. Its last block summarises the data of E4's fourteen papers (\ref{app:nimgsa}).
 
 \input{tables/table_datasets.tex}
 
 
-\paragraph{Our graph} We build a heterogeneous graph from public multiple-sclerosis
-single-cell RNA-seq data (blood, brain and cerebrospinal fluid) queried from the CZ
-CELLxGENE Census (release 2025-11-08) \cite{czi2025cellxgene}, combined with miRDB v6.0
-\cite{chen2020mirdb} miRNA--target interactions. Three node types --- 2,460 miRNAs, 3,000 genes and 110,798
-cells --- are joined by regulatory, expression and co-expression edges, each with an automatically added
-reverse relation; the 44,186 miRNA$\to$gene edges are the target edges of
-Table~\ref{tab:datasets}. No node feature carries label information: a learnable embedding on miRNAs,
-mean expression on genes, a PCA of expression on cells. The disease label attached to each cell is kept
-only as provenance and never enters the graph, the model input, the objective or any scoring head. Two
-construction bugs were fixed before the numbers reported here, and every headline number replicates its
-pre-fix value within one standard deviation.
+\paragraph{Our graph} We combine miRDB's miRNA--target interactions with CELLxGENE single-cell RNA-seq
+data on multiple sclerosis. The miRNAs, the genes and 110,798 cells are joined by regulatory, expression
+and co-expression edges, each with a reverse relation; the miRNA$\to$gene edges are the links to
+predict. Node features are a learnable embedding (miRNAs), mean expression (genes) and a PCA of
+expression (cells); none carries label information, and the disease labels never enter the graph or the
+model. The script that builds it, \path{data/03_build_graph/build_heterograph.py}, is in the analysis
+repository (Data availability).
 
 \paragraph{Where the surveyed matrices come from} Each of the five comes from the paper's own repository, or a
 shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against that paper's reported
@@ -978,7 +961,9 @@ reference to the analysis code elsewhere in this paper, is in that second reposi
 checkpoints are intentionally untracked: the public sources (a CZ CELLxGENE Census query, release
 2025-11-08, retrieved 2026-05-28; miRDB v6.0; and the published matrices of the surveyed papers)
 and the exact build scripts are documented so every graph is reconstructible, rather than
-distributing large binaries in the repository. The coding of the 21 surveyed papers, with the passage each
+distributing large binaries in the repository. An independent rebuild of our graph gave
+44,158 rather than 44,186 target edges, because gene identifiers are mapped through a live service
+(mygene.info); the model-free floors moved by at most 0.005. The coding of the 21 surveyed papers, with the passage each
 cell rests on, is there, as \texttt{results/literature\_survey\_final.tsv}, and the counts of what the texts say as a table in \texttt{results/LITERATURE\_SURVEY.md}. The surveyed papers' code, most of which has
 no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
 at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
