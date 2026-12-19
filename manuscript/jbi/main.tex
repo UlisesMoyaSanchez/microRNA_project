@@ -572,32 +572,32 @@ number transferred from other papers, not measured on its own data.
 
 \subsection{The papers' own models, with their protocols corrected (E4)}
 \label{sec:own_code}
-Fourteen of the 21 surveyed papers are rerun from their released code (\S\ref{sec:methods_own_code}), and
-Table~\ref{tab:own_code} gives each: as released, with its leak removed, and against degree-matched negatives.
-Its corrected floor is the floor E3 measures (\S\ref{sec:generalization}) recomputed on the pairs that
-paper's own corrected run scores, so for the
-six papers in both tables the two agree where the correction leaves the scored pairs alone
-(DiGAMN~\cite{liu2024digamn}, CoupleMDA~\cite{li2025couplemda}, CKSNP-GNN~\cite{li2022cksnpgnn}) and differ
-where it does not, by up to 4.5 points for NIMGSA~\cite{jin2022nimgsa}.
-Three results follow. First, the released code reproduces or exceeds the published number in thirteen of
-the fourteen, within 0.5 points in eight; HMCDA's~\cite{liang2023hmcda} is the exception, because its own
-early stopping keeps the first epoch in seven of ten runs. Second, thirteen of the fourteen hold a flaw
-their text does not describe, and the texts give no warning of it: read alone, six of the fourteen
-describe a clean split, seven leave it unclear and only MGCNSS's~\cite{tian2024mgcnss} shows a leak.
-SaeGraphDTI's~\cite{zhang2025saegraphdti} is the plainest contradiction: its text builds the similarity
-networks from a subset of the interactions ``since including all interaction pairs \ldots could result in
-the model's performance being artificially inflated'', and its code builds them from all of them. Removing
-the leak costs 8 to 46 points where the evaluation graph or the features carry the test positives, 4.7 to
-9.3 where SaeGraphDTI's folds split the two directions of a pair, and 18.5 where
-HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order of the pair's two nodes, which
-its sampler sets differently for positives and negatives. Once corrected, five models clear their floor by
-1.2 to 5.5 points and the rest sit at or under it; the widest, MGCNSS's~\cite{tian2024mgcnss} 3.9, is
-measured on the negatives its own selector picks, and against uniform ones it falls 1.9 points under its
-floor. Third, with degree-matched negatives twelve of the fourteen end under or within a point of their
-floor, and NGCN~\cite{cao2024ngcn} and SaeGraphDTI clear it by 2.8 and 3.0 points at most. SaeGraphDTI's Davis benchmark is the one place
-where a corrected model keeps a wide margin, 12.3 to 13.0 points, and it is not comparable with the rest:
-that matrix is fully labelled, so its matched negatives are measured non-binding pairs rather than unknown
-ones (analysis repository; Data availability).
+Each corrected floor is E3's (\S\ref{sec:generalization}) recomputed on the pairs that paper's own
+corrected run scores, so the six papers in both tables differ where the correction moves those pairs,
+by up to 4.5 points for NIMGSA~\cite{jin2022nimgsa}. Three results follow.
+
+First, the released code reproduces or exceeds the published number in thirteen of the fourteen,
+within 0.5 points in eight; HMCDA's~\cite{liang2023hmcda} is the exception, because its own early
+stopping keeps the first epoch in seven of ten runs.
+
+Second, thirteen hold a flaw their text does not describe, and the texts give no warning of it: read
+alone, six describe a clean split, seven leave it unclear and only MGCNSS's~\cite{tian2024mgcnss} shows
+a leak. SaeGraphDTI's~\cite{zhang2025saegraphdti} is the plainest contradiction: its text builds the
+similarity networks from a subset of the interactions ``since including all interaction pairs \ldots
+could result in the model's performance being artificially inflated'', and its code builds them from
+all of them. Removing the leak costs 8 to 46 points where the evaluation graph or the features carry
+the test positives, 4.7 to 9.3 where SaeGraphDTI's folds split the two directions of a pair, and 18.5
+where HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order of the pair's two
+nodes, which its sampler sets differently for positives and negatives.
+
+Third, once corrected five models clear their floor by 1.2 to 5.5 points and the rest sit at or under
+it; the widest, MGCNSS's 3.9, is measured on the negatives its own selector picks, and against uniform
+ones it falls 1.9 points under its floor. With degree-matched negatives twelve of the fourteen end
+under or within a point of their floor, and NGCN~\cite{cao2024ngcn} and SaeGraphDTI clear it by 2.8 and
+3.0 points at most. SaeGraphDTI's Davis benchmark is the one place where a corrected model keeps a wide
+margin, 12.3 to 13.0 points, and it is not comparable with the rest: that matrix is fully labelled, so
+its matched negatives are measured non-binding pairs rather than unknown ones (analysis repository;
+Data availability).
 
 \input{tables/table_own_code.tex}
 
