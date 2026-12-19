@@ -377,7 +377,7 @@ can never hold a positive. The Gini coefficient of the column degrees measures h
 are spread (0, evenly; 1, all on one column).
 
 \paragraph{Edge split} The \emph{conventional} protocol holds nothing out: every target edge stays in the
-message-passing graph and is also trained on and scored (``edges seen''). We call this leak
+message-passing graph, the scored ones included (``edges seen''); on our graph they are also training targets. We call this leak
 \emph{transductive edge leakage}: the encoder can observe the edge it is asked to predict
 (Figure~\ref{fig:edge_split}a). The \emph{corrected} protocol holds out 10\% of $E$ for validation and
 10\% for testing, at random, and removes them and their reverse relations from the message-passing graph.
@@ -460,37 +460,32 @@ where feasible; the model grid is a single run per model (\S\ref{sec:mechanism})
 
 \subsection{Baselines and models}
 \label{sec:baselines}
-\paragraph{Model-free baselines} A model-free baseline is a comparator that does not use
-the machinery of the model under test. Its score is the floor a trained model must clear,
-and the margin is the model's score minus that floor. In link prediction it is a
-parameter-free topological heuristic: it ranks candidate pairs from the training-visible
-structure of the graph alone, so it measures how much of a reported AUROC the topology
-already provides. We use four, defined below and computed on the training edges
-only, and call them the model-free heuristics. They do two jobs. As a \emph{floor} they bound a trained
-model's score, ours in E1 and E7 and the papers' own in E3, E4 and E5. As a \emph{stand-in} they are
-run in place of a trained model through the whole protocol grid, in E2 and E6, to show what the
-protocol does to a score when there is no learning in it at all. The model-free floor is the AUROC of the best of them on the
-same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
-own floor, and the two are reported separately wherever both are measured
-(Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
-negatives it should sit near 0.5 by construction. On the external graphs the floor is an
-AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards.
-
-Write $A$ for the adjacency of the training edges of $E$, $N(u)$ for the neighbours of $u$ and $d(\cdot)$ for the degree. The four heuristics score a pair $(u,v)$ as
+\paragraph{Model-free baselines} A model-free baseline ranks pairs from the training edges alone, with no
+trained parameters. We use four \emph{model-free heuristics}: gene in-degree (disease in-degree on the
+external graphs), the popularity of $v$; preferential
+attachment~\cite{barabasi1999scaling,liben2007link}, the popularity of both ends; common
+neighbours~\cite{liben2007link}, how many targets $u$ shares with the other nodes linked to $v$; and
+Adamic--Adar~\cite{adamic2003friends}, the same with widely shared targets down-weighted. With $A$ the
+adjacency of the training edges, $N(u)$ the neighbours of $u$ and $d(\cdot)$ the degree, they score a pair
+$(u,v)$ as
 \begin{align}
 s_{\mathrm{deg}}(u,v) &= d(v), \label{eq:h_deg}\\
 s_{\mathrm{PA}}(u,v) &= d(u)\,d(v), \label{eq:h_pa}\\
 s_{\mathrm{CN}}(u,v) &= \sum_{u'\neq u} |N(u)\cap N(u')|\,A_{u'v}, \label{eq:h_cn}\\
 s_{\mathrm{AA}}(u,v) &= \sum_{u'\neq u}\ \sum_{w\in N(u)\cap N(u')} \frac{A_{u'v}}{\log d(w)}. \label{eq:h_aa}
 \end{align}
-Gene in-degree reads as the popularity of $v$; preferential attachment~\cite{barabasi1999scaling,liben2007link} as the popularity of both ends; common neighbours~\cite{liben2007link} as how much $u$ shares targets with the nodes that reach $v$; and Adamic--Adar~\cite{adamic2003friends} as the same, down-weighting shared targets that everything reaches.
+The \emph{floor} is the best of the four on the same pairs and negatives as the model it bounds. The
+heuristics serve as that floor (E1, E3--E5, E7) and, in place of a trained model, show what the protocol or
+the graph does to a score without any learning (E2, E6). On OGB, whose graphs are homogeneous, we use
+one-hop forms of the same scores plus Resource Allocation~\cite{zhou2009local}, with OGB's official
+negatives and metric, Hits@$K$.
 
-On the two OGB graphs, which are homogeneous and undirected, we use the textbook one-hop forms of the same scores on the symmetrized training edges, plus Resource Allocation \cite{zhou2009local}, the strongest heuristic on ogbl-ppa's leaderboard; negatives are OGB's official ones.
-
-\paragraph{Models} A heterogeneous graph transformer carries E1 and the headline protocol grid of E7, which adds a homogeneous GCN, a
-co-expression-ablation variant of the transformer and a graph-free MLP, plus a random-score reference
-that marks chance level, to separate what the protocol causes from what the architecture does.
-\ref{app:grid} gives the configurations; E3 and E4 train no model of ours.
+\paragraph{Models} Our architecture is a heterogeneous graph transformer~\cite{hu2020hgt} (four layers, eight
+heads, 512 hidden units) with an MLP that scores each pair; its epoch is chosen on validation. We train it
+on all six graphs (E1) and over the whole protocol grid on ours (E7). On our graph, every trained model
+also learns to classify cell types, a secondary objective whose results we do not report. E7 adds a
+homogeneous GCN, the transformer without co-expression edges, a graph-free MLP, and a random scorer that
+marks chance (\ref{app:grid}).
 
 \subsection{Experimental design}
 \label{sec:comparison_design}
