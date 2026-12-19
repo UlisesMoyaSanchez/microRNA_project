@@ -628,31 +628,29 @@ Holding test edges out of the message-passing graph and drawing degree-matched n
 changes the corrected protocol makes (\S\ref{sec:protocol}), are not redundant. From the conventional
 0.9867, matched negatives alone
 lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while together they
-lower it by 0.359 (Figure~\ref{fig:protocol_grid}): the pair
+lower it by 0.359 (Figure~\ref{fig:protocol_grid}a): the pair
 is super-additive. How the total divides depends on which is applied first (the negatives
 lower it by 0.062 with edges seen but 0.182 with edges held out), so we report the total
 rather than a decomposition.
 
 \begin{figure}[h!]
-\includegraphics[width=0.72\textwidth]{../../results/figures/manuscript/fig1_protocol_grid.pdf}
-\caption{Headline protocol grid: AUROC (mean $\pm$ std, 4 seeds) by edge split and negative sampler.
-The edges-seen row reports the uniform-negative-trained model under both evaluation regimes; the
-edges-held-out row reports each model scored with the negative type it was trained on.}
-\label{fig:protocol_grid}
+\centering
+\includegraphics[width=0.86\textwidth]{../../results/figures/manuscript/fig_e7_protocol_and_collapse.pdf}
+\caption{E7 on our graph. (a)~The protocol grid: AUROC (mean $\pm$ std, 4 seeds) by edge split and
+negative sampler. The edges-seen row reports the uniform-negative-trained model under both evaluation
+regimes; the edges-held-out row reports each model scored with the negative type it was trained on.
+(b)~Every trained model, and the two strongest heuristics, computed with uniform negatives and scored
+under both regimes; the heuristics see the training edges only. The trained rows are one run per model
+and the heuristics carry no seed, so the transformer's 0.812 here is the single-run counterpart of the
+0.8096 of panel~(a) (\ref{app:grid}).}
+\label{fig:protocol_grid}\label{fig:negative_sampler_collapse}
 \end{figure}
 
 A model trained with uniform negatives and scored against degree-matched ones falls to AUROC
-$0.5352 \pm 0.0202$, indistinguishable from what gene in-degree scores alone (Table~\ref{tab:model_free_baselines}), so
+$0.5352 \pm 0.0202$, indistinguishable from what gene in-degree scores alone (0.513), so
 uniform-negative training teaches popularity rather than miRNA-specific target information. The same
-fall occurs in every trained architecture in the grid (Figure~\ref{fig:negative_sampler_collapse}).
-
-\begin{figure}[h!]
-\includegraphics[width=0.8\textwidth]{../../results/figures/manuscript/fig3_negative_sampler_collapse.pdf}
-\caption{Every architecture trained with uniform negatives, scored under both regimes. Chance is a random scorer; the gene in-degree heuristic is Eq.~\ref{eq:h_deg}.}
-\label{fig:negative_sampler_collapse}
-\end{figure}
-
-\input{tables/table2_model_free_baselines.tex}
+fall occurs in every trained architecture, while under uniform negatives the heuristics outscore every
+trained model (Figure~\ref{fig:negative_sampler_collapse}b).
 
 Nor is the inflation specific to one model. Four trained models (the transformer, a
 homogeneous GCN, a co-expression ablation and a graph-free MLP) inflate by 0.24--0.31 AUROC
@@ -666,7 +664,7 @@ row is a single run on one GPU,
 %%   author). Abstract, highlights, contributions, discussion and conclusion rest on the MLP. We do
 %%   not know why our untrained models miss degree while the independent audit's bipartite GCN
 %%   picks it up (BITACORA 2026-11-02), so do not promote this to the abstract without that answer.
-so the levels are comparable with one another but not with Figure~\ref{fig:protocol_grid}
+so the levels are comparable with one another but not with Figure~\ref{fig:protocol_grid}a
 (\ref{app:grid}).
 
 

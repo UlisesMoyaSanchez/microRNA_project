@@ -281,6 +281,95 @@ def fig3_negative_sampler_collapse(same_model, topo, out: Path) -> None:
 
 
 
+# ── Figure E7 — (a) the headline grid and (b) the collapse under matched negatives ───
+def fig_e7_protocol_and_collapse(grid, same_model, topo, out: Path) -> None:
+    """Merges the old fig1 (2x2 heatmap) and fig3 (grouped bars), and folds the
+    model-free heuristics of the old Table 6 into the bars: one float for E7."""
+    import numpy as np
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
+
+    fig, (axa, axb) = plt.subplots(
+        2, 1, figsize=(6.1, 5.6), gridspec_kw={"height_ratios": [1.0, 1.25]})
+
+    # (a) the 2x2 protocol grid
+    cmap = LinearSegmentedColormap.from_list("blues", RAMP)
+    norm = Normalize(vmin=0.45, vmax=1.0)
+    cells = [[grid["seen_uniform"], grid["seen_matched"]],
+             [grid["held_uniform"], grid["held_matched"]]]
+    for i in range(2):
+        for j in range(2):
+            mean, std = cells[i][j]
+            axa.add_patch(Rectangle((j + 0.01, i + 0.01), 0.98, 0.98,
+                                    facecolor=cmap(norm(mean)), edgecolor=SURF, lw=2))
+            axa.text(j + 0.5, i + 0.42, f"{mean:.4f}", ha="center", va="center",
+                     fontsize=13, fontweight="bold",
+                     color=SURF if norm(mean) > 0.55 else INK)
+            axa.text(j + 0.5, i + 0.68, f"$\\pm${std:.4f}", ha="center", va="center",
+                     fontsize=8.5, color=SURF if norm(mean) > 0.55 else INK2)
+    axa.set_xlim(0, 2.55); axa.set_ylim(2, 0)
+    axa.set_xticks([0.5, 1.5]); axa.set_yticks([0.5, 1.5])
+    axa.set_xticklabels(["uniform-random\nnegatives", "degree-matched\nnegatives"], fontsize=8.5)
+    axa.set_yticklabels(["edges SEEN\n(conventional)", "edges HELD OUT\n(corrected)"], fontsize=8.5)
+    axa.tick_params(length=0)
+    for sp in axa.spines.values():
+        sp.set_visible(False)
+    axa.annotate("", xy=(1.5, 1.5), xytext=(0.5, 0.5),
+                 arrowprops=dict(arrowstyle="-|>", lw=2.0, color=ORANGE, shrinkA=28, shrinkB=28))
+    delta = grid["seen_uniform"][0] - grid["held_matched"][0]
+    axa.text(2.05, 1.0, f"-{delta:.3f}", color=ORANGE, fontsize=14,
+             fontweight="bold", ha="left", va="center")
+    axa.text(2.05, 1.28, "cost of the\ncorrected\nprotocol", color=INK2, fontsize=8,
+             ha="left", va="center")
+    axa.set_title("(a)", loc="left", fontsize=10, fontweight="bold", color=INK, pad=6)
+
+    # (b) every scorer trained/computed with uniform negatives, scored under both regimes
+    models = [m for m in ORDER if m != "random"] + ["random"]
+    labels = ["HGT", "GCN", "HGT, no\nco-expr.", "MLP\n(no graph)", "Random\nscores",
+              "gene\nin-degree", "Adamic\u2013\nAdar"]
+    unif = [same_model[m]["uniform"] for m in models] + \
+           [topo[h]["uniform"] for h in ("gene_degree", "adamic_adar")]
+    matc = [same_model[m]["matched"] for m in models] + \
+           [topo[h]["degree_matched"] for h in ("gene_degree", "adamic_adar")]
+
+    x = np.arange(len(labels), dtype=float)
+    x[len(models):] += 0.60          # a gap between trained models and heuristics
+    w = 0.36
+    b1 = axb.bar(x - w / 2 - 0.01, unif, w, color=ORANGE, edgecolor=SURF, lw=2,
+                 label="scored with uniform negatives", zorder=3)
+    b2 = axb.bar(x + w / 2 + 0.01, matc, w, color=BLUE, edgecolor=SURF, lw=2,
+                 label="scored with degree-matched negatives", zorder=3)
+    ri = models.index("random")
+    for bars, lift in ((b1, 0.030), (b2, 0.009)):
+        for k, r in enumerate(bars):
+            dy = lift if k == ri else 0.009
+            axb.text(r.get_x() + r.get_width() / 2, r.get_height() + dy,
+                     f"{r.get_height():.3f}", ha="center", va="bottom",
+                     fontsize=6.9, color=INK)
+    axb.axhline(0.5, color=INK2, lw=1.1, ls=(0, (4, 3)), zorder=2)
+    axb.text(x[-1] + 0.62, 0.508, "chance", fontsize=7.2, color=INK2, va="bottom", ha="left")
+    axb.set_xticks(x)
+    axb.set_xticklabels(labels, fontsize=7.4)
+    axb.set_xlim(-0.8, x[-1] + 1.3)
+    axb.set_ylim(0.44, 0.95)
+    axb.set_ylabel("AUROC", fontsize=8.5, color=INK2)
+    axb.yaxis.grid(True, color=GRID, lw=0.8)
+    axb.set_axisbelow(True)
+    _despine(axb, keep=("left",))
+    axb.tick_params(axis="x", length=0)
+    axb.text(np.mean(x[:len(models)]), 0.925, "trained models", fontsize=7.8,
+             color=INK2, ha="center", style="italic")
+    axb.text(np.mean(x[len(models):]), 0.925, "heuristics", fontsize=7.8,
+             color=INK2, ha="center", style="italic")
+    axb.legend(loc="lower left", bbox_to_anchor=(0.10, 1.02), frameon=False,
+               fontsize=7.5, labelcolor=INK, ncol=1, borderaxespad=0.2)
+    axb.set_title("(b)", loc="left", fontsize=10, fontweight="bold", color=INK, pad=30)
+
+    fig.tight_layout(h_pad=2.0)
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+
+
+
 # ── Figure 4 — the same protocol collapse, across six graphs (slope chart) ────────────
 GRAPH_PRETTY = {
     "own":           "Our graph (primary case)",
@@ -390,6 +479,7 @@ def main() -> None:
         ("fig1_protocol_grid.pdf",              lambda p: fig1_protocol_grid(headline, p)),
         ("fig2_architecture_inflation.pdf",     lambda p: fig2_architecture_inflation(arch_grid, p)),
         ("fig3_negative_sampler_collapse.pdf",  lambda p: fig3_negative_sampler_collapse(same_model, topo, p)),
+        ("fig_e7_protocol_and_collapse.pdf", lambda p: fig_e7_protocol_and_collapse(headline, same_model, topo, p)),
         ("fig4_cross_graph_collapse.pdf",       lambda p: fig4_cross_graph_collapse(cross, p)),
     ]
     for name, fn in targets:

@@ -31,6 +31,8 @@ OUT = ROOT / "manuscript" / "jbi" / "tables"
 HAND_MAINTAINED: dict[str, str] = {
     "table6_protocol_grid.tex": "merged by hand with the old table7_discrimination.tex (9bdd412)",
     "table7_discrimination.tex": "merged into table6_protocol_grid.tex (9bdd412)",
+    "tableS1_architecture_grid.tex": "caption and heuristic rows maintained by hand",
+    "table2_model_free_baselines.tex": "folded into fig_e7_protocol_and_collapse and tableS1",
 }
 
 PRETTY = {
