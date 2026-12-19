@@ -695,41 +695,33 @@ fail.
 
 Taken together the experiments show that a reported AUROC on these graphs is not by itself evidence of
 learning: most of it is what the evaluation protocol supplies, not what the model found (E3--E5). The
-model-free floor is not a third source of inflation; it is what makes the other two visible (E2, E6).
-Nor is the corrected protocol merely a harder test: it is the arm that can tell a trained model from a
+corrected protocol is not merely a harder test; it is the arm that can tell a trained model from a
 degree count (E1).
 
-What we have not found named in the literature is the interaction between the two failures. Prior work
-studies transductive edge leakage or popularity-biased negative sampling in isolation
-(Section~\ref{sec:related}), but they compound. This is the \emph{compounded evaluation
-inflation} of \S\ref{sec:intro}: auditing for one and not the other can still miss an inflated headline. How the
-two divide depends on the graph.
+An exam makes the pair concrete. Transductive leakage leaves the answer key on the desk, and uniform
+negatives make the wrong options absurd. The model-free floor is the score of a candidate who has
+studied nothing and uses both. Marking the paper again with the key taken away, but the options left
+absurd, still returns a high score: that is why auditing for one failure and not the other can leave an
+inflated headline standing. We have not found this interaction named in the literature, which studies
+either leakage or popularity-biased negatives in isolation (Section~\ref{sec:related}): they compound,
+the \emph{compounded evaluation inflation} of \S\ref{sec:intro}, and how the total divides depends on
+the graph.
 
-The five external graphs share no data with ours, yet retraining our architecture on each paper's
-matrix lands every one in the same narrow band (E1, \S\ref{sec:collapse_general},
-Table~\ref{tab:discrimination}): the inflation tracks the protocol, not the dataset and not the
-architecture. On our own graph the margin narrows rather than widening (\S\ref{sec:limitations}). Nor
-does it need a trained model at all: on those five graphs the negative-sampling axis carries almost
-the whole effect, because they are small and their heuristics lean on node degree, which a handful of
-masked edges barely moves, though on the canonical HMDD~\cite{li2014hmdd} matrix at least a sixth of
-that share is label noise (E2, \S\ref{sec:collapse_general}; \S\ref{sec:limitations}, (vii)).
+The inflation tracks the protocol rather than the data or the model. The five external graphs share no
+data with ours, yet retraining our architecture on each lands every one in the same narrow band (E1,
+\S\ref{sec:collapse_general}, Table~\ref{tab:discrimination}), and on our own graph it recurs across
+four trained models, a graph-free MLP included, which collapse to chance once gene in-degree is closed
+off, the signature of shortcut learning~\cite{geirhos2020shortcut} (E7, \S\ref{sec:mechanism}).
 
-The floor itself moves with the sampler: the code of the seven papers E3 scores draws negatives over every unknown
-pair, and keeping each positive's miRNA instead puts the floor 2.9--4.7 points lower
-(E3, \S\ref{sec:generalization}, Table~\ref{tab:protocol_grid}), so beating a baseline is not a
-protocol-independent claim. Empty candidate columns raise it the same way: under uniform negatives they
-supply negatives that any degree-aware scorer rejects for free, lifting the floor from 0.859 to 0.982
-with no learning at all (E6, \S\ref{sec:dead_columns}).
+Nor is the floor a fixed number to beat. It moves with the sampler: keeping each positive's miRNA
+instead of drawing over every unknown pair puts it 2.9--4.7 points lower (E3,
+\S\ref{sec:generalization}, Table~\ref{tab:protocol_grid}), and empty candidate columns raise it from
+0.859 to 0.982 with no learning at all (E6, \S\ref{sec:dead_columns}). Beating a baseline is therefore
+not a protocol-independent claim.
 
-Reading the texts does not substitute for running the code. Of the fourteen papers we reran, six
-describe a clean split and seven leave it unclear, yet thirteen hold a flaw their text does not describe
-(E4, \S\ref{sec:own_code}), and SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very
-inflation its own code produces.
-
-On our own graph the two failures are super-additive, and the trained architecture collapses to chance
-once gene in-degree is closed off, the signature of shortcut learning \cite{geirhos2020shortcut}. Nor is
-the inflation specific to one model: it recurs across four trained models, a graph-free MLP included
-(E7, \S\ref{sec:mechanism}).
+Finally, reading the texts does not substitute for running the code:
+SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very inflation its own code produces,
+and it is not the exception (E4, \S\ref{sec:own_code}).
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
