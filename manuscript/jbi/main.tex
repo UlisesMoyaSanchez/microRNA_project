@@ -377,7 +377,10 @@ can never hold a positive. The Gini coefficient of the column degrees measures h
 are spread (0, evenly; 1, all on one column).
 
 \paragraph{Edge split} The \emph{conventional} protocol holds nothing out: every target edge stays in the
-message-passing graph, the scored ones included (``edges seen''); on our graph they are also training targets. We call this leak
+message-passing graph, the scored ones included (``edges seen''). On our graph this is the arm as
+published work runs it, so it also trains on the scored edges, bins degrees over all of $E$ and scores
+every positive; on the external graphs only the encoder's view changes, and the supervision and the
+scored pairs are identical in both arms. We call this leak
 \emph{transductive edge leakage}: the encoder can observe the edge it is asked to predict
 (Figure~\ref{fig:edge_split}a). The \emph{corrected} protocol holds out 10\% of $E$ for validation and
 10\% for testing, at random, and removes them and their reverse relations from the message-passing graph.
@@ -631,7 +634,9 @@ lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while to
 lower it by 0.359 (Figure~\ref{fig:protocol_grid}a): the pair
 is super-additive. How the total divides depends on which is applied first (the negatives
 lower it by 0.062 with edges seen but 0.182 with edges held out), so we report the total
-rather than a decomposition.
+rather than a decomposition. On this graph the edge-split axis moves the whole conventional arm at
+once, supervision and scored pairs included (\S\ref{sec:protocol}); E1's external graphs, where only
+the encoder's view changes, isolate that one factor and still inflate by 0.26--0.38.
 
 \begin{figure}[h!]
 \centering
@@ -780,7 +785,11 @@ that share is a lower bound (\ref{app:sampler}); on our own graph, whose labels 
 cannot be measured at all; SaeGraphDTI's Davis benchmark is
 the one case where the problem does not arise (\S\ref{sec:own_code}). (viii) We leave unexplained why the
 margin over the floor widens under the corrected protocol on the five external graphs but narrows on ours
-(\S\ref{sec:collapse_general}).
+(\S\ref{sec:collapse_general}). (ix) On our graph the two arms differ in more than the encoder's view:
+the conventional one also supervises on the scored edges and scores all of them, as published work does,
+so its 0.359 is the cost of that whole protocol and not of the edge split alone. The external graphs,
+where supervision and the scored pairs are held fixed, are the controlled comparison
+(\S\ref{sec:protocol}).
 
 \section{Conclusion}
 \label{sec:conclusion}
