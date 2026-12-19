@@ -626,15 +626,13 @@ $p = 0.12$; column-degree Gini $\rho = +0.77$, $p = 0.07$), and our own graph is
 47.5\% empty columns and a floor indistinguishable from the graphs with none.
 
 
-\subsection{On our graph the inflation follows the protocol, not the model (E7)}
+\subsection{Attributing the inflation on our graph (E7)}
 \label{sec:mechanism}
 Holding test edges out of the message-passing graph and drawing degree-matched negatives, the two
-changes the corrected protocol makes (\S\ref{sec:protocol}), are not redundant. From the conventional
-0.9867, matched negatives alone
-lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while together they
-lower it by 0.359 (Figure~\ref{fig:protocol_grid}a): the pair
-is super-additive. How the total divides depends on which is applied first (the negatives
-lower it by 0.062 with edges seen but 0.182 with edges held out), so we report the total
+changes the corrected protocol makes (\S\ref{sec:protocol}), are not redundant. Matched negatives alone
+lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while together they lower it by
+0.359 (Figure~\ref{fig:protocol_grid}a): the pair is super-additive. How the total divides depends on
+which is applied first, the negatives costing 0.182 once the edges are held out, so we report the total
 rather than a decomposition. On this graph the edge-split axis moves the whole conventional arm at
 once, supervision and scored pairs included (\S\ref{sec:protocol}); E1's external graphs, where only
 the encoder's view changes, isolate that one factor and still inflate by 0.26--0.38.
