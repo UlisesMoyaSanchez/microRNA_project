@@ -28,7 +28,10 @@ OUT = ROOT / "manuscript" / "jbi" / "tables"
 
 # Tables the manuscript keeps by hand, so a regeneration cannot silently overwrite them.
 # Each value says what the hand-kept file carries that this script does not produce.
-HAND_MAINTAINED: dict[str, str] = {}
+HAND_MAINTAINED: dict[str, str] = {
+    "table6_protocol_grid.tex": "merged by hand with the old table7_discrimination.tex (9bdd412)",
+    "table7_discrimination.tex": "merged into table6_protocol_grid.tex (9bdd412)",
+}
 
 PRETTY = {
     "hgt_v2":             "HGT (project model)",

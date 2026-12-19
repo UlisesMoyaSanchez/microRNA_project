@@ -347,7 +347,7 @@ only later shown to distort ranking metrics \cite{krichene2020sampled}. The thir
 \subsection{Datasets}
 \label{sec:data}
 Table~\ref{tab:datasets} lists the eight graphs this paper uses: one built here, five association
-matrices recovered from the surveyed papers (the \emph{surveyed matrices}), and two benchmarks from the
+matrices recovered from the surveyed papers (the \emph{external graphs}), and two benchmarks from the
 Open Graph Benchmark (OGB)~\cite{hu2020ogb}, whose public leaderboards~\cite{ogb2026leaderboard} we
 compare against. Its last block summarises the data of E4's fourteen papers (\ref{app:nimgsa}).
 
@@ -362,12 +362,9 @@ expression (cells); none carries label information, and the disease labels never
 model. The script that builds it, \path{data/03_build_graph/build_heterograph.py}, is in the analysis
 repository (Data availability).
 
-\paragraph{Where the surveyed matrices come from} Each of the five comes from the paper's own repository, or a
-shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against that paper's reported
-counts; three of the seven papers whose data we could obtain (MGCNSS~\cite{tian2024mgcnss},
-NIMGSA~\cite{jin2022nimgsa} and HLGNN-MDA~\cite{yu2022hlgnnmda}) turn out to share a byte-identical
-HMDD~\cite{li2014hmdd} matrix. Three further papers were excluded because no usable data was
-recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data.
+\paragraph{External graphs} We took each matrix from its paper's repository, or from a shared mirror for
+CKSNP-GNN~\cite{li2022cksnpgnn}, and checked it against the counts the paper reports. The three papers that
+share the canonical HMDD~\cite{li2014hmdd} matrix release byte-identical copies.
 
 
 \subsection{Evaluation protocol}
@@ -440,7 +437,7 @@ uniform negative almost for free but only ties a degree-matched one.}
 
 Both protocols act on the same edges. Link prediction scores node pairs $(u,v)$, and $E$ is the set of
 target edges, the links to predict: miRNA$\to$gene edges in our graph, miRNA--disease associations in
-the surveyed matrices, and the benchmark's own edges in OGB. Any other edge types a graph has (in ours,
+the external graphs, and the benchmark's own edges in OGB. Any other edge types a graph has (in ours,
 cell$\to$gene and gene--gene) are never held out. The pairs a model may be asked to score are the rows
 of $E$ against its \emph{candidate columns}, the diseases or genes a row can be paired with; a
 candidate column is \emph{empty} when no association is known for it anywhere, so it can never hold a
@@ -473,7 +470,7 @@ computed from training edges only, and each positive $(u,v)$ receives a negative
 drawn uniformly from the non-targets of $u$ whose bin is that of $v$.
 Evaluation negatives are enumerated from that set rather than sampled, and \ref{app:sampler} gives the
 per-batch draw used in training, the policy for a bin the positive has exhausted and what that policy
-costs the floor. On a surveyed matrix whose split we generate, negatives are drawn as that paper's
+costs the floor. On an external graph whose split we generate, negatives are drawn as that paper's
 released code draws them, uniformly over every unknown pair, or as its text states where the split is
 unreleased (MEAHNE~\cite{huang2022meahne}); CoupleMDA's~\cite{li2025couplemda} sampler instead keeps
 each test positive's disease and draws the miRNA, and the floor is averaged over four splits. Within any single reported number the same type of negative, uniform or degree-matched, is used
@@ -505,7 +502,7 @@ protocol does to a score when there is no learning in it at all. The model-free 
 same pairs, and against the same negatives, as the model it bounds: each arm of the protocol therefore has its
 own floor, and the two are reported separately wherever both are measured
 (Table~\ref{tab:own_code}). Gene in-degree doubles as a sanity check: against degree-matched
-negatives it should sit near 0.5 by construction. On the surveyed matrices the floor is an
+negatives it should sit near 0.5 by construction. On the external graphs the floor is an
 AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards.
 
 Write $A$ for the adjacency of the training edges of $E$, $N(u)$ for the neighbours of $u$ and $d(\cdot)$ for the degree. The four heuristics score a pair $(u,v)$ as
@@ -650,7 +647,7 @@ essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy}
 
 \subsection{Why the model-free floor is high on some graphs: empty columns (E6)}
 \label{sec:dead_columns}
-Two of the surveyed graphs carry empty candidate columns (\S\ref{sec:protocol}) and three carry none
+Two of the external graphs carry empty candidate columns (\S\ref{sec:protocol}) and three carry none
 (Table~\ref{tab:protocol_grid}). Sparsity is not what separates them: thinning the positives of each
 graph lowers the model-free floor on all five instead of raising it (Spearman $\rho = +0.60$ to $+1.00$
 against density). Nor does any descriptive statistic separate the six significantly (empty-column
@@ -750,11 +747,11 @@ studies transductive edge leakage or popularity-biased negative sampling in isol
 inflation} of \S\ref{sec:intro}: auditing for one and not the other can still miss an inflated headline. How the
 two divide depends on the graph.
 
-The five surveyed graphs share no data with ours, yet retraining our architecture on each paper's
+The five external graphs share no data with ours, yet retraining our architecture on each paper's
 matrix lands every one in the same narrow band (E1, \S\ref{sec:collapse_general},
 Table~\ref{tab:discrimination}): the inflation tracks the protocol, not the dataset and not the
 architecture. On our own graph the margin narrows rather than widening (\S\ref{sec:limitations}). Nor
-does it need a trained model at all: on those five matrices the negative-sampling axis carries almost
+does it need a trained model at all: on those five graphs the negative-sampling axis carries almost
 the whole effect, because they are small and their heuristics lean on node degree, which a handful of
 masked edges barely moves, though on the canonical HMDD~\cite{li2014hmdd} matrix at least a sixth of
 that share is label noise (E2, \S\ref{sec:collapse_general}; \S\ref{sec:limitations}, (vii)).
@@ -824,7 +821,7 @@ associations known today explain about a sixth of the drop from uniform to degre
 that share is a lower bound (\ref{app:sampler}); on our own graph, whose labels are miRDB predictions, it
 cannot be measured at all; SaeGraphDTI's Davis benchmark is
 the one case where the problem does not arise (\S\ref{sec:own_code}). (viii) We leave unexplained why the
-margin over the floor widens under the corrected protocol on the five surveyed graphs but narrows on ours
+margin over the floor widens under the corrected protocol on the five external graphs but narrows on ours
 (\S\ref{sec:collapse_general}).
 
 \section{Conclusion}
@@ -838,7 +835,7 @@ not the other can still leave a headline inflated.
 Under those conventions a trained link predictor scores AUROC 0.879--0.992 on six graphs, five of them
 other groups' published matrices; correcting both drops every one into 0.612--0.633, a loss of 0.26--0.38
 (E1), and under the corrected protocol our architecture exceeds its model-free floor by 3.6 points. With
-no trained model at all, negative sampling carries most of that loss on the five surveyed graphs, part of
+no trained model at all, negative sampling carries most of that loss on the five external graphs, part of
 it label noise (E2). Against the surveyed papers' own numbers, trained models beat the floor by 1.6 points
 on average over the five distinct graphs, and the heuristic wins outright on MEAHNE's graph (E3); rerun with their own released code,
 fourteen papers' models fall from 0.78--1.00 to 0.50--0.90 once their leaks are removed and negatives are
@@ -891,7 +888,7 @@ During training these are drawn per batch with up to 16 draws from that set and 
 $u$ as the fallback. Evaluation negatives are
 enumerated from that set instead of sampled; when it is empty, because $u$ already targets every node in
 the bin, they come from the nearest bin that is not. On our graph the bins never run out, but on the five
-surveyed graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
+external graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
 raises the model-free floor by 0.016--0.046 AUROC; the test that measures this is released with our
 analysis code (Data availability).
 
