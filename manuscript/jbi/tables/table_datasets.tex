@@ -1,28 +1,28 @@
 \begin{table}[!htbp]
-\caption{The data this paper runs on: eight graphs for E1--E3 and E5--E7, then a summary of the twenty datasets E4's fourteen papers run on, six of them already listed above. The two OGB rows count nodes and edges, not matrix dimensions and positives.}
+\caption{The data this paper runs on: eight graphs, D1--D8, for E1--E3 and E5--E7, then a summary of the twenty datasets E4's fourteen papers run on, six of them already listed above. The two OGB rows count nodes and edges, not matrix dimensions and positives.}
 \label{tab:datasets}
 \footnotesize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llccl}
+\begin{tabular}{lllccl}
 \hline
-Graph & Domain & Size & Positives & Experiments \\
+ & Graph & Domain & Size & Positives & Experiments \\
 \hline
-Our graph (miRDB v6.0~\cite{chen2020mirdb} + CELLxGENE scRNA-seq~\cite{czi2025cellxgene}) & miRNA--target & $2{,}460 \times 3{,}000$ & 44,186 & E1, E2, E7, E8 \\
+D1 & Our graph (miRDB v6.0~\cite{chen2020mirdb} + CELLxGENE scRNA-seq~\cite{czi2025cellxgene}) & miRNA--target & $2{,}460 \times 3{,}000$ & 44,186 & E1, E2, E7, E8 \\
 \hline
-Canonical HMDD~\cite{li2014hmdd} (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}) & miRNA--disease & $495 \times 383$ & 5,430 & E1--E3, E6 \\
-CKSNP-GNN~\cite{li2022cksnpgnn} & miRNA--disease & $901 \times 877$ & 16,427 & E1--E3, E6 \\
-DiGAMN~\cite{liu2024digamn} & miRNA--disease & $917 \times 792$ & 14,550 & E1--E3, E6 \\
-CoupleMDA~\cite{li2025couplemda} & miRNA--disease & $2{,}090 \times 1{,}754$ & 15,032 & E1--E3, E6 \\
-MEAHNE~\cite{huang2022meahne} & miRNA--disease & $1{,}296 \times 11{,}783$ & 17,972 & E1--E3, E6 \\
+D2 & Canonical HMDD~\cite{li2014hmdd} (MGCNSS~\cite{tian2024mgcnss}, NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}) & miRNA--disease & $495 \times 383$ & 5,430 & E1--E3, E6 \\
+D3 & CKSNP-GNN~\cite{li2022cksnpgnn} & miRNA--disease & $901 \times 877$ & 16,427 & E1--E3, E6 \\
+D4 & DiGAMN~\cite{liu2024digamn} & miRNA--disease & $917 \times 792$ & 14,550 & E1--E3, E6 \\
+D5 & CoupleMDA~\cite{li2025couplemda} & miRNA--disease & $2{,}090 \times 1{,}754$ & 15,032 & E1--E3, E6 \\
+D6 & MEAHNE~\cite{huang2022meahne} & miRNA--disease & $1{,}296 \times 11{,}783$ & 17,972 & E1--E3, E6 \\
 \hline
-ogbl-ddi \cite{hu2020ogb} & drug--drug & 4,267 nodes & 1,334,889 edges & E5 \\
-ogbl-ppa \cite{hu2020ogb} & protein--protein & 576,289 nodes & 30,326,273 edges & E5 \\
+D7 & ogbl-ddi \cite{hu2020ogb} & drug--drug & 4,267 nodes & 1,334,889 edges & E5 \\
+D8 & ogbl-ppa \cite{hu2020ogb} & protein--protein & 576,289 nodes & 30,326,273 edges & E5 \\
 \hline
-\multicolumn{5}{l}{\emph{The fourteen E4 papers' own data, summarised (per paper in \ref{app:nimgsa}, Table~\ref{tab:e4_datasets})}} \\
-Seven papers & miRNA--disease & $495{\times}383$--$2{,}090{\times}1{,}754$ & 5,430--31,461 & E4 \\
-Two papers & circRNA--, lncRNA--disease & $1{,}556{\times}243$, $1{,}821{\times}185$ & 2,007, 11,311 & E4 \\
-Four papers & drug--target & $68{\times}379$--$862{\times}1{,}517$ & 1,265--7,320 & E4 \\
-One paper & plant miRNA--target & $221{\times}27{,}416$--$699{\times}42{,}189$ & 2,181--17,809 & E4 \\
+\multicolumn{6}{l}{\emph{The fourteen E4 papers' own data, summarised (per paper in \ref{app:nimgsa}, Table~\ref{tab:e4_datasets})}} \\
+ & Seven papers & miRNA--disease & $495{\times}383$--$2{,}090{\times}1{,}754$ & 5,430--31,461 & E4 \\
+ & Two papers & circRNA--, lncRNA--disease & $1{,}556{\times}243$, $1{,}821{\times}185$ & 2,007, 11,311 & E4 \\
+ & Four papers & drug--target & $68{\times}379$--$862{\times}1{,}517$ & 1,265--7,320 & E4 \\
+ & One paper & plant miRNA--target & $221{\times}27{,}416$--$699{\times}42{,}189$ & 2,181--17,809 & E4 \\
 \hline
 \end{tabular}
 }

@@ -5,22 +5,22 @@
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llllccc}
 \hline
-Case & Domain & Metric & Best reported (their model) & Model-free (best) & Gap & Rank of model-free \\
+Case (graph) & Domain & Metric & Best reported (their model) & Model-free (best) & Gap & Rank of model-free \\
 \hline
-Own graph (primary case) & miRNA--target & AUROC & 0.6276 & 0.5912 (Adamic--Adar) & $-0.0365$ & -- \\
+Our graph (D1) & miRNA--target & AUROC & 0.6276 & 0.5912 (Adamic--Adar) & $-0.0365$ & -- \\
 \hline
-ogbl-ddi \cite{hu2020ogb} & drug--drug & Hits@20 & 0.9972 (HyperFusion) & 0.1861 (Adamic--Adar) & $-0.811$ & 30 / 32 \\
-ogbl-ppa \cite{hu2020ogb} & protein--protein & Hits@100 & 0.4934 (BUDDY \cite{chamberlain2023buddy}) & 0.4933 (Resource Alloc.) & $-0.0001$ & 14 / 27 \\
+ogbl-ddi (D7) \cite{hu2020ogb} & drug--drug & Hits@20 & 0.9972 (HyperFusion) & 0.1861 (Adamic--Adar) & $-0.811$ & 30 / 32 \\
+ogbl-ppa (D8) \cite{hu2020ogb} & protein--protein & Hits@100 & 0.4934 (BUDDY \cite{chamberlain2023buddy}) & 0.4933 (Resource Alloc.) & $-0.0001$ & 14 / 27 \\
 \hline
-\multicolumn{7}{l}{\emph{Shared canonical HMDD matrix (495 $\times$ 383, 5,430 associations) -- one graph, three papers}} \\
-MGCNSS \cite{tian2024mgcnss} & miRNA-disease & AUROC & 0.9874 & 0.9169 & $-0.070$ & Tier 1 \\
-NIMGSA \cite{jin2022nimgsa} & miRNA-disease & AUROC & 0.9354 & 0.8974 & $-0.038$ & Tier 2 \\
-HLGNN-MDA \cite{yu2022hlgnnmda} & miRNA-disease & AUROC & 0.9309 & 0.8974 & $-0.033$ & Tier 2 \\
+\multicolumn{7}{l}{\emph{Shared canonical HMDD matrix D2 (495 $\times$ 383, 5,430 associations) -- one graph, three papers}} \\
+MGCNSS (D2) \cite{tian2024mgcnss} & miRNA-disease & AUROC & 0.9874 & 0.9169 & $-0.070$ & Tier 1 \\
+NIMGSA (D2) \cite{jin2022nimgsa} & miRNA-disease & AUROC & 0.9354 & 0.8974 & $-0.038$ & Tier 2 \\
+HLGNN-MDA (D2) \cite{yu2022hlgnnmda} & miRNA-disease & AUROC & 0.9309 & 0.8974 & $-0.033$ & Tier 2 \\
 \multicolumn{7}{l}{\emph{Distinct graphs, one paper each}} \\
-DiGAMN \cite{liu2024digamn} & miRNA-disease & AUROC & 0.9635 & 0.9182 & $-0.045$ & Tier 2 \\
-CoupleMDA \cite{li2025couplemda} & miRNA-disease & AUROC & 0.9536 & 0.9461 & $-0.008$ & Tier 1/2 \\
-MEAHNE \cite{huang2022meahne} & miRNA-disease & AUROC & 0.9520 & \textbf{0.9838} & $\mathbf{+0.032}$ & Tier 2 \\
-CKSNP-GNN \cite{li2022cksnpgnn} & miRNA-disease & AUROC & 0.9371 & 0.9235 & $-0.014$ & Tier 2 \\
+DiGAMN (D4) \cite{liu2024digamn} & miRNA-disease & AUROC & 0.9635 & 0.9182 & $-0.045$ & Tier 2 \\
+CoupleMDA (D5) \cite{li2025couplemda} & miRNA-disease & AUROC & 0.9536 & 0.9461 & $-0.008$ & Tier 1/2 \\
+MEAHNE (D6) \cite{huang2022meahne} & miRNA-disease & AUROC & 0.9520 & \textbf{0.9838} & $\mathbf{+0.032}$ & Tier 2 \\
+CKSNP-GNN (D3) \cite{li2022cksnpgnn} & miRNA-disease & AUROC & 0.9371 & 0.9235 & $-0.014$ & Tier 2 \\
 \hline
 Mean, 7 surveyed papers & & AUROC & 0.951 & 0.926 & $-0.025$ & \\
 Mean, 5 distinct graphs & & AUROC & 0.951 & 0.935 & $-0.016$ & \\
