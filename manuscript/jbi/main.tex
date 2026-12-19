@@ -440,14 +440,15 @@ uniform negative almost for free but only ties a degree-matched one.}
 \end{figure}
 
 \phantomsection\label{sec:methods_negatives}%
-\paragraph{Negative sampling} The conventional protocol pairs $u$ with a target drawn uniformly at random.
+\paragraph{Negative sampling} The conventional protocol pairs $u$ with a target drawn uniformly at random, keeping $u$ fixed.
 The corrected one draws a \emph{degree-matched} negative: targets fall in eight log-spaced bins $b(\cdot)$
 of training in-degree, and $(u,v)$ receives a non-target $v'$ of $u$ with $b(v')=b(v)$
 (Figure~\ref{fig:neg_sampling_mechanism}b). Evaluation negatives are enumerated, not sampled
 (\ref{app:sampler}). Training and evaluation use the same type of negative; mixing them produces the
 ``mismatch trap'', an apparent difficulty that is an artifact of the distribution mismatch. In E3,
 negatives follow each paper's released code, or its text for MEAHNE~\cite{huang2022meahne}: uniform over
-unknown pairs, except that CoupleMDA~\cite{li2025couplemda} keeps the disease and draws the miRNA. Where we
+every unknown pair rather than over $u$'s own, except that CoupleMDA~\cite{li2025couplemda} keeps the
+disease and draws the miRNA. Where we
 generate the split, the floor averages four splits.
 %% STAGE (2026-11-03): evaluation sampler changed to the exact, nearest-bin one after the
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
@@ -610,21 +611,19 @@ best heuristic ranks 30th of 32~\cite{ogb2026leaderboard}, while on ogbl-ppa a z
 essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy} (0.4933 vs.\
 0.4934 Hits@100).
 
-\subsection{Why the model-free floor is high on some graphs: empty columns (E6)}
+\subsection{Empty candidate columns raise the model-free floor (E6)}
 \label{sec:dead_columns}
-Two of the external graphs carry empty candidate columns (\S\ref{sec:protocol}) and three carry none
-(Table~\ref{tab:protocol_grid}). Sparsity is not what separates them: thinning the positives of each
-graph lowers the model-free floor on all five instead of raising it (Spearman $\rho = +0.60$ to $+1.00$
-against density). Nor does any descriptive statistic separate the six significantly (empty-column
-fraction $\rho = +0.70$, $p = 0.12$; column-degree Gini $\rho = +0.77$, $p = 0.07$), and our own graph is
-a counterexample, with 47.5\% empty columns and a floor indistinguishable from the graphs with none. The
-evidence is instead a manipulation: adding empty columns to the canonical HMDD~\cite{li2014hmdd} matrix,
-which has none, and changing nothing else, raises its model-free floor from $0.859 \pm 0.014$ to
-$0.982 \pm 0.006$, and at 92.9\% empty columns it reaches $0.979$, the $0.9848$ that
-MEAHNE's~\cite{huang2022meahne} own graph gives under the same negatives. In this grid the uniform
-cells keep each positive's miRNA and draw the disease, the gene on our graph, and the canonical HMDD
-matrix appears twice because MGCNSS~\cite{tian2024mgcnss} is scored on its own five bundled folds: that
-row is their mean, and it has no negative-sampling axis because it carries the paper's own negatives.
+Adding empty candidate columns (\S\ref{sec:protocol}) to D2, which has none, and changing nothing else
+raises its model-free floor from $0.859 \pm 0.014$ to $0.982 \pm 0.006$; at 92.9\% empty columns it
+reaches 0.979, the 0.9848 that MEAHNE's~\cite{huang2022meahne} own graph (D6) gives under the same
+negatives. Columns that can never hold a positive are therefore enough, on their own, to put the floor
+as high as the highest we measure.
+
+Nothing else separates the graphs. Sparsity does not: thinning the positives of each graph lowers the
+floor on all five instead of raising it (Spearman $\rho = +0.60$ to $+1.00$ against density). Nor does
+any descriptive statistic separate the six significantly (empty-column fraction $\rho = +0.70$,
+$p = 0.12$; column-degree Gini $\rho = +0.77$, $p = 0.07$), and our own graph is a counterexample, with
+47.5\% empty columns and a floor indistinguishable from the graphs with none.
 
 
 \subsection{Why the inflation happens on our graph: the protocol, not the model (E7)}
