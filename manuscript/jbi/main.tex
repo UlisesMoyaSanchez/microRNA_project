@@ -659,20 +659,16 @@ uniform-negative training teaches popularity rather than miRNA-specific target i
 fall occurs in every trained architecture, while under uniform negatives the heuristics outscore every
 trained model (Figure~\ref{fig:negative_sampler_collapse}b).
 
-Nor is the inflation specific to one model. Four trained models (the transformer, a
-homogeneous GCN, a co-expression ablation and a graph-free MLP) inflate by 0.24--0.31 AUROC
-between the two protocols, the MLP included, while a random scorer stays at chance in every cell
-($-0.004$). Left untrained, the same transformer and GCN also stay at chance over five
-initialisations ($-0.004 \pm 0.013$ and $-0.006 \pm 0.024$; Table~\ref{tab:architecture_grid}), so on our graph the inflation comes with
-training under the protocol; this is architecture-specific, since an untrained GCN with a
-dot-product decoder over a bipartite association matrix can already rank by degree. Each trained
-row is a single run on one GPU,
+Nor is the inflation specific to one model. Four trained models inflate by 0.24--0.31 AUROC between
+the two protocols, the graph-free MLP included, while a random scorer stays at chance in every cell.
+Left untrained, the same transformer and GCN also stay at chance over five initialisations
 %% STAGE (2026-11-02): the untrained rows are cited HERE ONLY (the "minimal" option chosen by the
 %%   author). Abstract, highlights, contributions, discussion and conclusion rest on the MLP. We do
 %%   not know why our untrained models miss degree while the independent audit's bipartite GCN
 %%   picks it up (BITACORA 2026-11-02), so do not promote this to the abstract without that answer.
-so the levels are comparable with one another but not with Figure~\ref{fig:protocol_grid}a
-(\ref{app:grid}).
+(Table~\ref{tab:architecture_grid}), so on our graph the inflation comes with training under the
+protocol; this is architecture-specific, since an untrained GCN with a dot-product decoder over a
+bipartite association matrix can already rank by degree.
 
 
 \subsection{\texttt{protocheck}'s validation (E8)}
