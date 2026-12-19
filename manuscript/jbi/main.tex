@@ -670,25 +670,17 @@ bipartite association matrix can already rank by degree.
 
 \subsection{\texttt{protocheck}'s validation (E8)}
 \label{sec:protocheck_validation}
-On the five HMDD-type graphs under the protocol grid, where the true state of every cell is known by
-construction, the leakage and negative-matching checks flagged all 40 audits of each kind with no false
-alarm in the 40 clean ones (five graphs, four cells, four seeds: 80 audits), and on ogbl-ddi both
-were 2/2 (one seed, four cells). That shows the implementation reproduces our audit scripts. It does not show
-that its thresholds are right or that it finds leakage beyond exact edges: no model was trained, so the
-margin check was exercised only as a floor computation, and the empty-column check is not independently
-validated. The criterion we had fixed in advance for agreement with our earlier floor measurement also
-failed on two graphs, because it compared a four-split mean with a single-split spread; we replaced it with
-a Welch comparison after seeing it fail.
+On the 80 audits of D2--D6 whose true state is known by construction, \texttt{protocheck} flagged all
+40 leaked and all 40 mismatched cells, with no false alarm in the 40 clean ones of either kind; on D7
+it was 2/2 of each.
 
-%% STAGE (2026-11-02): fixes E-1..E-6 from the independent audit (BITACORA 2026-11-02), commit f091c10;
-%%   validation re-run as job 565 (b621390): 40/40, 40/40, 0 false alarms, ddi 2/2, parity 7.35e-10.
-%%   Only change: dead_candidates goes warn -> info on the degree-matched cells of MEAHNE/CoupleMDA.
-%% STAGE (2026-11-14): this paragraph condensed the MGCNSS-only one into both cases; the detail
-%%   (index bases, TV values, the two choices the tool cannot see) moved to Appendix C. protocheck
-%%   0.2.0 adds input_echo to the floor under leakage: the MGCNSS margin reads -1.3 points against
-%%   it (the four topology heuristics still sit 2.6-4.1 points below 0.9874). Validation re-run with
-%%   0.2.0 as jobs 3716/3719: 40/40, 40/40, 0 false alarms, ddi 2/2, parity 7.35e-10, x-check
-%%   unchanged; only the reference floor of the leaked cells changes.
+That shows the implementation reproduces our audit scripts, not that its thresholds are right: no
+model was trained, so the margin check was exercised only as a floor computation, and the
+empty-column check is not independently validated. The criterion we had fixed in advance for
+agreement with our earlier floor measurement also failed on two graphs, because it compared a
+four-split mean with a single-split spread; we replaced it with a Welch comparison after seeing it
+fail.
+
 
 \section{Discussion}
 \label{sec:discussion}
