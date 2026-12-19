@@ -337,6 +337,25 @@ in `SURVEY_CODEBOOK.md` under D2 and requires establishing the architecture from
 description of what its GNN's nodes and edges are.
 
 
+---
+
+## Counts table (moved out of the manuscript body, 2026-12-18)
+
+JBI limits the body to 8 figures and tables, so this table now lives here; the manuscript gives the same
+counts in one sentence in Related Work. LaTeX source: [`table_survey_counts.tex`](table_survey_counts.tex).
+
+What the 21 surveyed papers' methods sections say, after two raters' adjudication.
+
+| Question, as the text answers it | Yes | No | Unclear or not described | Not applicable |
+|---|---|---|---|---|
+| Held-out edges removed from the encoder's input | 6 | 1 | 12 | 2 |
+| Negatives drawn by a stated criterion other than uniform | 2 | 16 | 3 | -- |
+| Model-free baseline reported | 6 | 15 | -- | -- |
+
+Not applicable: two drug-target models (GPS-DTI, iNGNN-DTI) encode drug and protein separately and never
+propagate over an association graph. The two stated criteria are MGCNSS's and HGDTI's own negative-selection
+scores.
+
 ## Sources
 
 - [MGCNSS — Briefings in Bioinformatics 2024](https://academic.oup.com/bib/article/25/3/bbae168/7645839)

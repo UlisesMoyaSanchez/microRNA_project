@@ -1,21 +1,22 @@
 \begin{table}[!htbp]
-\caption{The model-free protocol grid: best of the four heuristics in each cell, on our graph and on each distinct graph behind the surveyed papers. Inflation is the seen, uniform cell minus the held-out, degree-matched one. \emph{Empty} and \emph{Gini} are the fraction of empty candidate columns and their degree Gini (\S\ref{sec:protocol}, Eq.~\ref{eq:gini}). One split per graph.}
-\label{tab:protocol_grid}
+\caption{AUROC of the model-free heuristics (best of four per cell, one split per graph) and of our architecture (mean of 4 seeds), by edge split and negative sampler. Inflation is the seen, uniform cell minus the held-out, degree-matched one. Conventional = edges seen, uniform negatives; corrected = edges held out, degree-matched negatives (\S\ref{sec:methods_negatives}). Margin is the corrected score minus the model-free floor averaged over the same four splits. \emph{Empty} and \emph{Gini}: fraction of empty candidate columns and their degree Gini (\S\ref{sec:protocol}, Eq.~\ref{eq:gini}). A dash marks a cell not run.}
+\label{tab:protocol_grid}\label{tab:discrimination}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccccc}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm}cccccccccc}
 \hline
- & & & & \multicolumn{2}{c}{Uniform negatives} & \multicolumn{2}{c}{Degree-matched} & \\
-\cline{5-6}\cline{7-8}
-Graph & Paper(s) & Empty & Gini & seen & held out & seen & held out & Inflation \\
+ & & & \multicolumn{2}{c}{Heuristics: uniform} & \multicolumn{2}{c}{Heuristics: degree-matched} & & \multicolumn{3}{c}{Our architecture} \\
+\cline{4-5}\cline{6-7}\cline{9-11}
+Graph (paper) & Empty & Gini & seen & held out & seen & held out & Inflation & Conventional & Corrected & Margin \\
 \hline
-Own graph (primary case) & -- & 47.5\% & 0.742 & 0.9336 & 0.8712 & 0.7237 & 0.5912 & $+0.342$ \\
-Canonical HMDD~\cite{li2014hmdd}, paper's split & MGCNSS~\cite{tian2024mgcnss} & 0.0\% & 0.712 & 0.9619 & 0.9169 & -- & -- & $+0.045$ \\
-Canonical HMDD, generated split & NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda} & 0.0\% & 0.712 & 0.8842 & 0.8680 & 0.5796 & 0.5497 & $+0.335$ \\
-DiGAMN & DiGAMN~\cite{liu2024digamn} & 0.0\% & 0.723 & 0.8833 & 0.8714 & 0.5401 & 0.5244 & $+0.359$ \\
-CKSNP-GNN & CKSNP-GNN~\cite{li2022cksnpgnn} & 0.0\% & 0.713 & 0.8924 & 0.8822 & 0.5401 & 0.5263 & $+0.366$ \\
-CoupleMDA & CoupleMDA~\cite{li2025couplemda} & 55.7\% & 0.874 & 0.9497 & 0.9406 & 0.5464 & 0.5308 & $+0.419$ \\
-MEAHNE & MEAHNE~\cite{huang2022meahne} & 92.4\% & 0.979 & 0.9908 & 0.9848 & 0.5427 & 0.5264 & $+0.464$ \\
+Own graph (primary case) & 47.5\% & 0.742 & 0.9336 & 0.8712 & 0.7237 & 0.5912 & $+0.342$ & 0.9867 & 0.6276 & $+0.0364$ \\
+HMDD~\cite{li2014hmdd}, paper's split (MGCNSS~\cite{tian2024mgcnss}) & 0.0\% & 0.712 & 0.9619 & 0.9169 & -- & -- & $+0.045$ & -- & -- & -- \\
+HMDD, generated split (NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda}) & 0.0\% & 0.712 & 0.8842 & 0.8680 & 0.5796 & 0.5497 & $+0.335$ & 0.8789 & 0.6118 & $+0.0704$ \\
+DiGAMN~\cite{liu2024digamn} & 0.0\% & 0.723 & 0.8833 & 0.8714 & 0.5401 & 0.5244 & $+0.359$ & 0.8963 & 0.6335 & $+0.1066$ \\
+CKSNP-GNN~\cite{li2022cksnpgnn} & 0.0\% & 0.713 & 0.8924 & 0.8822 & 0.5401 & 0.5263 & $+0.366$ & 0.8812 & 0.6170 & $+0.0932$ \\
+CoupleMDA~\cite{li2025couplemda} & 55.7\% & 0.874 & 0.9497 & 0.9406 & 0.5464 & 0.5308 & $+0.419$ & 0.9487 & 0.6157 & $+0.0857$ \\
+MEAHNE~\cite{huang2022meahne} & 92.4\% & 0.979 & 0.9908 & 0.9848 & 0.5427 & 0.5264 & $+0.464$ & 0.9919 & 0.6124 & $+0.0872$ \\
 \hline
 \end{tabular}
 }

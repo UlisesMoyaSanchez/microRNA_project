@@ -1,4 +1,4 @@
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth} X@{}}
@@ -6,27 +6,13 @@
 \multicolumn{2}{@{}l}{\textbf{Statement of Significance}} \\
 \hline
 \textbf{Problem or Issue} &
-Papers predicting biomolecular associations with graph neural networks report AUROC near 0.95, and it is
-not clear how much of that reflects learning rather than the way the evaluation is set up. Two conventions
-are common and rarely reported: the encoder is shown the edges it is then tested on, and evaluation
-negatives are drawn uniformly over unknown pairs, which lets node popularity separate the classes. \\[5pt]
+Graph neural networks for biomolecular associations report high AUROC, but two evaluation conventions may inflate it: the encoder sees its test edges, and negatives are drawn uniformly, so node popularity separates the classes. \\[5pt]
 \textbf{What is Already Known} &
-Both failures are documented in the general link-prediction and knowledge-graph literature, and
-benchmarks such as the Open Graph Benchmark already list model-free heuristics as baselines. What is not
-known is how much they cost on biomedical interaction graphs, whether they interact, and whether this
-subfield applies the checks: in an audit of 21 such papers, 15 report no model-free baseline and, where
-the question applies, 12 of 19 leave it unclear whether held-out edges reach the encoder. \\[5pt]
+Both failures are documented in general link prediction. Unknown is their cost on biomedical graphs, whether they interact, and whether this subfield checks for them. \\[5pt]
 \textbf{What this Paper Adds} &
-Under those conventions one architecture scores AUROC 0.879--0.992 on six graphs, five of them other
-groups' published matrices; correcting both drops every one to 0.612--0.633. Rerun from their own released
-code, fourteen published models end at most 3.0 points above a model-free floor on unknown pairs, and
-thirteen of the fourteen codebases hold a flaw their text does not describe. On our graph the two failures compound
-super-additively. We propose a three-requirement reporting standard and release \texttt{protocheck}, an
-open-source checker, validated on 80 audits whose true state is known by construction. \\[5pt]
-\textbf{Who would benefit} &
-Researchers and reviewers working on link prediction over biomedical interaction graphs: miRNA--disease,
-miRNA--target, drug--target, and lncRNA-- and circRNA--disease. The standard and the checker run on a
-group's own splits and negatives before a number is reported, and need no retraining. \\
+Correcting both lowers one architecture's AUROC by 0.26--0.38 on six graphs, and on our graph the failures compound. Fourteen published models rerun from their own code fall from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor; thirteen codebases hold a flaw their text omits. We propose a reporting standard and release \texttt{protocheck}. \\[5pt]
+\textbf{Who would benefit from the new knowledge in this paper} &
+Authors can audit an evaluation with \texttt{protocheck} before reporting a number. Reviewers and readers can see how far a reported AUROC exceeds a model-free baseline, and so how much the model learned. \\
 \hline
 \end{tabularx}
 \end{table}

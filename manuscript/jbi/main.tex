@@ -139,7 +139,7 @@ Biomedical Interaction Graphs}
 
 \textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. Together these quantify the inflation and explain where it comes from. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC): 0.879--0.992 fell to 0.612--0.633 on every graph. Of the heuristics' 0.34--0.46 AUROC loss on the five surveyed graphs, negative sampling accounted for 0.30--0.45. Our main finding is that the two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. These evaluations led us to build a new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on the five surveyed graphs, negative sampling accounted for 0.30--0.45. On the surveyed papers' own graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. These evaluations led us to build a new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -254,7 +254,6 @@ evaluation methodology \sep negative sampling \sep heterogeneous graphs
 
 \section{Introduction}
 \label{sec:intro}
-\input{tables/table_significance.tex}
 Graph Neural Networks (GNNs) are now the default tool for predicting biomolecular associations,
 from microRNA targets and miRNA--disease links to drug--target interactions
 \cite{vidal2011interactome}. Many papers report high performance \cite{tian2024mgcnss,jin2022nimgsa,
@@ -264,7 +263,7 @@ huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
 zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}; however, the broader
 link-prediction literature has shown that common evaluation protocols inflate GNN link-prediction
 scores \cite{zhu2023pitfalls,li2023evaluating}. An audit of 21 such papers finds three gaps
-(Table~\ref{tab:literature_survey}). Two of them inflate the score: popularity-biased negative sampling
+(\S\ref{sec:related}). Two of them inflate the score: popularity-biased negative sampling
 and transductive edge leakage, neither of them novel (\S\ref{sec:related}). The third inflates nothing;
 it is what leaves the other two unseen. Most of them report no \emph{model-free baseline}, a comparator with no trained
 parameters, such as node degree, whose score is the \emph{floor} a trained model must clear, the model's
@@ -319,10 +318,13 @@ Sections~\ref{sec:related} and~\ref{sec:methods} give the background and the exp
 Section~\ref{sec:results} reports E1--E8, and Section~\ref{sec:discussion} discusses the reporting
 standard and limitations.
 
+\input{tables/table_significance.tex}
+\FloatBarrier
+
 \section{Related Work}
 \label{sec:related}
 Both failure modes have a history outside this subfield.
-Transductive edge leakage (Figure~\ref{fig:edge_split}) traces at least to the inverse-relation leak
+Transductive edge leakage (Figure~\ref{fig:edge_split}a) traces at least to the inverse-relation leak
 documented in FB15k, a Freebase-derived knowledge-graph benchmark \cite{toutanova2015observed}, and is
 actively being re-examined in the broader link-prediction literature
 \cite{zhu2023pitfalls,li2023evaluating}. It recurs closer to this paper's own domain: a leakage problem inflating reported performance has been
@@ -332,7 +334,7 @@ prediction across several biomedical graphs, although that study's own permutati
 its models exploit node degree specifically, a useful contrast to the degree-driven bias we quantify below
 \cite{briere2026kgeleakage}.
 
-Popularity-biased negative sampling (Figure~\ref{fig:neg_sampling_mechanism}) is a known, quantified bias in link prediction generally \cite{kotnis2017analysis,
+Popularity-biased negative sampling (Figure~\ref{fig:neg_sampling_mechanism}b) is a known, quantified bias in link prediction generally \cite{kotnis2017analysis,
 aiyappa2024implicit}, and has been documented specifically in network biology
 \cite{yilmaz2025biasaware}, the domain our graph is drawn from. It likely descends from
 recommender-systems evaluation, where sampling few negatives per positive was adopted for convenience and
@@ -342,17 +344,18 @@ only later shown to distort ranking metrics \cite{krichene2020sampled}. The thir
 biomolecular association prediction (miRNA-, circRNA- and lncRNA--disease, drug--target, plant
 miRNA--target and gene--disease; six piloted, fifteen added later), two raters with disagreements
 adjudicated, for three things: whether held-out edges leave the encoder's input, how negatives are drawn,
-and whether a model-free baseline is reported with its margin. Table~\ref{tab:literature_survey} gives the
-counts, and the coding of each paper, with the passage it rests on, is released with our analysis code
-(Data availability). It records what each text says; what the released code does is measured in E4
+and whether a model-free baseline is reported with its margin. Of the 21, six state that held-out edges are removed from the encoder's input, one that they are not, and
+twelve leave it unclear (two do not apply); two state a non-uniform negative criterion, and six report a
+model-free baseline against fifteen that do not. The coding of each paper, with the passage it rests on, is
+released with our analysis code (Data availability). It records what each text says; what the released code does is measured in E4
 (\S\ref{sec:own_code}).
 
-\input{tables/table_survey_counts.tex}
 
 
 \begin{figure}[h!]
 \centering
-\resizebox{\textwidth}{!}{%
+\textbf{(a)}\\[2pt]
+\resizebox{0.78\textwidth}{!}{%
 \begin{tikzpicture}[every node/.style={font=\scriptsize}]
 \node[font=\small, align=center] at (1.5,3.3) {\textbf{Leaky: target edge visible}\\(``edges seen'')};
 \node[draw, circle, fill=blue!10, minimum size=0.75cm] (m1) at (0,1.5) {$u$};
@@ -374,14 +377,10 @@ counts, and the coding of each paper, with the passage it rests on, is released 
 \node[font=\scriptsize, text=red] at (9.5,-0.05) {target edge and its reverse};
 \node[align=center, text width=4.2cm] at (9.5,-1.05) {message passing never sees either, they only supply the loss and the metric};
 \end{tikzpicture}}
-\caption{Transductive edge leakage. A held-out edge and its reverse relation are either
-visible to message passing (left) or removed before it (right). In our graph $u$ is a
-miRNA and $v$ a gene.}
-\label{fig:edge_split}
-\end{figure}
 
-\begin{figure}[h!]
-\centering
+\medskip
+\textbf{(b)}\\[2pt]
+\resizebox{0.5\textwidth}{!}{%
 \begin{tikzpicture}[every node/.style={font=\scriptsize}]
 \node[draw, circle, fill=blue!10, minimum size=0.7cm] (mm1) at (0,0) {$u$};
 \node[draw, circle, fill=green!10, minimum size=0.7cm] (gg1) at (4.4,2.1) {$v_1$};
@@ -398,10 +397,12 @@ miRNA and $v$ a gene.}
 \node[font=\scriptsize, text=red!70!black] at (1.3,-1.65) {degree-matched negative};
 \node[align=left, text width=3.6cm] at (8.2,0.2) {$\deg(v_1){=}3$ against $\deg(v_2){=}1$: the positive wins almost for free};
 \node[align=left, text width=3.6cm] at (8.2,-2.1) {$\deg(v_1){=}3$ against $\deg(v_3){=}3$: a tie, worth 0.5 AUROC};
-\end{tikzpicture}
-\caption{Popularity-biased negative sampling. A degree-only scorer, $\mathrm{score}(u,v)=\deg(v)$, beats a
+\end{tikzpicture}}
+\caption{The two protocol failures. (a)~Transductive edge leakage: a held-out edge and its reverse relation are either
+visible to message passing (left) or removed before it (right); in our graph $u$ is a miRNA and $v$ a gene.
+(b)~Popularity-biased negative sampling: a degree-only scorer, $\mathrm{score}(u,v)=\deg(v)$, beats a
 uniform negative almost for free but only ties a degree-matched one.}
-\label{fig:neg_sampling_mechanism}
+\label{fig:edge_split}\label{fig:neg_sampling_mechanism}
 \end{figure}
 
 
@@ -447,9 +448,10 @@ recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repos
 We evaluate every model under two protocols. The \emph{conventional} protocol holds nothing out:
 every target edge stays in the message-passing graph and is also a supervision and evaluation target
 (``edges seen''), and negatives are drawn uniformly at random. The \emph{corrected} protocol holds test
-edges out of the message-passing graph and draws degree-matched negatives. The data, labels, model and
+edges and their reverse relations out of the message-passing graph and draws each negative from the same
+degree bin $b(\cdot)$ as its positive. The data, labels, model and
 metric are the same in both; the two differ only in what the encoder sees and how negatives are drawn
-(Table~\ref{tab:protocol_arms}). Every number under either protocol is reported against a model-free
+(Figure~\ref{fig:edge_split}). Every number under either protocol is reported against a model-free
 floor computed on that arm's own pairs and negatives, so each arm carries its own floor
 (\S\ref{sec:baselines}). Crossing the two choices gives a
 $2\times2$ \emph{protocol grid} of edge split by negative sampler, which lets us attribute the inflation
@@ -470,7 +472,6 @@ G = \frac{\sum_{i=1}^{n}\,(2i-n-1)\,d_{(i)}}{n \sum_{i=1}^{n} d_{(i)}},
 \end{equation}
 which is 0 when every column is equally connected and 1 when all the edges fall on one.
 
-\input{tables/table_protocol_arms.tex}
 
 The edges seen'' condition of the conventional protocol is a leak, and we call it \emph{transductive
 edge leakage}: a held-out edge left in the message-passing graph when its score is computed, so the
@@ -479,7 +480,7 @@ general transductive/inductive distinction in graph learning, which is not itsel
 out for validation and 10\% for testing at random, and each held-out edge, with its
 automatically-added reverse relation, is removed from the message-passing graph in both
 directions. An automated battery of checks verifies this before any downstream number is
-trusted (Figure~\ref{fig:edge_split}). The same logic applies within the training set: 30\%
+trusted (Figure~\ref{fig:edge_split}a). The same logic applies within the training set: 30\%
 of the training edges are withheld from the encoder's input and used only as supervision
 targets, so the model cannot read a training edge off the graph while being asked to
 predict it.
@@ -501,7 +502,7 @@ at training and at evaluation; mixing the two produces the ``mismatch
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
 %%   (BITACORA 2026-11-02/03; jobs 566-659, 670). Own graph unaffected (fallback 0%).
 trap'', an apparent difficulty measurement that is in fact an artifact of the distribution
-mismatch (Figure~\ref{fig:neg_sampling_mechanism}).
+mismatch (Figure~\ref{fig:neg_sampling_mechanism}b).
 
 We report AUROC for link prediction, and accuracy and macro-F1 for cell
 typing, averaged over four random seeds where feasible. The model grid is a single run per model (\S\ref{sec:mechanism}).
@@ -595,7 +596,7 @@ We retrain our architecture from scratch under both protocols on six graphs
 and negatives are degree-matched, an inflation of 0.263 to 0.380 on every graph. Six graphs
 that differ in size, density and source, one of them with different node types, land in the same 0.022-wide band. 
 
-\input{tables/table7_discrimination.tex}
+\input{tables/table6_protocol_grid.tex}
 
 Run with the four model-free heuristics instead of a trained model, the same grid inflates by $+0.335$
 to $+0.464$ across the six graphs (Table~\ref{tab:protocol_grid}). Within a row only the adjacency the
@@ -605,7 +606,7 @@ something only a trained model produces.
 \subsection{Published results against a model-free floor (E3)}
 \label{sec:generalization}
 Table~\ref{tab:validation_cases} gives the ten cases: the seven surveyed papers are E3, the two OGB
-benchmarks E5 (\S\ref{sec:ogb}). It grades how closely each reproduces its paper's own evaluation:
+benchmarks E5 (\S\ref{sec:ogb}), and the tenth is our own graph, for reference. It grades how closely each reproduces its paper's own evaluation:
 Tier~1 is the paper's own exact test splits, Tier~2 an exact association matrix with a split we
 generate at the paper's stated ratio. The floor is scored on the paper's own split where that is
 published --- MGCNSS over its five published folds, with its own negatives --- and otherwise on a
@@ -616,6 +617,7 @@ replicates: the untrained comparators that NIMGSA~\cite{jin2022nimgsa}, HLGNN-MD
 and CKSNP-GNN~\cite{li2022cksnpgnn} report (0.8960, 0.8565 and 0.9190) sit at or below the 0.897 and 0.924 that our
 best heuristic reaches on their matrices with test edges held out, and CKSNP-GNN's
 is a number transferred from other papers, not measured on its own data. 
+Averaged over the five distinct graphs, the papers' best reported AUROC (0.951) exceeds the floor (0.935) by 1.6 points. Over the seven papers the margin is 2.5 points, but three of them share one graph, so that mean counts it three times. Only on MEAHNE's graph does the heuristic win outright (0.984 against 0.952).
 
 \input{tables/table5_hmdd_survey_audit.tex}
 
@@ -643,7 +645,7 @@ its sampler sets differently for positives and negatives. Once corrected, five m
 1.2 to 5.5 points and the rest sit at or under it; the widest, MGCNSS's~\cite{tian2024mgcnss} 3.9, is
 measured on the negatives its own selector picks, and against uniform ones it falls 1.9 points under its
 floor. Third, with degree-matched negatives twelve of the fourteen end under or within a point of their
-floor and the other two clear it by at most 3.0 points. SaeGraphDTI's Davis benchmark is the one place
+floor, and NGCN~\cite{cao2024ngcn} and SaeGraphDTI clear it by 2.8 and 3.0 points at most. SaeGraphDTI's Davis benchmark is the one place
 where a corrected model keeps a wide margin, 12.3 to 13.0 points, and it is not comparable with the rest:
 that matrix is fully labelled, so its matched negatives are measured non-binding pairs rather than unknown
 ones (analysis repository; Data availability).
@@ -675,7 +677,6 @@ cells keep each positive's miRNA and draw the disease, the gene on our graph, an
 matrix appears twice because MGCNSS~\cite{tian2024mgcnss} is scored on its own five bundled folds: that
 row is their mean, and it has no negative-sampling axis because it carries the paper's own negatives.
 
-\input{tables/table6_protocol_grid.tex}
 
 \subsection{Why the inflation happens on our graph: the protocol, not the model (E7)}
 \label{sec:mechanism}
@@ -729,8 +730,8 @@ so the levels are comparable with one another but not with Figure~\ref{fig:proto
 \label{sec:protocheck_validation}
 On the five HMDD-type graphs under the protocol grid, where the true state of every cell is known by
 construction, the leakage and negative-matching checks flagged all 40 audits of each kind with no false
-alarm in the 40 clean ones, and on ogbl-ddi both were 2/2 (four seeds, 80 audits;
-\ref{app:protocheck_cases}). That shows the implementation reproduces our audit scripts. It does not show
+alarm in the 40 clean ones (five graphs, four cells, four seeds: 80 audits), and on ogbl-ddi both
+were 2/2 (one seed, four cells). That shows the implementation reproduces our audit scripts. It does not show
 that its thresholds are right or that it finds leakage beyond exact edges: no model was trained, so the
 margin check was exercised only as a floor computation, and the empty-column check is not independently
 validated. The criterion we had fixed in advance for agreement with our earlier floor measurement also
@@ -851,8 +852,8 @@ Under those conventions a trained link predictor scores AUROC 0.879--0.992 on si
 other groups' published matrices; correcting both drops every one into 0.612--0.633, a loss of 0.26--0.38
 (E1), and under the corrected protocol our architecture exceeds its model-free floor by 3.6 points. With
 no trained model at all, negative sampling carries most of that loss on the five surveyed graphs, part of
-it label noise (E2). Against the surveyed papers' own numbers, trained models beat the floor by 2.5 points
-on average and the heuristic wins outright on MEAHNE's graph (E3); rerun with their own released code,
+it label noise (E2). Against the surveyed papers' own numbers, trained models beat the floor by 1.6 points
+on average over the five distinct graphs, and the heuristic wins outright on MEAHNE's graph (E3); rerun with their own released code,
 fourteen papers' models fall from 0.78--1.00 to 0.50--0.90 once their leaks are removed and negatives are
 matched, none more than 3.0 points above its floor on unknown pairs, and thirteen of the fourteen codebases
 hold a flaw their text does not describe (E4). On OGB the best heuristic ranks 30th of 32 on ogbl-ddi and
@@ -974,7 +975,7 @@ checkpoints are intentionally untracked: the public sources (a CZ CELLxGENE Cens
 2025-11-08, retrieved 2026-05-28; miRDB v6.0; and the published matrices of the surveyed papers)
 and the exact build scripts are documented so every graph is reconstructible, rather than
 distributing large binaries in the repository. The coding of the 21 surveyed papers, with the passage each
-cell rests on, is there, as \texttt{results/literature\_survey\_final.tsv}. The surveyed papers' code, most of which has
+cell rests on, is there, as \texttt{results/literature\_survey\_final.tsv}, and the counts of what the texts say as a table in \texttt{results/LITERATURE\_SURVEY.md}. The surveyed papers' code, most of which has
 no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
 at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
 recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, the correction sequences of all fourteen
