@@ -480,12 +480,13 @@ the graph does to a score without any learning (E2, E6). On OGB, whose graphs ar
 one-hop forms of the same scores plus Resource Allocation~\cite{zhou2009local}, with OGB's official
 negatives and metric, Hits@$K$.
 
-\paragraph{Models} Our architecture is a heterogeneous graph transformer~\cite{hu2020hgt} (four layers, eight
+\paragraph{Models we train} Our architecture is a heterogeneous graph transformer~\cite{hu2020hgt} (four layers, eight
 heads, 512 hidden units) with an MLP that scores each pair; its epoch is chosen on validation. We train it
 on all six graphs (E1) and over the whole protocol grid on ours (E7). On our graph, every trained model
 also learns to classify cell types, a secondary objective whose results we do not report. E7 adds a
 homogeneous GCN, the transformer without co-expression edges, a graph-free MLP, and a random scorer that
-marks chance (\ref{app:grid}).
+marks chance (\ref{app:grid}). The surveyed papers' own models are rerun separately, in E4
+(\S\ref{sec:methods_own_code}).
 
 \subsection{Experimental design}
 \label{sec:comparison_design}
