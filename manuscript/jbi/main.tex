@@ -490,46 +490,35 @@ marks chance (\ref{app:grid}). The surveyed papers' own models are rerun separat
 
 \subsection{Experimental design}
 \label{sec:comparison_design}
-The protocol and comparators defined above are applied in eight experiments, ordered as Results
-reports them; Table~\ref{tab:experiments} gives each one's question, data and main result. E1--E5 compare graphs and papers, so that whether the
-inflation is a property of the protocol rather than of any single graph or model can be
-measured rather than assumed; our own graph (\S\ref{sec:data}) is one case among them, not
-the case they are built around. E1--E3 and E5 cover ten cases (our graph, seven surveyed
-papers and two OGB benchmarks) on eight distinct graphs, because three of the papers
-share one matrix; E4 reruns fourteen surveyed papers' own code. E6 asks what separates the graphs, and E7 uses the one graph whose
-construction and training we control, to ask why the inflation arises.
+Table~\ref{tab:experiments} lists the eight experiments, with the question, data and main result of each.
+E1--E5 ask whether the inflation holds across graphs and papers, E6 and E7 where it comes from, and E8
+whether \texttt{protocheck} detects it. E4 and E8 need more detail.
 
-\paragraph{The rerun procedure (E4)}
+\paragraph{Rerunning the papers' code (E4)}
 \label{sec:methods_own_code}
-Every surveyed paper whose released code runs is rerun. ``Runs'' means it runs in the environment it pins, with
-only compatibility fixes (a missing import bridged, a module rebuilt from its released bytecode, MATLAB
-preprocessing ported line by line); the model and the training loop are imported unmodified. A paper is excluded,
-with the reason stated, when it releases no code (Orro~\cite{orro2026mirnadisease}, DGNMDA~\cite{lu2024dgnmda}),
-when its code link is empty or broken (GONNMDA~\cite{zeng2025gonnmda}, GPS-DTI~\cite{xiong2025gpsdti}), or when the code needs
-inputs it does not release (MEAHNE~\cite{huang2022meahne}, iNGNN-DTI~\cite{sun2024ingnndti},
-ModulePred~\cite{jia2024modulepred}). Fourteen papers qualify. Each rerun follows the same steps.
-\emph{As released} is the code's own pipeline run end to end --- its data, its split, its negatives, its
-epoch selection and its own metric --- with nothing changed but the compatibility fixes above, so what it
-yields is the number the paper's own evaluation prints. The remaining steps correct that run one at a time:
-each leak the code holds removed in turn (test edges or test-derived kernels
-recomputed from the training pairs only); the epoch chosen on a validation split cut from the training pairs
-where the code chose it on the test set; and the corrected model scored against degree-matched negatives drawn
-with the exact sampler (\S\ref{sec:methods_negatives}) in both orientations. The matched column scores the model as its code trains it, so it asks whether
-what the published model learned goes beyond popularity, not what the architecture could reach if trained on
-matched negatives (the analysis code tests that for HGDTI and HLGNN-MDA). Three to five seeds per paper;
-every scored set is audited by \texttt{protocheck} 0.2.0 --- the open-source checker we release, which reads
-an experiment's saved pairs and negatives and reports for each requirement whether it holds, fails, or could
-not be checked (\S\ref{sec:standard}) --- and its floor (\S\ref{sec:baselines}) is computed on those same
-pairs. The code runs from separate clones and is not redistributed, since most of it carries no licence.
+We rerun every surveyed paper whose released code can be run, changing only what it needs to run. Seven
+papers are excluded: Orro~\cite{orro2026mirnadisease} and DGNMDA~\cite{lu2024dgnmda} release no code, the
+links of GONNMDA~\cite{zeng2025gonnmda} and GPS-DTI~\cite{xiong2025gpsdti} are empty or broken, and
+MEAHNE~\cite{huang2022meahne}, iNGNN-DTI~\cite{sun2024ingnndti} and ModulePred~\cite{jia2024modulepred} do
+not release inputs their code needs. The other fourteen go through three steps, the columns of
+Table~\ref{tab:own_code}:
+\begin{enumerate}
+\item \emph{As released:} the paper's own pipeline, with its data, split, negatives and epoch selection.
+\item \emph{Corrected:} each leak is removed, and the epoch is chosen on validation pairs cut from the
+training set where the code chose it on the test set.
+\item \emph{Matched:} the corrected model, without retraining, is scored against degree-matched negatives,
+replacing either end of the pair. This asks whether what the model learned goes beyond popularity, not what
+it could reach if trained on matched negatives.
+\end{enumerate}
+Each paper is run with three to five seeds, and each floor is computed on the same pairs as the model. Some
+reruns are approximations (\S\ref{sec:limitations}, iv); the analysis repository records what was changed
+in each.
 
-\paragraph{\texttt{protocheck} (E8)} The checker inspects the experiment's data, not the model: it runs
-on the saved splits and negatives before a number is reported, and the split or the sampler is revised if
-a check fails. It takes the supplied edges as given, so it shows that the files are consistent with the
-protocol, not that the code behaves as the files say; it cannot see leakage that does not pass through
-exact edges, such as node features derived from held-out labels; and its thresholds are heuristics, not
-validated cut-offs. It also runs a fourth, diagnostic check for candidate columns that carry no positive
-anywhere (\S\ref{sec:dead_columns}), which is not part of the standard. E8 validates it on audits whose
-true state is known by construction.
+\paragraph{\texttt{protocheck} (E8)} The checker reads an experiment's saved pairs and negatives, not its
+model, and reports whether each requirement of the standard (\S\ref{sec:standard}) holds, fails or could
+not be checked. It also flags empty candidate columns (\S\ref{sec:dead_columns}). It cannot see leaks that
+do not pass through the edges, such as features derived from held-out labels. E8 validates it on audits
+whose true state is known by construction.
 
 \input{tables/table_experiments.tex}
 
