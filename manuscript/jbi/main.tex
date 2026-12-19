@@ -139,7 +139,7 @@ Biomedical Interaction Graphs}
 
 \textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. Together these quantify the inflation and explain where it comes from. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on the five surveyed graphs, negative sampling accounted for 0.30--0.45. On the surveyed papers' own graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. These evaluations led us to build a new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on five graphs from published papers, negative sampling accounted for 0.30--0.45. On those graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. These evaluations led us to build a new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -262,8 +262,8 @@ li2025couplemda,zeng2025gonnmda,liu2024digamn,lu2024dgnmda,yu2022hlgnnmda,
 huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
 zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}; however, the broader
 link-prediction literature has shown that common evaluation protocols inflate GNN link-prediction
-scores \cite{zhu2023pitfalls,li2023evaluating}. An audit of 21 such papers finds three gaps
-(\S\ref{sec:related}). Two of them inflate the score: popularity-biased negative sampling
+scores \cite{zhu2023pitfalls,li2023evaluating}. Coding 21 such papers, which we call the \emph{surveyed papers}, finds three gaps
+(\S\ref{sec:data}). Two of them inflate the score: popularity-biased negative sampling
 and transductive edge leakage, neither of them novel (\S\ref{sec:related}). The third inflates nothing;
 it is what leaves the other two unseen. Most of them report no \emph{model-free baseline}, a comparator with no trained
 parameters, such as node degree, whose score is the \emph{floor} a trained model must clear, the model's
@@ -340,24 +340,24 @@ aiyappa2024implicit}, and has been documented specifically in network biology
 recommender-systems evaluation, where sampling few negatives per positive was adopted for convenience and
 only later shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured below.
 
-\paragraph{What this subfield reports} We coded the methods sections of 21 graph-learning papers on
-biomolecular association prediction (miRNA-, circRNA- and lncRNA--disease, drug--target, plant
-miRNA--target and gene--disease; six piloted, fifteen added later), two raters with disagreements
-adjudicated, for three things: whether held-out edges leave the encoder's input, how negatives are drawn,
-and whether a model-free baseline is reported with its margin. Of the 21, six state that held-out edges are removed from the encoder's input, one that they are not, and
-twelve leave it unclear (two do not apply); two state a non-uniform negative criterion, and six report a
-model-free baseline against fifteen that do not. The coding of each paper, with the passage it rests on, is
-released with our analysis code (Data availability). It records what each text says; what the released code does is measured in E4
-(\S\ref{sec:own_code}).
-
 
 \section{Data and methods}
 \label{sec:methods}
 
 \subsection{Datasets}
 \label{sec:data}
+We coded the full text of 21 papers on biomolecular association prediction (miRNA-, circRNA- and
+lncRNA--disease, drug--target, plant miRNA--target and gene--disease; six piloted, fifteen added
+later), the surveyed papers. Two raters coded each for three things, with
+disagreements adjudicated: whether held-out edges leave the encoder's input, how negatives are drawn,
+and whether a model-free baseline is reported with its margin. Of the 21, six state that held-out edges are removed from the encoder's input, one that they are not, and
+twelve leave it unclear (two do not apply); two state a non-uniform negative criterion, and six report a
+model-free baseline against fifteen that do not. The coding of each paper, with the passage it rests on, is
+released with our analysis code (Data availability). It records what each text says; what the released code does is measured in E4
+(\S\ref{sec:own_code}).
+
 Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
-association matrices recovered from the surveyed papers (\S\ref{sec:related}) and called the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
+association matrices recovered from the surveyed papers and called the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
 Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets whose open
 leaderboards~\cite{ogb2026leaderboard} we read the model-free baselines against. They
 carry the claims of E1--E3 and E5--E7; the last block of the table summarises the data E4's
@@ -830,8 +830,8 @@ the fourteen reruns are approximations, or follow the released code where it dep
 measure one of the two versions their paper offers; the analysis code gives every case (Data availability).
 And one audited scenario runs against our reading: scored against every remaining unlabeled pair, the
 negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its code does not use, a leak-free
-evaluation leaves its model well above its floor. (v) The survey that motivates
-the study is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a
+evaluation leaves its model well above its floor. (v) The coding of the surveyed papers, which motivates
+the study, is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a
 result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not lift
 the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
 recorded, and they concentrate on popular columns, which is where degree-matched negatives are drawn, so the
