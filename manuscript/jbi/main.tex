@@ -517,7 +517,7 @@ the machinery of the model under test. Its score is the floor a trained model mu
 and the margin is the model's score minus that floor. In link prediction it is a
 parameter-free topological heuristic: it ranks candidate pairs from the training-visible
 structure of the graph alone, so it measures how much of a reported AUROC the topology
-already provides. We use four (Table~\ref{tab:heuristics}), computed on the training edges
+already provides. We use four, defined below and computed on the training edges
 only, and call them the model-free heuristics. They do two jobs. As a \emph{floor} they bound a trained
 model's score, ours in E1 and E7 and the papers' own in E3, E4 and E5. As a \emph{stand-in} they are
 run in place of a trained model through the whole protocol grid, in E2 and E6, to show what the
@@ -528,7 +528,14 @@ own floor, and the two are reported separately wherever both are measured
 negatives it should sit near 0.5 by construction. On the surveyed matrices the floor is an
 AUROC, and on OGB it is Hits@$K$, the metric of the public leaderboards.
 
-\input{tables/table_heuristics.tex}
+Write $A$ for the adjacency of the training edges of $E$, $N(u)$ for the neighbours of $u$ and $d(\cdot)$ for the degree. The four heuristics score a pair $(u,v)$ as
+\begin{align}
+s_{\mathrm{deg}}(u,v) &= d(v), \label{eq:h_deg}\\
+s_{\mathrm{PA}}(u,v) &= d(u)\,d(v), \label{eq:h_pa}\\
+s_{\mathrm{CN}}(u,v) &= \sum_{u'\neq u} |N(u)\cap N(u')|\,A_{u'v}, \label{eq:h_cn}\\
+s_{\mathrm{AA}}(u,v) &= \sum_{u'\neq u}\ \sum_{w\in N(u)\cap N(u')} \frac{A_{u'v}}{\log d(w)}. \label{eq:h_aa}
+\end{align}
+Gene in-degree reads as the popularity of $v$; preferential attachment~\cite{barabasi1999scaling,liben2007link} as the popularity of both ends; common neighbours~\cite{liben2007link} as how much $u$ shares targets with the nodes that reach $v$; and Adamic--Adar~\cite{adamic2003friends} as the same, down-weighting shared targets that everything reaches.
 
 On the two OGB graphs, which are homogeneous and undirected, we use the textbook one-hop forms of the same scores on the symmetrized training edges, plus Resource Allocation \cite{zhou2009local}, the strongest heuristic on ogbl-ppa's leaderboard; negatives are OGB's official ones.
 
@@ -704,7 +711,7 @@ fall occurs in every trained architecture in the grid (Figure~\ref{fig:negative_
 
 \begin{figure}[h!]
 \includegraphics[width=0.8\textwidth]{../../results/figures/manuscript/fig3_negative_sampler_collapse.pdf}
-\caption{Every architecture trained with uniform negatives, scored under both regimes. Chance is a random scorer; the gene in-degree heuristic is in Table~\ref{tab:heuristics}.}
+\caption{Every architecture trained with uniform negatives, scored under both regimes. Chance is a random scorer; the gene in-degree heuristic is Eq.~\ref{eq:h_deg}.}
 \label{fig:negative_sampler_collapse}
 \end{figure}
 

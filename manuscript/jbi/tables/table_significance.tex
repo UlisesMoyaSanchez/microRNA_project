@@ -6,13 +6,13 @@
 \multicolumn{2}{@{}l}{\textbf{Statement of Significance}} \\
 \hline
 \textbf{Problem or Issue} &
-Graph neural networks for biomolecular associations report high AUROC, but two evaluation conventions may inflate it: the encoder sees its test edges, and negatives are drawn uniformly, so node popularity separates the classes. \\[5pt]
+Graph neural networks for biomolecular associations report high AUROC, but two evaluation conventions may inflate it: the encoder sees its test edges, and negatives are drawn uniformly. \\[5pt]
 \textbf{What is Already Known} &
-Both failures are documented in general link prediction. Unknown is their cost on biomedical graphs, whether they interact, and whether this subfield checks for them. \\[5pt]
+Both failures are documented in general link prediction. Unknown are their cost on biomedical graphs, their origin, whether they interact, and whether this subfield checks for them. \\[5pt]
 \textbf{What this Paper Adds} &
-Correcting both lowers one architecture's AUROC by 0.26--0.38 on six graphs, and on our graph the failures compound. Fourteen published models rerun from their own code fall from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor; thirteen codebases hold a flaw their text omits. We propose a reporting standard and release \texttt{protocheck}. \\[5pt]
+We trace the inflation mostly to negative sampling, and show that on our graph the two failures compound super-additively. It follows the protocol, not the data or the model: it recurs on six graphs, across architectures and in untrained heuristics, and fourteen published models rerun from their own code fall from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor. We release \texttt{protocheck} to check a reporting standard. \\[5pt]
 \textbf{Who would benefit from the new knowledge in this paper} &
-Authors can audit an evaluation with \texttt{protocheck} before reporting a number. Reviewers and readers can see how far a reported AUROC exceeds a model-free baseline, and so how much the model learned. \\
+Authors can audit an evaluation with \texttt{protocheck} before reporting a number; readers can see how far an AUROC exceeds a model-free baseline. \\
 \hline
 \end{tabularx}
 \end{table}
