@@ -324,7 +324,7 @@ standard and limitations.
 \section{Related Work}
 \label{sec:related}
 Both failure modes have a history outside this subfield.
-Transductive edge leakage (Figure~\ref{fig:edge_split}a) traces at least to the inverse-relation leak
+Transductive edge leakage traces at least to the inverse-relation leak
 documented in FB15k, a Freebase-derived knowledge-graph benchmark \cite{toutanova2015observed}, and is
 actively being re-examined in the broader link-prediction literature
 \cite{zhu2023pitfalls,li2023evaluating}. It recurs closer to this paper's own domain: a leakage problem inflating reported performance has been
@@ -334,7 +334,7 @@ prediction across several biomedical graphs, although that study's own permutati
 its models exploit node degree specifically, a useful contrast to the degree-driven bias we quantify below
 \cite{briere2026kgeleakage}.
 
-Popularity-biased negative sampling (Figure~\ref{fig:neg_sampling_mechanism}b) is a known, quantified bias in link prediction generally \cite{kotnis2017analysis,
+Popularity-biased negative sampling is a known, quantified bias in link prediction generally \cite{kotnis2017analysis,
 aiyappa2024implicit}, and has been documented specifically in network biology
 \cite{yilmaz2025biasaware}, the domain our graph is drawn from. It likely descends from
 recommender-systems evaluation, where sampling few negatives per positive was adopted for convenience and
@@ -351,6 +351,56 @@ released with our analysis code (Data availability). It records what each text s
 (\S\ref{sec:own_code}).
 
 
+\section{Data and methods}
+\label{sec:methods}
+
+\subsection{Datasets}
+\label{sec:data}
+Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
+association matrices recovered from the surveyed papers (\S\ref{sec:related}) and called the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
+Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets whose open
+leaderboards~\cite{ogb2026leaderboard} we read the model-free baselines against. They
+carry the claims of E1--E3 and E5--E7; the last block of the table summarises the data E4's
+fourteen papers run on, six of them matrices already listed above, with the rest given per paper in
+\ref{app:nimgsa}. \S\ref{sec:comparison_design} describes how each graph is used.
+
+\input{tables/table_datasets.tex}
+
+
+\paragraph{Our graph} We build a heterogeneous graph from public multiple-sclerosis
+single-cell RNA-seq data (blood, brain and cerebrospinal fluid) queried from the CZ
+CELLxGENE Census (release 2025-11-08) \cite{czi2025cellxgene}, combined with miRDB v6.0
+\cite{chen2020mirdb} miRNA--target interactions. Three node types --- 2,460 miRNAs, 3,000 genes and 110,798
+cells --- are joined by regulatory, expression and co-expression edges, each with an automatically added
+reverse relation; the 44,186 miRNA$\to$gene edges are the target edges of
+Table~\ref{tab:datasets}. No node feature carries label information: a learnable embedding on miRNAs,
+mean expression on genes, a PCA of expression on cells. The disease label attached to each cell is kept
+only as provenance and never enters the graph, the model input, the objective or any scoring head. Two
+construction bugs were fixed before the numbers reported here, and every headline number replicates its
+pre-fix value within one standard deviation.
+
+\paragraph{Where the surveyed matrices come from} Each of the five comes from the paper's own repository, or a
+shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against that paper's reported
+counts; three of the seven papers whose data we could obtain (MGCNSS~\cite{tian2024mgcnss},
+NIMGSA~\cite{jin2022nimgsa} and HLGNN-MDA~\cite{yu2022hlgnnmda}) turn out to share a byte-identical
+HMDD~\cite{li2014hmdd} matrix. Three further papers were excluded because no usable data was
+recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data.
+
+
+\subsection{Evaluation protocol}
+\label{sec:protocol}
+We evaluate every model under two protocols. The \emph{conventional} protocol holds nothing out:
+every target edge stays in the message-passing graph and is also a supervision and evaluation target
+(``edges seen''), and negatives are drawn uniformly at random. The \emph{corrected} protocol holds test
+edges and their reverse relations out of the message-passing graph and draws each negative from the same
+degree bin $b(\cdot)$ as its positive. The data, labels, model and
+metric are the same in both; the two differ only in what the encoder sees and how negatives are drawn
+(Figure~\ref{fig:edge_split}). Every number under either protocol is reported against a model-free
+floor computed on that arm's own pairs and negatives, so each arm carries its own floor
+(\S\ref{sec:baselines}). Crossing the two choices gives a
+$2\times2$ \emph{protocol grid} of edge split by negative sampler, which lets us attribute the inflation
+to each failure separately: E7 runs it on our graph (Figure~\ref{fig:protocol_grid}) and E1 and E2
+run it across all six (\S\ref{sec:comparison_design}).
 
 \begin{figure}[h!]
 \centering
@@ -404,59 +454,6 @@ visible to message passing (left) or removed before it (right); in our graph $u$
 uniform negative almost for free but only ties a degree-matched one.}
 \label{fig:edge_split}\label{fig:neg_sampling_mechanism}
 \end{figure}
-
-
-
-\section{Data and methods}
-\label{sec:methods}
-
-\subsection{Datasets}
-\label{sec:data}
-Table~\ref{tab:datasets} describes the data this paper uses: eight distinct graphs, one built here, five
-association matrices recovered from the surveyed papers (\S\ref{sec:related}) and called the \emph{surveyed matrices} below, and two public link-prediction benchmarks from the
-Open Graph Benchmark (OGB)~\cite{hu2020ogb}, a standard suite of graph datasets whose open
-leaderboards~\cite{ogb2026leaderboard} we read the model-free baselines against. They
-carry the claims of E1--E3 and E5--E7; the last block of the table summarises the data E4's
-fourteen papers run on, six of them matrices already listed above, with the rest given per paper in
-\ref{app:nimgsa}. \S\ref{sec:comparison_design} describes how each graph is used.
-
-\input{tables/table_datasets.tex}
-
-
-\paragraph{Our graph} We build a heterogeneous graph from public multiple-sclerosis
-single-cell RNA-seq data (blood, brain and cerebrospinal fluid) queried from the CZ
-CELLxGENE Census (release 2025-11-08) \cite{czi2025cellxgene}, combined with miRDB v6.0
-\cite{chen2020mirdb} miRNA--target interactions. Three node types --- 2,460 miRNAs, 3,000 genes and 110,798
-cells --- are joined by regulatory, expression and co-expression edges, each with an automatically added
-reverse relation; the 44,186 miRNA$\to$gene edges are the target edges of
-Table~\ref{tab:datasets}. No node feature carries label information: a learnable embedding on miRNAs,
-mean expression on genes, a PCA of expression on cells. The disease label attached to each cell is kept
-only as provenance and never enters the graph, the model input, the objective or any scoring head. Two
-construction bugs were fixed before the numbers reported here, and every headline number replicates its
-pre-fix value within one standard deviation.
-
-\paragraph{Where the surveyed matrices come from} Each of the five comes from the paper's own repository, or a
-shared mirror for CKSNP-GNN~\cite{li2022cksnpgnn}, and was verified against that paper's reported
-counts; three of the seven papers whose data we could obtain (MGCNSS~\cite{tian2024mgcnss},
-NIMGSA~\cite{jin2022nimgsa} and HLGNN-MDA~\cite{yu2022hlgnnmda}) turn out to share a byte-identical
-HMDD~\cite{li2014hmdd} matrix. Three further papers were excluded because no usable data was
-recoverable: GONNMDA's~\cite{zeng2025gonnmda} code link points to an empty repository, Orro et al.~\cite{orro2026mirnadisease} release neither data nor code, and DGNMDA~\cite{lu2024dgnmda} releases no code and points only to the HMDD website for its data.
-
-
-\subsection{Evaluation protocol}
-\label{sec:protocol}
-We evaluate every model under two protocols. The \emph{conventional} protocol holds nothing out:
-every target edge stays in the message-passing graph and is also a supervision and evaluation target
-(``edges seen''), and negatives are drawn uniformly at random. The \emph{corrected} protocol holds test
-edges and their reverse relations out of the message-passing graph and draws each negative from the same
-degree bin $b(\cdot)$ as its positive. The data, labels, model and
-metric are the same in both; the two differ only in what the encoder sees and how negatives are drawn
-(Figure~\ref{fig:edge_split}). Every number under either protocol is reported against a model-free
-floor computed on that arm's own pairs and negatives, so each arm carries its own floor
-(\S\ref{sec:baselines}). Crossing the two choices gives a
-$2\times2$ \emph{protocol grid} of edge split by negative sampler, which lets us attribute the inflation
-to each failure separately: E7 runs it on our graph (Figure~\ref{fig:protocol_grid}) and E1 and E2
-run it across all six (\S\ref{sec:comparison_design}).
 
 Both protocols act on the same edges. Link prediction scores node pairs $(u,v)$, and $E$ is the set of
 target edges, the links to predict: miRNA$\to$gene edges in our graph, miRNA--disease associations in
