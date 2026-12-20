@@ -130,9 +130,11 @@ Ya está verificado contra la guía de autores, pero si ven algo fuera de norma,
 | Cuerpo (Introduction→Conclusion) | ≤ 6,000 palabras | 4,988 |
 | Figuras y tablas | ≤ 8 | 8 |
 | Abstract estructurado | ≤ 300 palabras | 298 |
-| Statement of Significance | ≤ 150 palabras | dentro |
+| Statement of Significance | ≤ 150 palabras | 149 |
 
-El abstract está a dos palabras del tope: cualquier cosa que quieran añadir ahí exige quitar algo.
+El abstract está a dos palabras del tope y el Statement of Significance a una: cualquier cosa que
+quieran añadir en cualquiera de los dos exige quitar algo. El conteo del Statement no incluye los
+cuatro encabezados de la revista, que son suyos.
 
 ---
 
