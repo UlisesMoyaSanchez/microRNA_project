@@ -789,27 +789,23 @@ that whole protocol (\S\ref{sec:mechanism}); the external graphs are the control
 This work shows that on biomedical interaction graphs a reported AUROC is set more by the evaluation
 protocol than by the model or the dataset. Two conventions produce it: the encoder sees the edges it is
 scored on, and the evaluation negatives are drawn uniformly over unknown pairs, so node popularity alone
-separates the classes. The two are not independent. On our graph they compound, so auditing for one and
+separates the classes. The two are not independent: on our graph they compound, so auditing for one and
 not the other can still leave a headline inflated.
 
-Under those conventions a trained link predictor scores AUROC 0.879--0.992 on six graphs, five of them
-other groups' published matrices; correcting both drops every one into 0.612--0.633, a loss of 0.26--0.38
-(E1), and under the corrected protocol our architecture exceeds its model-free floor by 3.6 points. With
-no trained model at all, negative sampling carries most of that loss on the five external graphs, part of
-it label noise (E2). Against the surveyed papers' own numbers, trained models beat the floor by 1.6 points
-on average over the five distinct graphs, and the heuristic wins outright on MEAHNE's graph (E3); rerun with their own released code,
-fourteen papers' models fall from 0.78--1.00 to 0.50--0.90 once their leaks are removed and negatives are
-matched, none more than 3.0 points above its floor on unknown pairs, and thirteen of the fourteen codebases
-hold a flaw their text does not describe (E4). On OGB the best heuristic ranks 30th of 32 on ogbl-ddi and
-14th of 27 on ogbl-ppa (E5). Candidate columns that can never be positive raise the floor on their own
-(E6), and on our graph the inflation recurs across four trained models, a graph-free MLP included (E7).
+Correcting both drops a trained link predictor from 0.879--0.992 to 0.612--0.633 on six graphs, five of
+them other groups' published matrices (E1); most of that loss needs no trained model at all (E2), and
+none of it is specific to one architecture (E7). Against the surveyed papers' own numbers, trained models
+beat the model-free floor by 1.6 points on average (E3), a floor that empty candidate columns can raise
+on their own (E6); rerun from their released code, fourteen papers' models end no more than 3.0 points
+above their floors on unknown pairs, and thirteen of the fourteen codebases hold a flaw their text does
+not describe (E4). The gap is not confined to this subfield: on OGB the best heuristic still ranks 30th
+of 32 on ogbl-ddi (E5).
 
-We propose a minimum reporting standard with three requirements: a leak-free edge split, matched negative
-sampling, and a model-free baseline with its margin stated. We release \texttt{protocheck}, an open-source
-tool that verifies on a user's own splits and negatives whether an evaluation meets it; on audits whose
-true state is known by construction it flagged every seeded leak and every negative mismatch without a
-false alarm (E8), so that groups working on biomedical interaction graphs can audit before reporting a
-headline number.
+A leak-free edge split, matched negative sampling and a model-free baseline with its margin stated would
+have caught every inflated result we measured, and \texttt{protocheck} checks the first two on a group's
+own splits and negatives before a headline number is reported (E8). What remains open is whether an
+architecture that encodes pairwise structure can clear a floor by more than a few points once both
+conventions are corrected.
 
 \appendix
 \setcounter{table}{0}
