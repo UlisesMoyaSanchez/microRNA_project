@@ -2521,3 +2521,87 @@ Commit `875b963`, ya en `origin/feat/lp-audit` (el push incluyó los commits pen
 
 **Pendiente.** Guiones largos en Métodos; recontar palabras del cuerpo (estimado 5,925 de 6,000, no
 recontado); revisar el PDF completo con figuras (la compilación de prueba se hizo en una copia sin ellas).
+
+## 2026-12-19 — Revisión completa del cuerpo; tres tablas al suplemento; versión etiquetada para coautores
+
+Rama `feat/lp-audit`, hasta `bd1f857`, todo en `origin`. Etiqueta **`jbi-review-2026-12-19`** sobre
+`4dcac24`: es el PDF que se reparte a los coautores.
+
+**Se terminó la revisión sección por sección** (4.3 → Conclusión, más la Discusión entera). El cuerpo
+quedó en **4,994 de 6,000 palabras**, 33 páginas, abstract 298 de 300, Statement of Significance 149 de
+150 (las 149 son prosa; los cuatro encabezados de la revista no son texto nuestro). El criterio en cada
+sección fue el mismo: quitar lo que ya dicen las tablas, los pies o la Introducción, y conservar lo que
+no vive en ningún otro lado.
+
+**Cambio de alcance del día: los apéndices.** Releyendo la guía de autores, el límite dice
+*«The total number of figures and tables <=8»*, sin exceptuar apéndices, y la propia guía numera las
+tablas de apéndice como «Table A.1». La lectura segura es que estábamos en **11, no en 8**. La salida es
+*supplementary material*, que la guía trata como categoría aparte. Se creó
+`manuscript/jbi/supplementary.tex` (+ `compile_supplementary.sh`, sin `latexmk`) con tres tablas:
+
+| | Era | Qué sostiene |
+|---|---|---|
+| S1 | Apéndice A, rejilla de arquitecturas | controles sin entrenar de 4.6, limitación (i), pie de Figura 2 |
+| S2 | Apéndice D, siete evaluaciones auditadas | el «seis de siete» que encabeza 4.7 |
+| S3 | Apéndice B, datos de los 14 papers de E4 | §3.4 y el pie de la Tabla 1 |
+
+Queda **un solo apéndice**, el del muestreador y el ruido de etiqueta, que no tiene tabla.
+
+**Corrección a mi propia propuesta.** Había propuesto borrar el apéndice B dejando un puntero al
+repositorio. Al verificarlo antes de escribirlo, resultó falso: `analysis/E4_RERUNS.md` registra fuente,
+commit, licencia y parches de cada rerun, pero **no los datos sobre los que corre cada paper**. Por eso
+esa tabla está en el suplemento (S3) y no borrada. Las dos definiciones que sí hacían falta para leer la
+Tabla 5 —que los pasos son acumulativos y cómo se calcula cada piso— se movieron a §3.4.
+
+**Decisión del usuario sobre 4.7.** Las siete auditorías de trabajo publicado estaban solo en el
+apéndice, alcanzables desde una línea de la Discusión. Pasan al **frente** de la sección («B más
+importante que ese texto»): la verificación de aristas falla en **seis de los siete** donde el escenario
+incluye los archivos del encoder, y el único que pasa, NGCN, es el único paper al que E4 no le registra
+defecto. Dos caminos independientes que coinciden. La fila E8 de la Tabla 2 y el abstract se
+actualizaron en consecuencia.
+
+**Título.** `The Protocol, Not the Model: Evaluation Bias Inflates...` →
+**`Compounded Evaluation Inflation in Link Prediction on Biomedical Interaction Graphs`**. Tres razones:
+era el mismo registro de titular que acabábamos de quitar de los títulos de sección; *«evaluation bias»*
+no es vocabulario del artículo, que dice *inflation* de principio a fin; y el título no llevaba lo único
+que es nuestro, el carácter compuesto.
+
+**Terminología: «coding» fuera.** El cuerpo usa *code* catorce veces para código fuente, incluido un
+experimento entero que lo corre, así que *«Coding 21 such papers»* se leía como que habíamos corrido el
+suyo. Los tres usos (Introducción, limitación (vii), Data availability) pasaron a *two-rater reading*.
+El kappa se queda en la limitación.
+
+**Limitaciones: de párrafo corrido a lista.** Diez incisos con `\label`/`\ref` reales. El inciso que era
+(iv) eran **cuatro limitaciones apiladas** en 140 palabras, incluido el escenario de kmerPMTF que
+contradice nuestra lectura, sepultado al final; ahora son tres incisos. Se borró el de miRDB (el hecho
+sobrevive en el del ruido de etiqueta, que lo necesita) y se reescribieron los dos últimos, que decían
+«the margin widens» y «the conventional arm moves more than the encoder's view» sin decir contra qué.
+
+**Error introducido y corregido.** Al reescribir la Conclusión se eliminó su última mención del margen
+de 3.6 puntos, que era la única del cuerpo; quedó citado dos veces en las limitaciones **sin estar
+definido en ninguna parte**. Ahora el inciso (ii) lo define y lo traza: última columna de la Tabla 3,
+0.6276 contra un piso de 0.5912.
+
+**Financiamiento resuelto.** SECIHTI, a través de la beca del SNII de U. Moya Sánchez, **sin número de
+premio** (decisión del usuario). Elsevier distingue declaración y agradecimiento: SECIHTI estaba solo en
+el segundo.
+
+**Entregables nuevos.**
+- `manuscript/jbi/REVISION_COAUTORES.md`: guía de revisión, con el foco de cada coautor según su CRediT,
+  seis aspectos, las decisiones que no conviene reabrir y las tres anomalías abiertas.
+- `manuscript/jbi/divulgacion/index.html`: página de divulgación para el equipo clínico, con un
+  interruptor convencional/corregida que mueve medidor, red, cartas y barras a la vez. Artefacto en
+  claude.ai. Al armarla **se mezclaron dos celdas de la Tabla 3** (el 0.871 del grado del gen con
+  aristas retenidas junto al 0.9867 del brazo convencional, cuyo piso es 0.9336); se detectó al verificar
+  las restas y se corrigió antes de crearla.
+
+**Lección operativa.** Un script de edición cortó `main.tex` por el índice del **primer** `\FloatBarrier`
+del documento (línea 322), no el de la sección que se editaba, y duplicó un bloque entero: el PDF pasó a
+50 páginas y el cuerpo a 8,562 palabras. Lo delató el conteo, no la compilación, que terminó en éxito.
+**Anclar los reemplazos en texto exacto con `assert s.count(a)==1`, nunca en `s.index()` de un token que
+se repite.** Se revirtió y se rehizo; nada de eso llegó a un commit.
+
+**Pendiente.** DOIs de Zenodo y etiqueta de release para *Data availability* (sigue el bloque
+`[STAGE]` con las URLs de GitHub); octavo autor con su CRediT; registrar la verificación de
+`hu2020hgt` en `references_review.csv`; decidir si `audit_result/` y `author_guiade/` entran al
+repositorio. Fusionar a `main` se pospuso a propósito hasta el envío: la rama va 455 commits adelante.

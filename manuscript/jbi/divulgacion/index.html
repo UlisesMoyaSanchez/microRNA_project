@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por qué un AUROC de 0.99 no prueba nada</title>
+<meta name="claude:search" content="Explicación para médicos de un estudio sobre inteligencia artificial en biología computacional. Muestra con animaciones y ejemplos por qué muchos modelos que predicen asociaciones entre moléculas reportan un AUROC cercano a 1 y bajan a 0.63 cuando se los mide bien. Tiene un interruptor que cambia entre el protocolo convencional y el corregido y actualiza todas las cifras y diagramas. Incluye una analogía del examen de opción múltiple y una lista de tres cosas que pedirle a un artículo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single reading column with full-bleed demo panels, driven by one protocol switch. */
+:root {
+  --ink:        #15232e;
+  --ink-soft:   #4a5c6a;
+  --paper:      #f6f4ef;
+  --panel:      #ffffff;
+  --rule:       #d9d3c7;
+  --accent:     #0f6b72;   /* clinical teal: the corrected protocol */
+  --warn:       #a8560f;   /* amber: the inflated figure */
+  --font-display: "Spectral", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e8eef2; --ink-soft: #9fb1bd; --paper: #121a20; --panel: #1b252c;
+    --rule: #32424d; --accent: #4fc3c9; --warn: #e0923f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e8eef2; --ink-soft: #9fb1bd; --paper: #121a20; --panel: #1b252c;
+  --rule: #32424d; --accent: #4fc3c9; --warn: #e0923f; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5.5vw, 3rem); font-weight: 600; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.4rem, 3.4vw, 1.85rem); font-weight: 600; margin-top: 2.6rem; }
+h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.6rem; }
+p { margin: 0.85rem 0; }
+a { color: var(--accent); }
+strong { font-weight: 600; }
+.lede { font-size: 1.16rem; color: var(--ink-soft); }
+.num { font-variant-numeric: tabular-nums; }
+
+header.hero { padding: 3.2rem 0 1.4rem; border-bottom: 1px solid var(--rule); }
+.kicker {
+  font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600; margin-bottom: 0.9rem;
+}
+
+/* ---- the protocol switch, sticky ---- */
+.switchbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.6rem 0;
+}
+.switchbar .wrap { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.switchbar .label { font-size: 0.82rem; color: var(--ink-soft); }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--panel); }
+.seg button {
+  font: inherit; font-size: 0.86rem; font-weight: 500; padding: 0.42rem 0.95rem;
+  border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---- panels ---- */
+.panel {
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 1.3rem; margin: 1.5rem 0;
+}
+.panel h3:first-child { margin-top: 0; }
+.caption { font-size: 0.85rem; color: var(--ink-soft); margin: 0.7rem 0 0; }
+
+/* ---- gauge ---- */
+.gauge { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.gauge svg { flex: 0 0 170px; }
+.gauge .read { min-width: 0; }
+.gauge .big {
+  font-family: var(--font-display); font-size: 3.1rem; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums; transition: color 0.5s;
+}
+.gauge .big[data-state="high"] { color: var(--warn); }
+.gauge .big[data-state="low"]  { color: var(--accent); }
+.gauge .sub { font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.4rem; }
+#arcVal { transition: stroke-dashoffset 0.9s cubic-bezier(.4,0,.2,1), stroke 0.5s; }
+
+/* ---- network diagram ---- */
+.net { width: 100%; height: auto; display: block; }
+.net .node { fill: var(--panel); stroke: var(--ink-soft); stroke-width: 1.5; }
+.net .node.hub { fill: color-mix(in srgb, var(--accent) 22%, var(--panel)); }
+.net text { font-family: var(--font-body); font-size: 11px; fill: var(--ink-soft); }
+.net .edge { stroke: var(--rule); stroke-width: 2; }
+.net .testedge { stroke: var(--warn); stroke-width: 3.5; transition: stroke-dasharray 0.6s, opacity 0.6s; }
+[data-protocol="corr"] .net .testedge { stroke-dasharray: 5 6; opacity: 0.45; }
+[data-protocol="conv"] .net .testedge { stroke-dasharray: 1000 0; opacity: 1; }
+.pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: center; }
+@keyframes pulse { 0%,100% { opacity: 0.85; } 50% { opacity: 0.35; } }
+
+/* ---- the two-candidate game ---- */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin: 1rem 0; }
+.cardbtn {
+  font: inherit; text-align: left; cursor: pointer;
+  background: var(--panel); border: 1.5px solid var(--rule); border-radius: 9px;
+  padding: 0.9rem; transition: border-color 0.2s, transform 0.2s;
+}
+.cardbtn:hover { border-color: var(--accent); }
+.cardbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cardbtn[data-picked="yes"] { border-color: var(--ink); }
+.cardbtn .gene { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+.cardbtn .deg { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+.degbar { height: 7px; border-radius: 4px; background: var(--rule); margin-top: 0.55rem; overflow: hidden; }
+.degbar i { display: block; height: 100%; background: var(--accent); transition: width 0.7s cubic-bezier(.4,0,.2,1); }
+.verdict { min-height: 3.1rem; font-size: 0.95rem; }
+.verdict b { font-weight: 600; }
+
+/* ---- bars ---- */
+.bars { display: grid; gap: 0.8rem; margin-top: 0.4rem; }
+.bar { display: grid; grid-template-columns: 11.5rem 1fr 3.6rem; align-items: center; gap: 0.7rem; font-size: 0.9rem; }
+.bar .track { height: 20px; background: color-mix(in srgb, var(--rule) 55%, transparent); border-radius: 4px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+.bar .val { text-align: right; font-variant-numeric: tabular-nums; }
+.fill.floor  { background: var(--ink-soft); }
+.fill.model  { background: var(--accent); }
+.fill.infl   { background: var(--warn); }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr; gap: 0.25rem; } .bar .val { text-align: left; } }
+
+/* ---- compounding ---- */
+.stack { display: grid; gap: 0.55rem; margin-top: 0.8rem; }
+.srow { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 0.7rem; font-size: 0.9rem; }
+.sbar { height: 24px; background: color-mix(in srgb, var(--rule) 55%, transparent); border-radius: 4px; position: relative; overflow: hidden; }
+.sbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+.sbar span {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+@media (max-width: 520px) { .srow { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+/* ---- exam analogy ---- */
+.exam { display: grid; gap: 0.7rem; }
+.q { border: 1px solid var(--rule); border-radius: 9px; padding: 0.85rem 1rem; background: var(--panel); }
+.q .stem { font-weight: 500; margin-bottom: 0.5rem; }
+.opt { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.22rem 0; font-size: 0.95rem; color: var(--ink-soft); }
+.opt b { font-weight: 600; color: var(--ink); min-width: 1.1rem; }
+.opt.right { color: var(--ink); }
+.leak {
+  margin-top: 0.7rem; font-size: 0.86rem; border-left: 3px solid var(--warn);
+  padding: 0.35rem 0 0.35rem 0.7rem; transition: opacity 0.5s;
+}
+[data-protocol="corr"] .leak { opacity: 0.25; text-decoration: line-through; }
+
+/* ---- numbers row ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem; margin: 1.3rem 0; }
+.tile { background: var(--panel); border: 1px solid var(--rule); border-radius: 9px; padding: 0.95rem; }
+.tile .t-n { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile .t-l { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.4rem; }
+
+/* ---- checklist ---- */
+ol.standard { padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 0.9rem; margin: 1.2rem 0; }
+ol.standard li {
+  counter-increment: s; position: relative; padding-left: 2.6rem;
+  border-left: 2px solid var(--accent); padding-top: 0.1rem; padding-bottom: 0.1rem;
+}
+ol.standard li::before {
+  content: counter(s); position: absolute; left: 0.75rem; top: 0.05rem;
+  font-family: var(--font-display); font-weight: 600; color: var(--accent);
+}
+ol.standard b { display: block; }
+
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1.6rem 0 3rem; font-size: 0.88rem; color: var(--ink-soft); }
+hr.sep { border: 0; border-top: 1px solid var(--rule); margin: 2.6rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body data-protocol="conv">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Para el equipo clínico del proyecto</div>
+    <h1>Por qué un AUROC de 0.99 no prueba nada</h1>
+    <p class="lede">Muchos modelos de aprendizaje automático que predicen asociaciones entre moléculas
+    reportan un AUROC casi perfecto. Nuestro trabajo muestra que la mayor parte de esa cifra la pone
+    la forma de medir, no el modelo. Esta página lo explica con el índice que ustedes ya usan todos los días.</p>
+  </div>
+</header>
+
+<div class="switchbar">
+  <div class="wrap">
+    <span class="label">Forma de medir:</span>
+    <div class="seg" role="group" aria-label="Protocolo de evaluación">
+      <button id="btnConv" aria-pressed="true">Convencional</button>
+      <button id="btnCorr" aria-pressed="false">Corregida</button>
+    </div>
+    <span class="label" id="switchHint">Es la que usan los artículos publicados.</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <h2>Empecemos por lo conocido</h2>
+    <p>El AUROC es el mismo índice con el que evalúan un biomarcador. Si tomo al azar un caso
+    verdadero y uno falso, el AUROC es la frecuencia con la que la prueba le da mayor puntaje al
+    verdadero. 0.5 es volado; 1.0 es separación perfecta.</p>
+    <p>Aquí los "casos" son pares de moléculas: un microARN y un gen que podría regular. El modelo
+    recibe un par y da un puntaje. Un par real debería puntuar más alto que uno inventado.</p>
+
+    <div class="panel">
+      <div class="gauge">
+        <svg viewBox="0 0 120 70" width="170" height="99" aria-hidden="true">
+          <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--rule)" stroke-width="9" stroke-linecap="round"/>
+          <path id="arcVal" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--warn)" stroke-width="9"
+                stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="2"/>
+          <text x="10" y="70" text-anchor="middle">0.5</text>
+          <text x="110" y="70" text-anchor="middle">1.0</text>
+        </svg>
+        <div class="read">
+          <div class="big num" id="aurocBig" data-state="high">0.987</div>
+          <div class="sub" id="aurocSub">AUROC del mismo modelo, sobre el mismo grafo, entrenado igual.
+          Lo único que cambia entre los dos botones de arriba es cómo se mide.</div>
+        </div>
+      </div>
+      <p class="caption">Cifras de nuestro grafo. Con la medición convencional, 0.987. Con la corregida, 0.628.
+      Mismo modelo, mismos datos, mismo entrenamiento.</p>
+    </div>
+
+    <p>Esa caída de 36 puntos es el tema del artículo. No viene de un error de programación ni de datos
+    malos. Viene de dos convenciones de medición que parecen inocuas.</p>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>La analogía: un examen de opción múltiple</h2>
+    <p>Imaginen que evalúan a un estudiante con un examen, pero cometen dos descuidos a la vez.</p>
+
+    <div class="panel">
+      <div class="exam">
+        <div class="q">
+          <div class="stem">¿Qué gen regula el microARN miR-21?</div>
+          <div class="opt right"><b>A</b><span>PTEN</span></div>
+          <div class="opt"><b>B</b><span>Un gen que no se expresa en este tejido</span></div>
+          <div class="opt"><b>C</b><span>Un gen de levadura</span></div>
+          <div class="opt"><b>D</b><span>Un gen inventado</span></div>
+          <div class="leak">Y además: la hoja de respuestas quedó sobre el pupitre.</div>
+        </div>
+      </div>
+      <p class="caption" id="examCaption">Con el protocolo convencional los dos descuidos están presentes:
+      el estudiante vio la respuesta y, aunque no la hubiera visto, los distractores son absurdos.</p>
+    </div>
+
+    <p>Un estudiante que no estudió nada saca una calificación alta. Y aquí está lo importante:
+    <strong>quitar solo uno de los dos descuidos no arregla el examen</strong>. Si retiran la hoja de
+    respuestas pero dejan los distractores absurdos, la calificación sigue alta.</p>
+    <p>Eso es exactamente lo que encontramos, y es la parte que no estaba descrita en la literatura.</p>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>Descuido 1: la red ya contiene la respuesta</h2>
+    <p>Estos modelos trabajan sobre una red de moléculas. Para probarlos, se aparta un grupo de
+    asociaciones conocidas y se les pide que las adivinen. El problema es que, en la práctica habitual,
+    <strong>esas asociaciones apartadas siguen dibujadas en la red</strong> que el modelo mira.</p>
+
+    <div class="panel">
+      <svg class="net" viewBox="0 0 440 180" role="img" aria-labelledby="netTitle">
+        <title id="netTitle">Red de microARN y genes con la asociación a evaluar resaltada</title>
+        <line class="edge" x1="80" y1="40"  x2="220" y2="40"/>
+        <line class="edge" x1="80" y1="40"  x2="220" y2="95"/>
+        <line class="edge" x1="80" y1="140" x2="220" y2="95"/>
+        <line class="edge" x1="80" y1="140" x2="220" y2="150"/>
+        <line class="edge" x1="340" y1="40" x2="220" y2="40"/>
+        <line class="edge" x1="340" y1="95" x2="220" y2="95"/>
+        <line class="edge" x1="340" y1="150" x2="220" y2="150"/>
+        <line class="edge" x1="340" y1="40" x2="220" y2="95"/>
+
+        <line class="testedge pulse" x1="80" y1="40" x2="340" y2="150"/>
+
+        <circle class="node" cx="80"  cy="40"  r="15"/>
+        <circle class="node" cx="80"  cy="140" r="15"/>
+        <circle class="node hub" cx="220" cy="40"  r="13"/>
+        <circle class="node hub" cx="220" cy="95"  r="13"/>
+        <circle class="node hub" cx="220" cy="150" r="13"/>
+        <circle class="node" cx="340" cy="40"  r="13"/>
+        <circle class="node" cx="340" cy="95"  r="13"/>
+        <circle class="node" cx="340" cy="150" r="13"/>
+
+        <text x="80"  y="18"  text-anchor="middle">miR-21</text>
+        <text x="80"  y="170" text-anchor="middle">miR-155</text>
+        <text x="368" y="153">PTEN</text>
+        <text x="245" y="44">genes vecinos</text>
+      </svg>
+      <p class="caption" id="netCaption">La línea gruesa es la asociación que se va a evaluar.
+      Con el protocolo convencional está dibujada en la red mientras el modelo la estudia.</p>
+    </div>
+
+    <p>El modelo no tiene que predecir nada: le basta notar que esos dos nodos ya están unidos.
+    Es el equivalente a dejar el resultado de la biopsia pegado en el expediente que usan para
+    adivinar el diagnóstico.</p>
+    <p>La corrección es obvia una vez dicha: <strong>borrar esa línea de la red</strong> mientras el
+    modelo aprende, y volver a dibujarla solo para calificar.</p>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>Descuido 2: los pares falsos son demasiado fáciles</h2>
+    <p>Para calificar hacen falta pares falsos. La práctica habitual es tomarlos <strong>al azar</strong>.
+    El problema: en estas redes unos cuantos genes concentran casi todas las asociaciones conocidas, y
+    la gran mayoría no tiene casi ninguna. Un par tomado al azar casi siempre cae en un gen poco
+    estudiado.</p>
+    <p>Entonces el modelo no necesita saber biología. Le basta una regla: <em>apostar por el gen
+    popular</em>.</p>
+
+    <div class="panel">
+      <h3>Pruébenlo</h3>
+      <p style="margin-top:.4rem">Uno de estos dos pares es real. ¿Cuál escogerían, sabiendo solo cuántas
+      asociaciones tiene ya cada gen?</p>
+      <div class="cards">
+        <button class="cardbtn" id="cardA">
+          <div class="gene">miR-21 → PTEN</div>
+          <div class="deg num" id="degA">40 asociaciones conocidas</div>
+          <div class="degbar"><i id="barA" style="width:100%"></i></div>
+        </button>
+        <button class="cardbtn" id="cardB">
+          <div class="gene">miR-21 → C9orf78</div>
+          <div class="deg num" id="degB">1 asociación conocida</div>
+          <div class="degbar"><i id="barB" style="width:5%"></i></div>
+        </button>
+      </div>
+      <p class="verdict" id="verdict">Escojan uno para ver qué tan lejos llega esa regla.</p>
+    </div>
+
+    <p>La corrección es exigir que el par falso <strong>tenga un gen tan popular como el real</strong>.
+    Entonces la regla deja de servir y el modelo tiene que saber algo más.</p>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>El piso: qué tan alto llega no saber nada</h2>
+    <p>De ahí sale la pieza central del trabajo. Antes de celebrar un AUROC, hay que preguntar
+    <strong>qué AUROC saca una regla que no aprende nada</strong>. Nosotros la llamamos el piso, y la
+    diferencia entre el modelo y el piso es el margen: lo único que de verdad aportó el modelo.</p>
+
+    <div class="panel">
+      <h3>Nuestro grafo</h3>
+      <div class="bars" id="barsBox">
+        <div class="bar">
+          <span>Mejor regla sin aprender</span>
+          <div class="track"><div class="fill floor" id="fFloor" style="width:87%"></div></div>
+          <span class="val num" id="vFloor">0.934</span>
+        </div>
+        <div class="bar">
+          <span>Modelo entrenado</span>
+          <div class="track"><div class="fill model" id="fModel" style="width:97%"></div></div>
+          <span class="val num" id="vModel">0.987</span>
+        </div>
+        <div class="bar">
+          <span><strong>Margen real</strong></span>
+          <div class="track"><div class="fill infl" id="fMargin" style="width:11%"></div></div>
+          <span class="val num" id="vMargin">+5.3</span>
+        </div>
+      </div>
+      <p class="caption" id="barsCaption">De los 48.7 puntos que separan al modelo del volado, 43.4 los
+      consigue ya una regla que no aprende nada. El modelo aporta 5.3.</p>
+    </div>
+
+    <p>Con la medición corregida, el margen de nuestro propio modelo queda en <strong>3.6 puntos</strong>.
+    Eso es lo que aprendió. No es cero, y es un resultado honesto; pero no es 0.99.</p>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>Los dos descuidos se potencian</h2>
+    <p>Esta es la parte que no encontramos nombrada en la literatura. Cada descuido se había estudiado
+    por separado. Nadie había medido qué pasa cuando están los dos.</p>
+
+    <div class="panel">
+      <h3>Cuánto cae el AUROC al corregir</h3>
+      <div class="stack">
+        <div class="srow">
+          <span>Solo los pares falsos</span>
+          <div class="sbar"><i class="s1" style="width:17%; background:var(--ink-soft)"></i><span>0.062</span></div>
+        </div>
+        <div class="srow">
+          <span>Solo la red</span>
+          <div class="sbar"><i class="s2" style="width:49%; background:var(--ink-soft)"></i><span>0.177</span></div>
+        </div>
+        <div class="srow">
+          <span>Suma esperada</span>
+          <div class="sbar"><i class="s3" style="width:66%; background:color-mix(in srgb, var(--accent) 45%, var(--panel))"></i><span>0.239</span></div>
+        </div>
+        <div class="srow">
+          <span><strong>Los dos juntos</strong></span>
+          <div class="sbar"><i class="s4" style="width:100%; background:var(--warn)"></i><span>0.359</span></div>
+        </div>
+      </div>
+      <p class="caption">Corregir los dos descuidos cuesta 0.359, mucho más que la suma de corregir cada
+      uno por separado, 0.239. Por eso auditar una sola de las dos fallas puede dejar pasar un resultado inflado.</p>
+    </div>
+
+    <p>En términos del examen: quitar la hoja de respuestas ayuda poco mientras los distractores sigan
+    siendo absurdos.</p>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>Qué hicimos para comprobarlo</h2>
+    <p>No bastaba con mostrarlo en nuestros datos, porque la respuesta obvia sería "su grafo está mal
+    construido". Así que lo probamos en los datos de otros.</p>
+
+    <div class="tiles">
+      <div class="tile"><div class="t-n num">6</div><div class="t-l">grafos distintos, cinco de ellos matrices publicadas por otros grupos. Los seis caen a la misma franja.</div></div>
+      <div class="tile"><div class="t-n num">14</div><div class="t-l">artículos vueltos a correr con su propio código publicado.</div></div>
+      <div class="tile"><div class="t-n num">13</div><div class="t-l">de esos 14 traen en su código un detalle que su texto no describe.</div></div>
+      <div class="tile"><div class="t-n num">3.0</div><div class="t-l">puntos: lo más que cualquiera de ellos supera su piso, una vez corregido.</div></div>
+    </div>
+
+    <p>También probamos que no depende del modelo: cuatro arquitecturas distintas, incluida una que
+    ignora por completo la red, se inflan igual. Y que no depende de entrenar: las reglas que no
+    aprenden nada se inflan todavía más.</p>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>Qué pedirle a un artículo, en tres puntos</h2>
+    <p>Esto es lo útil para ustedes cuando lean un artículo que predice asociaciones, o cuando les
+    pidan opinión sobre uno.</p>
+
+    <ol class="standard">
+      <li><b>¿Apartaron de verdad los datos de prueba?</b>
+      No basta con decir "validación cruzada". La pregunta es si la asociación que van a predecir seguía
+      dibujada en la red mientras el modelo aprendía.</li>
+      <li><b>¿Con qué compararon los pares reales?</b>
+      Si los pares falsos se tomaron al azar, el número está inflado y no se sabe cuánto.</li>
+      <li><b>¿Contra qué piso lo midieron?</b>
+      Debe aparecer el AUROC de una regla sin aprendizaje, y la resta explícita. Si el artículo no dice
+      cuánto le gana a contar popularidad, el AUROC solo no informa.</li>
+    </ol>
+
+    <p>De los 21 artículos que revisamos, seis reportan algún comparador sin aprendizaje, y
+    <strong>ninguno hace la resta</strong>.</p>
+
+    <div class="panel">
+      <h3>La herramienta</h3>
+      <p style="margin-top:.4rem">Publicamos <strong>protocheck</strong>, un programa libre que revisa esas
+      tres cosas sobre los archivos de quien lo use. En siete evaluaciones publicadas, la revisión de la
+      red falló en seis de las siete cuando se le dieron los archivos necesarios para verificarla.</p>
+      <p style="margin:.5rem 0 0"><a href="https://github.com/UlisesMoyaSanchez/protocheck">github.com/UlisesMoyaSanchez/protocheck</a></p>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <section>
+    <h2>Lo que este trabajo no dice</h2>
+    <p>Por honestidad, y porque alguien se los va a preguntar:</p>
+    <p><strong>No decimos que esos modelos no sirvan</strong>, ni que sus autores hayan hecho trampa. Lo
+    que medimos es que el protocolo convencional infla a un modelo entrenado sobre sus grafos. Afirmar
+    que las cifras publicadas de cada artículo están infladas en esa misma cantidad sería ir más lejos
+    de lo que medimos.</p>
+    <p><strong>Tampoco decimos que el techo sea 3.6 puntos.</strong> Ninguna de las arquitecturas que
+    probamos está diseñada para capturar la estructura del par. Si una que sí lo hace supera el piso por
+    más, sería una buena noticia, y está abierto.</p>
+    <p>Y una limitación que nos importa: parte de lo que atribuimos a los pares falsos es
+    <strong>ruido de etiqueta</strong>, porque algunos pares que hoy llamamos falsos son asociaciones
+    todavía no descubiertas. Medimos que al menos una sexta parte del efecto es eso, y es una cota
+    inferior.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Compounded Evaluation Inflation in Link Prediction on Biomedical Interaction Graphs.</strong>
+    Manuscrito en preparación para el Journal of Biomedical Informatics. Todas las cifras de esta página
+    provienen del manuscrito y de los artefactos de análisis del proyecto.</p>
+    <p>Las dudas y correcciones son bienvenidas: esta página es para que el equipo clínico pueda
+    discutir el trabajo sin leer el artículo completo.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var body = document.body;
+  var btnConv = document.getElementById('btnConv');
+  var btnCorr = document.getElementById('btnCorr');
+
+  var DATA = {
+    conv: {
+      auroc: 0.9867, state: 'high',
+      floor: 0.9336, model: 0.9867, margin: 5.3,
+      hint: 'Es la que usan los artículos publicados.',
+      aurocSub: 'Las asociaciones a evaluar siguen dibujadas en la red, y los pares falsos se toman al azar.',
+      net: 'La línea gruesa es la asociación que se va a evaluar. Con el protocolo convencional está dibujada en la red mientras el modelo la estudia.',
+      exam: 'Con el protocolo convencional los dos descuidos están presentes: el estudiante vio la respuesta y, aunque no la hubiera visto, los distractores son absurdos.',
+      bars: 'De los 48.7 puntos que separan al modelo del volado, 43.4 los consigue ya una regla que no aprende nada. El modelo aporta 5.3.',
+      degB: 1, barB: 5,
+      cardBname: 'C9orf78',
+      verdictPick: 'Acertaron sin saber nada de biología. Con pares falsos tomados al azar, contar cuántas asociaciones tiene ya cada gen llega por sí solo a un AUROC de <b>0.871</b>.',
+      verdictWrong: 'Era el otro. Pero fíjense: apostar siempre por el gen popular habría acertado casi siempre, porque el par falso casi nunca cae en un gen popular. Esa regla sola llega a <b>0.871</b>.'
+    },
+    corr: {
+      auroc: 0.6276, state: 'low',
+      floor: 0.5912, model: 0.6276, margin: 3.6,
+      hint: 'Es la que proponemos.',
+      aurocSub: 'Las asociaciones a evaluar se borran de la red, y cada par falso lleva un gen tan popular como el real.',
+      net: 'Con el protocolo corregido esa línea se borra de la red mientras el modelo aprende, y vuelve solo para calificar.',
+      exam: 'Con el protocolo corregido se retira la hoja de respuestas y los distractores se vuelven verosímiles. El examen por fin mide algo.',
+      bars: 'Con la medición corregida el modelo saca 0.628 y la mejor regla sin aprender saca 0.591. El margen, 3.6 puntos, es lo que el modelo aporta.',
+      degB: 38, barB: 95,
+      cardBname: 'AKT1',
+      verdictPick: 'Esta vez fue suerte: un volado. Los dos genes son igual de populares, así que la regla ya no sirve: apostar por el popular cae de 0.871 a <b>0.513</b>, que es casi el volado.',
+      verdictWrong: 'Era el otro, y no había forma de saberlo: los dos genes son igual de populares. Esa es justo la idea. Apostar por el popular cae de 0.871 a <b>0.513</b>, que es casi el volado.'
+    }
+  };
+
+  var ARC = 157;                       // length of the half-circle path
+  function arcOffset(auroc) {          // 0.5 -> empty, 1.0 -> full
+    var frac = Math.max(0, Math.min(1, (auroc - 0.5) / 0.5));
+    return ARC - frac * ARC;
+  }
+  function pct(auroc) {                // bar width on the same 0.5-1.0 scale
+    return Math.max(2, Math.min(100, (auroc - 0.5) / 0.5 * 100));
+  }
+
+  var realIsA = true;                   // which card holds the real pair
+  var answered = false;
+
+  function render(key) {
+    var d = DATA[key];
+    body.setAttribute('data-protocol', key);
+    btnConv.setAttribute('aria-pressed', String(key === 'conv'));
+    btnCorr.setAttribute('aria-pressed', String(key === 'corr'));
+
+    document.getElementById('arcVal').setAttribute('stroke-dashoffset', arcOffset(d.auroc));
+    document.getElementById('arcVal').setAttribute('stroke', d.state === 'high' ? 'var(--warn)' : 'var(--accent)');
+    var big = document.getElementById('aurocBig');
+    big.textContent = d.auroc.toFixed(3);
+    big.setAttribute('data-state', d.state);
+    document.getElementById('aurocSub').textContent = d.aurocSub;
+    document.getElementById('switchHint').textContent = d.hint;
+    document.getElementById('netCaption').textContent = d.net;
+    document.getElementById('examCaption').textContent = d.exam;
+    document.getElementById('barsCaption').textContent = d.bars;
+
+    document.getElementById('fFloor').style.width = pct(d.floor) + '%';
+    document.getElementById('fModel').style.width = pct(d.model) + '%';
+    document.getElementById('fMargin').style.width = Math.max(3, d.margin * 2) + '%';
+    document.getElementById('vFloor').textContent = d.floor.toFixed(3);
+    document.getElementById('vModel').textContent = d.model.toFixed(3);
+    document.getElementById('vMargin').textContent = '+' + d.margin.toFixed(1);
+
+    document.getElementById('degB').textContent = d.degB + ' asociaciones conocidas';
+    document.getElementById('barB').style.width = d.barB + '%';
+    document.querySelector('#cardB .gene').textContent = 'miR-21 → ' + d.cardBname;
+
+    if (!answered) {
+      document.getElementById('verdict').textContent = 'Escojan uno para ver qué tan lejos llega esa regla.';
+    } else {
+      showVerdict(lastPick);
+    }
+  }
+
+  var lastPick = 'A';
+  function showVerdict(pick) {
+    var d = DATA[body.getAttribute('data-protocol')];
+    var correct = (pick === 'A') === realIsA;
+    document.getElementById('verdict').innerHTML = correct ? d.verdictPick : d.verdictWrong;
+  }
+
+  function pickCard(pick) {
+    lastPick = pick;
+    answered = true;
+    document.getElementById('cardA').setAttribute('data-picked', pick === 'A' ? 'yes' : 'no');
+    document.getElementById('cardB').setAttribute('data-picked', pick === 'B' ? 'yes' : 'no');
+    showVerdict(pick);
+  }
+
+  btnConv.addEventListener('click', function () { render('conv'); });
+  btnCorr.addEventListener('click', function () { render('corr'); });
+  document.getElementById('cardA').addEventListener('click', function () { pickCard('A'); });
+  document.getElementById('cardB').addEventListener('click', function () { pickCard('B'); });
+
+  render('conv');
+})();
+</script>
+</body>
+</html>
