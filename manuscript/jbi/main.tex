@@ -772,20 +772,19 @@ negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its code does n
 evaluation leaves its model well above its floor.
 \item The coding of the surveyed papers, which motivates the study, is a two-rater instrument (Cohen's
 $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a result.
-\item The label source, miRDB, is itself a prediction model, so a better architecture would not lift the
-information ceiling.
-\item\label{lim:labelnoise} Unlabeled pairs are not all true negatives: some are associations not yet
-recorded, and they concentrate on popular columns, which is where degree-matched negatives are drawn, so
-the corrected protocol is biased downward and part of what we attribute to negative sampling is label
-noise. On the canonical HMDD matrix, the one graph whose source release can be matched against a later
-one, the associations known today explain about a sixth of the drop from uniform to degree-matched
-negatives, and that share is a lower bound (\ref{app:sampler}); on our own graph, whose labels are miRDB
-predictions, it cannot be measured at all; SaeGraphDTI's Davis benchmark is the one case where the
-problem does not arise (\S\ref{sec:own_code}).
-\item We leave unexplained why the margin over the floor widens under the corrected protocol on the five
-external graphs but narrows on ours (\S\ref{sec:collapse_general}).
-\item On our graph the conventional arm moves more than the encoder's view, so its 0.359 is the cost of
-that whole protocol (\S\ref{sec:mechanism}); the external graphs are the controlled comparison.
+\item\label{lim:labelnoise} Unlabeled pairs are not all true negatives, and the associations not yet
+recorded concentrate on the popular columns where degree-matched negatives are drawn, so part of what we
+attribute to negative sampling is label noise. On the canonical HMDD matrix, the one that can be matched
+against a later release, they explain about a sixth of the uniform-to-matched drop, and that is a lower
+bound (\ref{app:sampler}); on our own graph, whose labels are themselves miRDB predictions, it cannot be
+measured; SaeGraphDTI's fully labelled Davis matrix is the only case free of it (\S\ref{sec:own_code}).
+\item Correcting the protocol leaves the trained model further above its floor than the conventional arm
+does on the five external graphs, but closer to it on ours, 3.6 points against 5.3 (E1,
+Table~\ref{tab:discrimination}). We have no explanation for the difference.
+\item On our graph the conventional arm does more than let the encoder see the test edges: it also trains
+on them and scores all of them, as published work does. Its 0.359 inflation (E7, \S\ref{sec:mechanism}) is
+therefore the cost of that whole protocol, not of the edge split alone; the external graphs, where only
+the encoder's view changes, are the controlled comparison.
 \end{enumerate}
 
 \section{Conclusion}
