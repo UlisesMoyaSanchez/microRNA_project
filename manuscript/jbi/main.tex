@@ -350,7 +350,7 @@ only later shown to distort ranking metrics \cite{krichene2020sampled}. The thir
 Table~\ref{tab:datasets} lists the eight graphs this paper uses: one built here, five association
 matrices recovered from the surveyed papers (the \emph{external graphs}), and two benchmarks from the
 Open Graph Benchmark (OGB)~\cite{hu2020ogb}, whose public leaderboards~\cite{ogb2026leaderboard} we
-compare against. Its last block summarises the data of E4's fourteen papers (\ref{app:nimgsa}).
+compare against. Its last block summarises the data of E4's fourteen papers, which Table~S3 gives per paper.
 
 \input{tables/table_datasets.tex}
 
@@ -494,7 +494,7 @@ heads, 512 hidden units) with an MLP that scores each pair; its epoch is chosen 
 on all six graphs (E1) and over the whole protocol grid on ours (E7). On our graph, every trained model
 also learns to classify cell types, a secondary objective whose results we do not report. E7 adds a
 homogeneous GCN, the transformer without co-expression edges, a graph-free MLP, and a random scorer that
-marks chance (\ref{app:grid}). The surveyed papers' own models are rerun separately, in E4
+marks chance (Table~S1). The surveyed papers' own models are rerun separately, in E4
 (\S\ref{sec:methods_own_code}).
 
 \subsection{Experimental design}
@@ -509,7 +509,7 @@ We rerun every surveyed paper whose released code can be run, changing only what
 papers are excluded: Orro~\cite{orro2026mirnadisease} and DGNMDA~\cite{lu2024dgnmda} release no code, the
 links of GONNMDA~\cite{zeng2025gonnmda} and GPS-DTI~\cite{xiong2025gpsdti} are empty or broken, and
 MEAHNE~\cite{huang2022meahne}, iNGNN-DTI~\cite{sun2024ingnndti} and ModulePred~\cite{jia2024modulepred} do
-not release inputs their code needs. The other fourteen go through three steps, the columns of
+not release inputs their code needs. The other fourteen go through three cumulative steps, the columns of
 Table~\ref{tab:own_code}:
 \begin{enumerate}
 \item \emph{As released:} the paper's own pipeline, with its data, split, negatives and epoch selection.
@@ -519,7 +519,9 @@ training set where the code chose it on the test set.
 replacing either end of the pair. This asks whether what the model learned goes beyond popularity, not what
 it could reach if trained on matched negatives.
 \end{enumerate}
-Each paper is run with three to five seeds, and each floor is computed on the same pairs as the model. Some
+Each paper is run with three to five seeds, and each floor is \texttt{protocheck}'s best model-free score
+on the same pairs as the model, the higher of the two orientations, which where a leak is present includes
+the encoder's input handed back. Some
 reruns are approximations (\S\ref{sec:limitations}, \ref{lim:approx}); the analysis repository records what was changed
 in each.
 
@@ -647,7 +649,7 @@ regimes; the edges-held-out row reports each model scored with the negative type
 (b)~Every trained model, and the two strongest heuristics, computed with uniform negatives and scored
 under both regimes; the heuristics see the training edges only. The trained rows are one run per model
 and the heuristics carry no seed, so the transformer's 0.812 here is the single-run counterpart of the
-0.8096 of panel~(a) (\ref{app:grid}).}
+0.8096 of panel~(a) (Table~S1).}
 \label{fig:protocol_grid}\label{fig:negative_sampler_collapse}
 \end{figure}
 
@@ -664,7 +666,7 @@ Left untrained, the same transformer and GCN also stay at chance over five initi
 %%   author). Abstract, highlights, contributions, discussion and conclusion rest on the MLP. We do
 %%   not know why our untrained models miss degree while the independent audit's bipartite GCN
 %%   picks it up (BITACORA 2026-11-02), so do not promote this to the abstract without that answer.
-(Table~\ref{tab:architecture_grid}), so on our graph the inflation comes with training under the
+(Table~S1), so on our graph the inflation comes with training under the
 protocol; this is architecture-specific, since an untrained GCN with a dot-product decoder over a
 bipartite association matrix can already rank by degree.
 
@@ -673,7 +675,7 @@ bipartite association matrix can already rank by degree.
 \label{sec:protocheck_validation}
 Run on published work rather than on controls, \texttt{protocheck} audits seven evaluations scenario by
 scenario, each scenario being what someone holding a given set of files could check
-(\ref{app:protocheck_cases}, Table~\ref{tab:protocheck_cases}). Where the encoder's own input is among
+(Table~S2). Where the encoder's own input is among
 those files, the edge check fails on six of the seven; the one that passes, NGCN~\cite{cao2024ngcn}, is
 also the only paper E4 records no flaw for, so the two routes agree. The negative check warns in every
 scenario: on the papers' evaluation negatives as released and, once those are corrected, on the uniform
@@ -741,7 +743,7 @@ first two on the user's own splits; it does not certify a result. A leak-free cl
 features as well as its edges: on NIMGSA~\cite{jin2022nimgsa} the tool passes every edge check once
 only the held-out rows are scored, yet rebuilding its similarity graph without those rows removes 6.5
 points of its margin (\S\ref{sec:own_code}), because that leak runs through a node feature, which the
-tool cannot see (\ref{app:protocheck_cases}, Table~\ref{tab:protocheck_cases}).
+tool cannot see (Table~S2).
 \FloatBarrier
 
 \subsection{Limitations}
@@ -809,27 +811,6 @@ conventions are corrected.
 
 \appendix
 \setcounter{table}{0}
-\section{AUROC of each architecture under the protocol grid}
-\label{app:grid}
-
-\input{tables/tableS1_architecture_grid.tex}
-\FloatBarrier
-
-\section{Data of the fourteen E4 papers}
-\label{app:nimgsa}
-\setcounter{table}{0}
-Table~\ref{tab:e4_datasets} gives the data each paper of E4 (\S\ref{sec:methods_own_code},
-Table~\ref{tab:own_code}) runs on, read from the files its repository releases. The correction sequence of
-each rerun, step by step, is in the analysis repository, as \texttt{analysis/E4\_STEP\_RESULTS.md}; the source and
-commit of each code, its licence, and what had to be bridged for it to run are in
-\texttt{analysis/E4\_RERUNS.md} (Data availability). Steps there are cumulative unless a table says
-otherwise; ``as released'' is the code's own split, negatives and epoch choice; degree-matched negatives use
-the exact sampler (\S\ref{sec:methods_negatives}); and the floor is \texttt{protocheck} 0.2.0's best
-model-free score on the same pairs, the higher of the two orientations, which under leakage includes the
-input handed back. None of these codes is redistributed: each runs from a separate clone at the commit
-given, and no released module was modified.
-
-\input{tables/tableS17_e4_datasets.tex}
 
 \section{Negatives: sampler implementation and label noise}
 \label{app:sampler}
@@ -858,17 +839,11 @@ explain about a sixth of it. This is a lower bound: v3.2 is itself incomplete, a
 records score above the held-out positives on average, so a larger share cannot be ruled out.
 \FloatBarrier
 
-\section{\texttt{protocheck} on seven published evaluations}
-\label{app:protocheck_cases}
-\setcounter{table}{0}
-Table~\ref{tab:protocheck_cases} gives seven published evaluations audited with \texttt{protocheck} 0.2.0,
-scenario by scenario; each scenario is what someone holding a given set of files could audit. The audit
-script for each, and the case-by-case account of what every number rests on and which choices behind it the
-tool cannot see, are in the analysis repository, as \texttt{analysis/PROTOCHECK\_AUDITS.md}; the tool's own
-inputs, verdicts and command-line behaviour are documented in the \texttt{protocheck} repository (Data
-availability).
-
-\input{tables/tableS3_protocheck_cases.tex}
+\section*{Supplementary material}
+Three tables are provided as supplementary material rather than in the article: Table~S1, the AUROC of each
+architecture under the protocol grid; Table~S2, \texttt{protocheck} 0.2.0 on seven published evaluations,
+scenario by scenario; and Table~S3, the data each of E4's fourteen papers runs on. All three are cited
+where the article uses them, and are generated by the analysis code (Data availability).
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal
@@ -922,7 +897,7 @@ no licence, is not redistributed; the rerun scripts fetch HGDTI's from its autho
 at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
 recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, the correction sequences of all fourteen
 reruns, step by step, as \texttt{analysis/E4\_STEP\_RESULTS.md}, and the case-by-case account behind
-Table~\ref{tab:protocheck_cases} as \texttt{analysis/PROTOCHECK\_AUDITS.md}.
+Table~S2 of the supplementary material as \texttt{analysis/PROTOCHECK\_AUDITS.md}.
 [STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
 analysis-code URL at the release tag that matches the submitted manuscript.]
 %% STAGE (2026-11-03): protocheck split into its own repository (MIT, v0.1.0, CI on Python
