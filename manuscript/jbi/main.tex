@@ -725,23 +725,22 @@ and it is not the exception (E4, \S\ref{sec:own_code}).
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
-Given how directly the inflation problem responds to a small set of checks, we propose three as a minimum
-reporting standard for evaluation methodology in this subfield: a leak-free edge split, matched negative
-sampling, and at least one model-free baseline with \emph{the margin over it stated}.
+Every inflated result we measured fails at least one of three checks: a leak-free edge split, matched
+negative sampling, and a model-free baseline \emph{whose margin is stated}.
 Table~\ref{tab:correct_protocol} gives each with the failure it prevents and the check that verifies it.
-Six of the surveyed papers report such a comparator and none reads its own margin, and OGB's leaderboards
-already list such heuristics while the gap persists (E5, \S\ref{sec:ogb}), so reporting a baseline does
-not by itself raise the bar. We release \texttt{protocheck}, a tool that verifies whether an evaluation
-meets the standard on the user's own splits; on audits whose true state is known by construction it flagged
-every seeded leak and negative mismatch without a false alarm (E8, \S\ref{sec:protocheck_validation}).
+The third is where this literature falls short, and not for want of tooling: six of the surveyed papers
+report such a comparator and none reads its own margin, and OGB's leaderboards list the heuristics
+beside the models while the gap persists (E5, \S\ref{sec:ogb}). Reporting a baseline is not the same as
+being held to it.
 
 \input{tables/table5_correct_protocol_checklist.tex}
 
-A leak-free claim needs the encoder's edges and its features, not only the split. On NIMGSA~\cite{jin2022nimgsa}
-the tool passes every edge check once only the held-out rows are scored, yet rebuilding its similarity
-graph without those rows removes 6.5 points of its margin (\S\ref{sec:own_code}): that leak runs through
-a node feature, which the tool cannot see (\ref{app:protocheck_cases},
-Table~\ref{tab:protocheck_cases}).
+A check is not a guarantee either. \texttt{protocheck} (\S\ref{sec:protocheck_validation}) verifies the
+first two on the user's own splits; it does not certify a result. A leak-free claim needs the encoder's
+features as well as its edges: on NIMGSA~\cite{jin2022nimgsa} the tool passes every edge check once
+only the held-out rows are scored, yet rebuilding its similarity graph without those rows removes 6.5
+points of its margin (\S\ref{sec:own_code}), because that leak runs through a node feature, which the
+tool cannot see (\ref{app:protocheck_cases}, Table~\ref{tab:protocheck_cases}).
 \FloatBarrier
 
 \subsection{Limitations}
