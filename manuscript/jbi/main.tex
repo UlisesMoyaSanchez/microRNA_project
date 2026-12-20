@@ -65,6 +65,7 @@
 \usepackage[htt]{hyphenat}
 \setlength{\emergencystretch}{3em}
 \usepackage{placeins}
+\usepackage{enumitem}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -519,7 +520,7 @@ replacing either end of the pair. This asks whether what the model learned goes 
 it could reach if trained on matched negatives.
 \end{enumerate}
 Each paper is run with three to five seeds, and each floor is computed on the same pairs as the model. Some
-reruns are approximations (\S\ref{sec:limitations}, iv); the analysis repository records what was changed
+reruns are approximations (\S\ref{sec:limitations}, \ref{lim:approx}); the analysis repository records what was changed
 in each.
 
 \paragraph{\texttt{protocheck} (E8)} The checker reads an experiment's saved pairs and negatives, not its
@@ -745,37 +746,43 @@ tool cannot see (\ref{app:protocheck_cases}, Table~\ref{tab:protocheck_cases}).
 
 \subsection{Limitations}
 \label{sec:limitations}
-(i) The cross-architecture grid is one run per model; the inflation is an order of magnitude above the seed
-spread, but a repeated grid would strengthen it. (ii) Our heuristics are local; global ones (Katz
-\cite{katz1953status}, rooted PageRank \cite{liben2007link}) may sit higher, so the 3.6-point margin is an
-upper bound on how far the model exceeds a floor. (iii) None of the four trained models encodes pairwise
-structure as SEAL \cite{zhang2018seal}, NBFNet \cite{zhu2021nbfnet} or BUDDY \cite{chamberlain2023buddy} do,
-so 3.6 points is not a ceiling for trained models, and whether a structure-aware architecture closes it is
-open. (iv) The six-graph experiment retrains our architecture on each paper's graph, not each paper's model
-(E4's fourteen papers are the exceptions, Section~\ref{sec:own_code}), and six of the seven audited protocols
-are reconstructed from the paper's matrix and stated negative ratio: it shows that the conventional protocol
-inflates a trained model on those graphs, not that those papers' figures are inflated by that amount. Seven of
-the fourteen reruns are approximations, or follow the released code where it departs from the text and so
-measure one of the two versions their paper offers; the analysis code gives every case (Data availability).
-And one audited scenario runs against our reading: scored against every remaining unlabeled pair, the
+\begin{enumerate}[label=(\roman*), ref=\roman*, leftmargin=*, itemsep=1pt, topsep=2pt]
+\item The cross-architecture grid is one run per model; the inflation is an order of magnitude above the
+seed spread, but a repeated grid would strengthen it.
+\item Our heuristics are local; global ones (Katz~\cite{katz1953status}, rooted
+PageRank~\cite{liben2007link}) may sit higher, so the 3.6-point margin is an upper bound on how far the
+model exceeds a floor.
+\item None of the four trained models encodes pairwise structure as SEAL~\cite{zhang2018seal},
+NBFNet~\cite{zhu2021nbfnet} or BUDDY~\cite{chamberlain2023buddy} do, so 3.6 points is not a ceiling for
+trained models, and whether a structure-aware architecture closes it is open.
+\item\label{lim:retrained} The six-graph experiment retrains our architecture on each paper's graph, not
+each paper's model, and six of the seven audited protocols are reconstructed from the paper's matrix and
+stated negative ratio. It shows that the conventional protocol inflates a trained model on those graphs,
+not that those papers' figures are inflated by that amount; E4's fourteen reruns are what address the
+papers themselves (\S\ref{sec:own_code}).
+\item\label{lim:approx} Seven of those fourteen reruns are approximations, or follow the released code
+where it departs from the text and so measure one of the two versions their paper offers; the analysis
+code gives every case (Data availability).
+\item One audited scenario runs against our reading: scored against every remaining unlabeled pair, the
 negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its code does not use, a leak-free
-evaluation leaves its model well above its floor. (v) The coding of the surveyed papers, which motivates
-the study, is a two-rater instrument (Cohen's $\kappa$ 0.44 and 0.49 before adjudication) and is not itself a
-result. (vi) The label source, miRDB, is itself a prediction model, so a better architecture would not lift
-the information ceiling. (vii) Unlabeled pairs are not all true negatives: some are associations not yet
-recorded, and they concentrate on popular columns, which is where degree-matched negatives are drawn, so the
-corrected protocol is biased downward and part of what we attribute to negative sampling is label noise. On
-the canonical HMDD matrix, the one graph whose source release can be matched against a later one, the
-associations known today explain about a sixth of the drop from uniform to degree-matched negatives, and
-that share is a lower bound (\ref{app:sampler}); on our own graph, whose labels are miRDB predictions, it
-cannot be measured at all; SaeGraphDTI's Davis benchmark is
-the one case where the problem does not arise (\S\ref{sec:own_code}). (viii) We leave unexplained why the
-margin over the floor widens under the corrected protocol on the five external graphs but narrows on ours
-(\S\ref{sec:collapse_general}). (ix) On our graph the two arms differ in more than the encoder's view:
-the conventional one also supervises on the scored edges and scores all of them, as published work does,
-so its 0.359 is the cost of that whole protocol and not of the edge split alone. The external graphs,
-where supervision and the scored pairs are held fixed, are the controlled comparison
-(\S\ref{sec:protocol}).
+evaluation leaves its model well above its floor.
+\item The coding of the surveyed papers, which motivates the study, is a two-rater instrument (Cohen's
+$\kappa$ 0.44 and 0.49 before adjudication) and is not itself a result.
+\item The label source, miRDB, is itself a prediction model, so a better architecture would not lift the
+information ceiling.
+\item\label{lim:labelnoise} Unlabeled pairs are not all true negatives: some are associations not yet
+recorded, and they concentrate on popular columns, which is where degree-matched negatives are drawn, so
+the corrected protocol is biased downward and part of what we attribute to negative sampling is label
+noise. On the canonical HMDD matrix, the one graph whose source release can be matched against a later
+one, the associations known today explain about a sixth of the drop from uniform to degree-matched
+negatives, and that share is a lower bound (\ref{app:sampler}); on our own graph, whose labels are miRDB
+predictions, it cannot be measured at all; SaeGraphDTI's Davis benchmark is the one case where the
+problem does not arise (\S\ref{sec:own_code}).
+\item We leave unexplained why the margin over the floor widens under the corrected protocol on the five
+external graphs but narrows on ours (\S\ref{sec:collapse_general}).
+\item On our graph the conventional arm moves more than the encoder's view, so its 0.359 is the cost of
+that whole protocol (\S\ref{sec:mechanism}); the external graphs are the controlled comparison.
+\end{enumerate}
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -846,7 +853,7 @@ raises the model-free floor by 0.016--0.046 AUROC; the test that measures this i
 analysis code (Data availability).
 
 How much of the uniform-to-matched drop is label noise rather than difficulty
-(Section~\ref{sec:limitations}, (vii)) is measurable on the canonical HMDD matrix alone, because the release
+(Section~\ref{sec:limitations}, \ref{lim:labelnoise}) is measurable on the canonical HMDD matrix alone, because the release
 its papers use (v2.0) has a later one (v3.2) that its names can be matched against. Over 21 seeds, on the 201
 of 380 diseases whose names match, v3.2 records 25\% of the degree-matched negatives as associations against
 10\% of the uniform ones. Dropping those negatives lowers the heuristics' held-out drop from uniform to
