@@ -18,6 +18,14 @@ Para regenerarlos: `./compile.sh` y `./compile_supplementary.sh` desde `manuscri
 No usen `latexmk`: no está instalado y el `.bst` de Elsevier necesita el ciclo completo de
 `pdflatex` + `bibtex` que hacen esos dos scripts.
 
+Esta versión está etiquetada como **`jbi-review-2026-12-19`**. Si quieren reconstruir exactamente el
+PDF que están leyendo, aunque la rama ya se haya movido:
+
+```
+git checkout jbi-review-2026-12-19
+cd manuscript/jbi && ./compile.sh && ./compile_supplementary.sh
+```
+
 El PDF lleva números de línea en el margen. **Citen el número de línea en cada comentario**; es la
 forma más rápida de que una observación aterrice donde va.
 
