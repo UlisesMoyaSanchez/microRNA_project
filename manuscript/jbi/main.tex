@@ -81,8 +81,8 @@
 
 \begin{frontmatter}
 
-\title{The Protocol, Not the Model: Evaluation Bias Inflates Link Prediction on
-Biomedical Interaction Graphs}
+\title{Compounded Evaluation Inflation in Link Prediction on Biomedical
+Interaction Graphs}
 %% STAGE: title. Two constraints, both decided explicitly -- do not drift either without
 %% revisiting them.
 %%   (1) No disease in the title (decision D1, 2026-07-17 -- see goal.md \S3.2 and
@@ -140,7 +140,7 @@ Biomedical Interaction Graphs}
 
 \textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. Together these quantify the inflation and explain where it comes from. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on five graphs from published papers, negative sampling accounted for 0.30--0.45. On those graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. These evaluations led us to build a new auditing tool, \texttt{protocheck}, which flagged every seeded leak and negative mismatch in our controls without a false alarm.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on five graphs from published papers, negative sampling accounted for 0.30--0.45. On those graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. \texttt{protocheck} flagged every seeded leak and negative mismatch in our controls without a false alarm, and on seven published evaluations its edge check failed on six wherever the encoder's input was available.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
