@@ -2,10 +2,14 @@
 
 A computational pipeline that integrates single-cell RNA-seq transcriptomics, bulk miRNA expression, and validated miRNA–target interaction databases into a heterogeneous graph, then trains a **Heterogeneous Graph Transformer (HGT)** to identify cell-type-specific miRNA regulatory circuits implicated in Multiple Sclerosis (MS).
 
-> **protocheck**, the evaluation checker that accompanies this project's paper (*The Protocol, Not
-> the Model*), lives in its own repository:
-> [github.com/UlisesMoyaSanchez/protocheck](https://github.com/UlisesMoyaSanchez/protocheck)
-> (MIT). The `protocheck/` folder here is a frozen copy of v0.1.0 used by the analysis scripts.
+> **protocheck**, the evaluation checker that accompanies this project's paper (*Compounded
+> Evaluation Inflation in Link Prediction on Biomedical Interaction Graphs*), lives in its own
+> repository: [github.com/UlisesMoyaSanchez/protocheck](https://github.com/UlisesMoyaSanchez/protocheck)
+> (MIT). The `protocheck/` folder here is a frozen copy of v0.2.0 used by the analysis scripts; do not
+> edit it in place, update it from a new tag.
+>
+> **Reproducing the paper's experiments:** [REPRODUCTION.md](REPRODUCTION.md) maps each of the eight
+> experiments E1-E8 to its entry point, configuration, seeds and result files.
 
 ---
 
