@@ -386,7 +386,12 @@ scored pairs are identical in both arms. We call this leak
 \emph{transductive edge leakage}: the encoder can observe the edge it is asked to predict
 (Figure~\ref{fig:edge_split}a). The \emph{corrected} protocol holds out 10\% of $E$ for validation and
 10\% for testing, at random, and removes them and their reverse relations from the message-passing graph.
-Within the training edges, 30\% are likewise withheld from the encoder and used only as supervision.
+Within the training edges, 30\% are likewise withheld and used only as supervision. On our graph
+these supervision edges are also kept out of the encoder's view; on the external graphs they re-enter
+it, so that supervision, the split and the scored pairs stay identical between the two arms and the
+only difference is whether the scored edges are visible. Held-out test edges enter the encoder in
+neither case, and giving the corrected arm those extra training edges can only narrow the gap we
+report.
 
 \begin{figure}[h!]
 \centering
@@ -442,7 +447,12 @@ uniform negative almost for free but only ties a degree-matched one.}
 \end{figure}
 
 \phantomsection\label{sec:methods_negatives}%
-\paragraph{Negative sampling} The conventional protocol pairs $u$ with a target drawn uniformly at random, keeping $u$ fixed.
+\paragraph{Negative sampling} The conventional protocol pairs $u$ with a target drawn uniformly at
+random. On the external graphs, and in \texttt{protocheck}, $u$ is kept fixed, so that the matched
+sampler differs from it in the target alone; on our graph the conventional arm instead draws both ends
+freely over unknown pairs, so source popularity can separate the classes there as well. That arm was
+not rerun with $u$ fixed, so E7's inflation on our graph may carry part of that difference; the
+external graphs, where $u$ stays fixed throughout, inflate by 0.26--0.38, a range that covers it.
 The corrected one draws a \emph{degree-matched} negative: targets fall in eight log-spaced bins $b(\cdot)$
 of training in-degree, and $(u,v)$ receives a non-target $v'$ of $u$ with $b(v')=b(v)$
 (Figure~\ref{fig:neg_sampling_mechanism}b). Evaluation negatives are enumerated, not sampled
@@ -595,9 +605,10 @@ the test positives, 4.7 to 9.3 where SaeGraphDTI's folds split the two direction
 where HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order of the pair's two
 nodes, which its sampler sets differently for positives and negatives.
 
-Third, once corrected five models clear their floor by 1.2 to 5.5 points and the rest sit at or under
-it; the widest, MGCNSS's 3.9, is measured on the negatives its own selector picks, and against uniform
-ones it falls 1.9 points under its floor. With degree-matched negatives twelve of the fourteen end
+Third, once corrected five of the fourteen papers clear their floor by 1.2 to 5.5 points and the rest
+sit at or under it; the widest is SaeGraphDTI's 5.5 on its IC benchmark. MGCNSS's 3.9, the widest among the
+miRNA--disease papers, is measured on the negatives its own selector picks, and against uniform ones it
+falls 1.9 points under its floor. With degree-matched negatives twelve of the fourteen end
 under or within a point of their floor, and NGCN~\cite{cao2024ngcn} and SaeGraphDTI clear it by 2.8 and
 3.0 points at most. SaeGraphDTI's Davis benchmark is the one place where a corrected model keeps a wide
 margin, 12.3 to 13.0 points, and it is not comparable with the rest: that matrix is fully labelled, so
@@ -637,9 +648,12 @@ changes the corrected protocol makes (\S\ref{sec:protocol}), are not redundant. 
 lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while together they lower it by
 0.359 (Figure~\ref{fig:protocol_grid}a): the pair is super-additive. How the total divides depends on
 which is applied first, the negatives costing 0.182 once the edges are held out, so we report the total
-rather than a decomposition. On this graph the edge-split axis moves the whole conventional arm at
-once, supervision and scored pairs included (\S\ref{sec:protocol}); E1's external graphs, where only
-the encoder's view changes, isolate that one factor and still inflate by 0.26--0.38.
+rather than a decomposition. The arithmetic is exact, but the grid is not a clean two-factor
+experiment: between its four cells the supervision, the scored pairs and the training negatives all
+move with the axes, so the super-additivity is a property of the two protocols as they are run, not an
+interaction between two causes measured in isolation. On this graph the edge-split axis moves the whole
+conventional arm at once, supervision and scored pairs included (\S\ref{sec:protocol}); E1's external
+graphs, where only the encoder's view changes, isolate that one factor and still inflate by 0.26--0.38.
 
 \begin{figure}[h!]
 \centering
@@ -680,8 +694,9 @@ scenario, each scenario being what someone holding a given set of files could ch
 those files, the edge check fails on six of the seven; the one that passes, NGCN~\cite{cao2024ngcn}, is
 also the only paper E4 records no flaw for, so the two routes agree. The negative check warns in every
 scenario: on the papers' evaluation negatives as released and, once those are corrected, on the uniform
-negatives their models are still trained with. Once negatives are degree-matched the margin is at or
-below zero in every case but NGCN's 1:10 arm.
+negatives their models are still trained with. Once negatives are degree-matched the per-fold margins
+are at or below zero in every case but NGCN's 1:10 arm, which clears its floor in all five folds, and
+NIMGSA's corrected row, which clears it in three of five by at most 1.2 points.
 
 On controls whose true state is known by construction, the tool flagged all 40 leaked and all 40
 mismatched cells of the 80 audits of D2--D6, with no false alarm in the 40 clean ones of either kind;
