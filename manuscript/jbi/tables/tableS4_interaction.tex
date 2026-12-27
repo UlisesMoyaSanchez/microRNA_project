@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\caption{The super-additivity contrast of \S4.6 of the article, per graph. For the four protocol
+cells $A$ (seen edges, uniform negatives), $B$ (seen, degree-matched), $C$ (held out, uniform) and
+$D$ (held out, degree-matched), $I = (A-D) - [(A-B)+(A-C)] = B+C-A-D$ is the amount by which the
+joint AUROC drop exceeds the sum of the two separate drops. It is computed per seed, over the same
+four seeds as Table~1 of the article, and then averaged. On our own graph the published grid trains
+cell $D$ on degree-matched negatives and the other three on uniform ones; the second row instead
+scores the uniform-trained model against degree-matched negatives on held-out edges, so that all
+four cells come from one training arm. On the five external graphs training follows the evaluation
+sampler in both rows of the grid. The last two columns repeat the contrast on a logit scale,
+$\log\frac{p}{1-p}$, which does not compress near 1: it keeps the same sign on D2--D5 and changes it
+on D1 and D6, the two graphs whose cell $A$ exceeds 0.98. The contrast is therefore reported on the
+AUROC scale, the one this literature reports, and is not read as an interaction on a latent
+discriminability scale. Computed by \texttt{analysis/interaction\_contrast.py}.}
+\label{tab:interaction}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}Lccccc@{}}
+\hline
+ & \multicolumn{3}{c}{AUROC scale} & \multicolumn{2}{c}{Logit scale} \\
+\cline{2-4}\cline{5-6}
+Graph & Mean $I$ & Range over seeds & Positive & Mean $I$ & Positive \\
+\hline
+D1, our graph (grid as published) & +0.120 & +0.113 to +0.127 & 4/4 & -0.88 & 0/4 \\
+\quad uniform-trained throughout & +0.212 & +0.184 to +0.234 & 4/4 & -0.50 & 0/4 \\
+D2, canonical HMDD (generated split) & +0.081 & +0.073 to +0.100 & 4/4 & +0.27 & 4/4 \\
+D3, CKSNP-GNN & +0.072 & +0.067 to +0.077 & 4/4 & +0.26 & 4/4 \\
+D4, DiGAMN & +0.067 & +0.063 to +0.073 & 4/4 & +0.19 & 4/4 \\
+D5, CoupleMDA & +0.085 & +0.080 to +0.092 & 4/4 & +0.25 & 4/4 \\
+D6, MEAHNE & +0.091 & +0.079 to +0.105 & 4/4 & -0.17 & 0/4 \\
+\hline
+\end{tabularx}
+\end{table}

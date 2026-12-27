@@ -138,9 +138,9 @@ Interaction Graphs}
 \begin{abstract}
 \textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, what causes it, and whether a reporting standard and \texttt{protocheck} detect it.
 
-\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. Together these quantify the inflation and explain where it comes from. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
+\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on five graphs from published papers, negative sampling accounted for 0.30--0.45. On those graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The two failures are not independent: on our graph they compound super-additively, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. \texttt{protocheck} flagged every seeded leak and negative mismatch in our controls without a false alarm, and on seven published evaluations its edge check failed on six wherever the encoder's input was available.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on five published graphs, negative sampling accounted for 0.30--0.45. On those graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The two failures are not independent: the joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. \texttt{protocheck} flagged every seeded leak and mismatch in our controls with no false alarm, and its edge check failed on six of seven published evaluations wherever the encoder's input was available.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -161,11 +161,16 @@ Interaction Graphs}
 \begin{highlights}
 \item Correcting the protocol drops AUROC from 0.88--0.99 to 0.61--0.63 on six graphs.
 \item Negative sampling, not leakage, carries most of that loss on five of them.
-\item Rerun on their own code, 14 papers beat the floor on unknown pairs by $\leq$3.0 pts.
+\item On matched unknown pairs, 14 papers' models score at most 3.0 pts above the floor.
 \item The two failures compound; empty candidate columns lift the floor from 0.86 to 0.98.
 \item Standard: leak-free split, matched negatives, baseline with margin; tool: \texttt{protocheck}.
 \end{highlights}
 %% STAGE: verify highlight count/character limit against JBI's live guide before submission.
+%% 2026-12-27: bullet 3 rewritten (82 chars). It read "14 papers beat the floor ... by <=3.0 pts",
+%% which asserts that all fourteen BEAT their floor; Table 1 shows nine at or under it. The bound
+%% is an upper bound on the margin, not a claim that the margin is positive, so the bullet now
+%% states the position ("at most 3.0 pts above") and keeps the restriction to matched unknown
+%% pairs, which is what excludes SaeGraphDTI's fully labelled Davis matrix.
 %% 2026-09-07: former highlights 1 and 2 merged. The second ("on our own graph the same
 %% two fixes drop a reported 0.9867 to 0.6276") stated no fact the first did not already
 %% cover: 0.9867 falls inside the 0.88--0.99 band and 0.6276 inside the 0.618--0.641
@@ -292,7 +297,7 @@ This paper makes six contributions.
 0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.612--0.633
 (\S\ref{sec:collapse_general}).
 \item It explains where the inflation comes from. It separates the two failure modes, whose
-relative weight depends on the graph, and shows that on our graph they are not independent but
+relative weight depends on the graph, and shows that on all six they are not independent but
 super-additive, an interaction we call \emph{compounded evaluation inflation}: auditing for one
 failure and not the other can still leave a headline inflated. It also shows that candidate columns (the diseases or genes a row
 can be paired with) that can never be positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
@@ -469,7 +474,10 @@ generate the split, the floor averages four splits.
 \paragraph{Protocol grid} Crossing the two choices gives a $2\times2$ \emph{protocol grid}, which attributes
 the inflation to each failure separately. Data, labels, model and metric are the same in every cell, and
 each cell has its own model-free floor (\S\ref{sec:baselines}). We report AUROC averaged over four seeds
-where feasible; the model grid is a single run per model (\S\ref{sec:mechanism}).
+where feasible; the model grid is a single run per model (\S\ref{sec:mechanism}). Dispersions are
+standard deviations over seeds, with the divisor $n$ in the six-graph grid and the padding sweep
+(E1, E2, E6) and $n-1$ in the multi-seed runs on our own graph (E7); at four or five seeds the two
+differ by a factor of at most 1.15.
 
 %% RESOLVED (2026-10-12): the minimum-reporting checklist (tab:correct_protocol) lives in the Discussion,
 %% in the subsection on the standard and protocheck (sec:standard), with the validation paragraph.
@@ -494,7 +502,12 @@ Here, over those visible edges, $d(\cdot)$ is the degree of a node and $N(u)$ th
 other source nodes, $w$ over the targets that $u$ and $u'$ share, and $A_{u'v}$ is 1 if $u'$ is linked to
 $v$ and 0 otherwise.
 
-The \emph{floor} is the best of the four on the same pairs and negatives as the model it bounds. The
+The \emph{floor} is the best of the four on the same pairs and negatives as the model it bounds: the
+highest score an untrained heuristic reaches under a stated protocol, maximised over the four scores
+and, where a pair's two ends can be exchanged, over both orientations. It is an empirical reference,
+not a theoretical lower bound on what a model must reach. The maximum is taken on the pairs being
+scored rather than selected on a separate split, which favours the comparator, and a global heuristic
+may sit higher still (\S\ref{sec:limitations}). The
 heuristics serve as that floor (E1, E3--E5, E7) and, in place of a trained model, show what the protocol or
 the graph does to a score without any learning (E2, E6). On OGB, whose graphs are homogeneous, we use
 one-hop forms of the same scores plus Resource Allocation~\cite{zhou2009local}, with OGB's official
@@ -532,8 +545,9 @@ it could reach if trained on matched negatives.
 \end{enumerate}
 Each paper is run with three to five seeds, and each floor is \texttt{protocheck}'s best model-free score
 on the same pairs as the model, the higher of the two orientations, which where a leak is present includes
-the encoder's input handed back. Some
-reruns are approximations (\S\ref{sec:limitations}, \ref{lim:approx}); the analysis repository records what was changed
+the encoder's input handed back. Table~S5 gives each rerun's repository and commit, its licence, how many runs it was given and how
+faithful it is to the release; some
+reruns are approximations (\S\ref{sec:limitations}, \ref{lim:approx}), and the analysis repository records what was changed
 in each.
 
 \paragraph{\texttt{protocheck} (E8)} The checker reads an experiment's saved pairs and negatives, not its
@@ -634,7 +648,7 @@ reaches 0.979, the 0.9848 that MEAHNE's~\cite{huang2022meahne} own graph (D6) gi
 negatives. Columns that can never hold a positive are therefore enough, on their own, to put the floor
 as high as the highest we measure.
 
-Nothing else separates the graphs. Sparsity does not: thinning the positives of each graph lowers the
+No descriptor we examined separates the six graphs significantly. Sparsity does not: thinning the positives of each graph lowers the
 floor on all five instead of raising it (Spearman $\rho = +0.60$ to $+1.00$ against density). Nor does
 any descriptive statistic separate the six significantly (empty-column fraction $\rho = +0.70$,
 $p = 0.12$; column-degree Gini $\rho = +0.77$, $p = 0.07$), and our own graph is a counterexample, with
@@ -651,7 +665,21 @@ which is applied first, the negatives costing 0.182 once the edges are held out,
 rather than a decomposition. The arithmetic is exact, but the grid is not a clean two-factor
 experiment: between its four cells the supervision, the scored pairs and the training negatives all
 move with the axes, so the super-additivity is a property of the two protocols as they are run, not an
-interaction between two causes measured in isolation. On this graph the edge-split axis moves the whole
+interaction between two causes measured in isolation.
+
+Writing $A$ for the conventional cell, $B$ for matched negatives alone, $C$ for held-out edges alone
+and $D$ for both, the excess of the joint drop over the sum of the separate ones is
+$I = (A-D) - [(A-B)+(A-C)] = B+C-A-D$. It is $+0.120$ AUROC over the four seeds, positive in each
+(0.113 to 0.127). In the grid as published, cell $D$ is trained on matched negatives and the other
+three on uniform ones; scoring the uniform-trained model against matched negatives on held-out edges
+instead, so that one training arm fills all four cells, puts the excess at $+0.212$ (0.184 to 0.234).
+The contrast is also positive on each of the five external graphs, from $+0.067$ to $+0.091$ and in
+all twenty of their seed-level comparisons, where training follows the evaluation sampler in both
+rows of the grid (Table~S4). With four seeds per graph we read the spread as computational
+variability rather than as a test. The excess is a statement about the AUROC scale, which compresses
+near 1: recomputed on a logit scale it keeps its sign on D2--D5 and reverses on D1 and D6, the two
+graphs whose conventional cell exceeds 0.98. We report it on the AUROC scale, the one this literature
+reports, and do not read it as an interaction on a latent discriminability scale. On this graph the edge-split axis moves the whole
 conventional arm at once, supervision and scored pairs included (\S\ref{sec:protocol}); E1's external
 graphs, where only the encoder's view changes, isolate that one factor and still inflate by 0.26--0.38.
 
@@ -721,8 +749,8 @@ An exam makes the pair concrete. Transductive leakage leaves the answer key on t
 negatives make the wrong options absurd. The model-free floor is the score of a candidate who has
 studied nothing and uses both. Marking the paper again with the key taken away, but the options left
 absurd, still returns a high score: that is why auditing for one failure and not the other can leave an
-inflated headline standing. We have not found this interaction named in the literature, which studies
-either leakage or popularity-biased negatives in isolation (Section~\ref{sec:related}): they compound,
+inflated headline standing. We have not found this interaction named in the literature, where the two are
+usually studied in isolation (Section~\ref{sec:related}): they compound,
 the \emph{compounded evaluation inflation} of \S\ref{sec:intro}, and how the total divides depends on
 the graph.
 
@@ -808,8 +836,8 @@ the encoder's view changes, are the controlled comparison.
 This work shows that on biomedical interaction graphs a reported AUROC is set more by the evaluation
 protocol than by the model or the dataset. Two conventions produce it: the encoder sees the edges it is
 scored on, and the evaluation negatives are drawn uniformly over unknown pairs, so node popularity alone
-separates the classes. The two are not independent: on our graph they compound, so auditing for one and
-not the other can still leave a headline inflated.
+separates the classes. The two are not independent: they compound, by 0.120 AUROC on our graph and 0.067--0.091 on the five
+external ones, so auditing for one and not the other can still leave a headline inflated.
 
 Correcting both drops a trained link predictor from 0.879--0.992 to 0.612--0.633 on six graphs, five of
 them other groups' published matrices (E1); most of that loss needs no trained model at all (E2), and
@@ -857,9 +885,11 @@ records score above the held-out positives on average, so a larger share cannot 
 \FloatBarrier
 
 \section*{Supplementary material}
-Three tables are provided as supplementary material rather than in the article: Table~S1, the AUROC of each
+Five tables are provided as supplementary material rather than in the article: Table~S1, the AUROC of each
 architecture under the protocol grid; Table~S2, \texttt{protocheck} 0.2.0 on seven published evaluations,
-scenario by scenario; and Table~S3, the data each of E4's fourteen papers runs on. All three are cited
+scenario by scenario; Table~S3, the data each of E4's fourteen papers runs on; Table~S4, the
+super-additivity contrast per graph and seed on both the AUROC and the logit scale; and Table~S5, the
+provenance and fidelity of each of the fourteen reruns. All three are cited
 where the article uses them, and are generated by the analysis code (Data availability).
 
 \section*{Declaration of competing interest}

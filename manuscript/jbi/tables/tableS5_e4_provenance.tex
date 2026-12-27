@@ -1,0 +1,42 @@
+\captionof{table}{Provenance of the fourteen E4 reruns: where each code came from, under what licence, how many
+runs it was given, and how faithful the rerun is to the release. No third-party code is redistributed:
+each rerun imports the released modules from a separate clone at the commit given, and no released module
+was modified, so where a repository did not import as published the missing piece is supplied in memory by
+the rerun script. ``Repository'' names a GitHub owner and project unless stated otherwise. The rerun
+script of each paper, the full account of what had to be bridged, and the step-by-step result of each
+correction are in the analysis repository, as \texttt{analysis/E4\_RERUNS.md} and
+\texttt{analysis/E4\_STEP\_RESULTS.md} (Data availability); the flaw each rerun exposes is Table~1 of the
+article, and the floors are \texttt{protocheck}'s on the same pairs.}
+
+\noindent
+\scriptsize
+\begin{xltabular}{\textwidth}{@{}l>{\hsize=0.95\hsize}L l>{\hsize=0.80\hsize}L>{\hsize=1.25\hsize}L@{}}
+\hline
+Paper & Repository, commit & Licence & Runs & Fidelity of the rerun \\
+\hline
+\endfirsthead
+\multicolumn{5}{@{}l}{\emph{Table~S5, continued}} \\
+\hline
+Paper & Repository, commit & Licence & Runs & Fidelity of the rerun \\
+\hline
+\endhead
+\multicolumn{5}{l}{\emph{miRNA--disease}} \\
+NIMGSA~\cite{jin2022nimgsa} & \texttt{zhanglabNKU/}\allowbreak\texttt{NIMGSA}, \texttt{5bf10a9} & none & 5 seeds $\times$ 5 folds, 300 epochs & Its cross-validation script reproduced in the same random-number order; model code unmodified \\
+HybridGNN~\cite{ahmad2026hybridgnn} & \texttt{mbasharatahmad/}\allowbreak\texttt{HybridGNN-}\allowbreak\texttt{miRNA-disease}, \texttt{f441278} & none & 5 seeds $\times$ 5 folds, 200 epochs & Unmodified; no tuned-parameter file is released and its tuning routine scores the test split, so the paper's own hyper-parameters were used \\
+CoupleMDA~\cite{li2025couplemda} & \texttt{lizhj39/}\allowbreak\texttt{CoupleMDA}, \texttt{c9128cb} & none & 100 epochs, validation early stopping (patience 30) & Does not import as published: two model modules and a notification helper supplied in memory \\
+DiGAMN~\cite{liu2024digamn} & \texttt{yinboliu-git/}\allowbreak\texttt{GAMN}, \texttt{6695f4e} & none & 3 seeds $\times$ 5 folds & Unmodified but for one misspelled module name supplied in memory \\
+HLGNN-MDA~\cite{yu2022hlgnnmda} & \texttt{LiangYu-Xidian/}\allowbreak\texttt{HLGNN-MDA}, \texttt{e3ac824} & none & its released setting & Three compatibility shims only (an unused embedding library, a renamed NetworkX function, a removed PyTorch attribute) \\
+CKSNP-GNN~\cite{li2022cksnpgnn} & archive linked from the article & none & 3 seeds $\times$ 5 folds, 100 epochs & Unmodified, under Python 3.7, MXNet 1.6 and DGL 0.4.3 \\
+MGCNSS~\cite{tian2024mgcnss} & \texttt{15136943622/}\allowbreak\texttt{MGCNSS}, \texttt{f8a87e6} & none & 3 seeds $\times$ its 5 released folds, 2{,}000 epochs & \texttt{src/Utils.py} ships only as Python 3.6 bytecode; the one function the rerun needs was read from it and supplied by the rerun script \\
+\multicolumn{5}{l}{\emph{Other RNA--disease}} \\
+HMCDA~\cite{liang2023hmcda} & \texttt{shiyangl/}\allowbreak\texttt{HMCDA}, \texttt{4d9e8bb} & none & validation early stopping (patience 5) & Its preprocessing notebook ported; only one of its five split rotations is released \\
+HiGLDP~\cite{wang2026higldp} & \texttt{St0neWang/}\allowbreak\texttt{HiGLDP}, \texttt{9808ba8} & none & its released setting & Its four MATLAB preprocessing scripts ported to Python line by line; model and training loop unmodified. \textbf{The port does not reproduce the shipped features exactly} (3.4 points under them on the full matrix, its autoencoder being unseeded), so its leak is measured from the second step, not the first \\
+\multicolumn{5}{l}{\emph{Drug--target and plant miRNA--target}} \\
+SaeGraphDTI~\cite{zhang2025saegraphdti} & \texttt{SaltySugar-404/}\allowbreak\texttt{SaeGraphDTI}, \texttt{7c46710} & none & 3 seeds $\times$ 5 folds & Unmodified, shipped configuration, last epoch as released \\
+DTI-MHAPR~\cite{yang2025dtimhapr} & \texttt{Yang06092/}\allowbreak\texttt{MHAPR-DTI}, \texttt{e595e9b} & MIT & 3 seeds $\times$ 5 folds, 500 epochs & Unmodified; its released \texttt{main.py} sets two epochs where its text says 500, and the rerun follows the text \\
+HGDTI~\cite{yu2022hgdti} & public folder linked from the paper & none & 3 seeds $\times$ 10 folds, 1{,}000 epochs & Its model module ships only as a compiled extension and bytecode. \textbf{The bytecode was decompiled into the module the rerun imports; the compiled binary was never run.} Folds rebuilt in the same random-number order at its released 10:1 ratio \\
+NGCN~\cite{cao2024ngcn} & \texttt{Junyue28/}\allowbreak\texttt{NGCN}, \texttt{7924dbf} & none & 3{,}000 epochs & Unmodified: its split function, model class and loss imported as released \\
+kmerPMTF~\cite{zhang2024kmerpmtf} & \texttt{Weihankk/}\allowbreak\texttt{kmerPMTF}, \texttt{c4f9a3e}; data on figshare (24916023, CC BY 4.0) & none & 3 seeds $\times$ 5 folds per species, 3{,}000 epochs & Its $k$-mer counting reimplemented vectorised, which its own training script reproduces to within 0.009 AUROC per fold; model and training unmodified \\
+\hline
+\end{xltabular}
+
