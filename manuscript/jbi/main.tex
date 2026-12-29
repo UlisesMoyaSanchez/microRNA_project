@@ -458,6 +458,11 @@ sampler differs from it in the target alone; on our graph the conventional arm i
 freely over unknown pairs, so source popularity can separate the classes there as well. That arm was
 not rerun with $u$ fixed, so E7's inflation on our graph may carry part of that difference; the
 external graphs, where $u$ stays fixed throughout, inflate by 0.26--0.38, a range that covers it.
+The two samplers answer different questions. Degree-matched negatives ask whether a score discriminates
+beyond the popularity of the pair's endpoints; uniform ones suit a task that really does draw its
+candidates uniformly from the same unknown pairs, such as an unranked screen of a whole matrix. What
+uniform negatives cannot support is the comparison this literature draws with them, between a trained
+model and a baseline that popularity alone already satisfies (\S\ref{sec:standard}).
 The corrected one draws a \emph{degree-matched} negative: targets fall in eight log-spaced bins $b(\cdot)$
 of training in-degree, and $(u,v)$ receives a non-target $v'$ of $u$ with $b(v')=b(v)$
 (Figure~\ref{fig:neg_sampling_mechanism}b). Evaluation negatives are enumerated, not sampled
@@ -652,7 +657,9 @@ No descriptor we examined separates the six graphs significantly. Sparsity does 
 floor on all five instead of raising it (Spearman $\rho = +0.60$ to $+1.00$ against density). Nor does
 any descriptive statistic separate the six significantly (empty-column fraction $\rho = +0.70$,
 $p = 0.12$; column-degree Gini $\rho = +0.77$, $p = 0.07$), and our own graph is a counterexample, with
-47.5\% empty columns and a floor indistinguishable from the graphs with none.
+47.5\% empty columns and a floor indistinguishable from the graphs with none. These correlations over six
+graphs are exploratory: they carry no multiplicity adjustment and too little power to rule an association
+out, so they are reported to show what the empty-column result is not confounded with, not as tests.
 
 
 \subsection{Attributing the inflation on our graph (E7)}
@@ -814,8 +821,13 @@ code gives every case (Data availability).
 \item One audited scenario runs against our reading: scored against every remaining unlabeled pair, the
 negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its code does not use, a leak-free
 evaluation leaves its model well above its floor.
-\item The two-rater reading of the surveyed papers, which motivates the study, is an instrument (Cohen's
-$\kappa$ 0.44 and 0.49 before adjudication), not itself a result.
+\item The two-rater reading of the surveyed papers, which motivates the study, is an instrument, not
+itself a result. Before adjudication the raters agreed on 71.4\% and 76.2\% of the 21 papers on the two
+dimensions the survey rests on, the edge split and the negative sampler (Cohen's $\kappa$ 0.44 and 0.49),
+and on 85.7\% and 95.2\% on cross-validation over edges and on whether a model-free baseline is reported,
+where $\kappa$ is $-0.05$ and 0.00: almost every paper falls in one category there, and the statistic
+degenerates at that prevalence (prevalence-adjusted $\kappa$ 0.79 and 0.91). Every disagreement was
+adjudicated against the paper's own text (Data availability).
 \item\label{lim:labelnoise} Unlabeled pairs are not all true negatives, and the associations not yet
 recorded concentrate on the popular columns where degree-matched negatives are drawn, so part of what we
 attribute to negative sampling is label noise. On the canonical HMDD matrix, the one that can be matched
@@ -939,7 +951,8 @@ and the exact build scripts are documented so every graph is reconstructible, ra
 distributing large binaries in the repository. An independent rebuild of our graph gave
 44,158 rather than 44,186 target edges, because gene identifiers are mapped through a live service
 (mygene.info); the model-free floors moved by at most 0.005. The two-rater reading of the 21 surveyed papers, with the passage each
-cell rests on, is there, as \texttt{results/literature\_survey\_final.tsv}, and the counts of what the texts say as a table in \texttt{results/LITERATURE\_SURVEY.md}. The surveyed papers' code, most of which has
+cell rests on, is there, as \texttt{results/literature\_survey\_final.tsv}, the rule and evidence behind every adjudicated
+disagreement as \texttt{results/literature\_survey\_adjudication.tsv}, and the counts of what the texts say as a table in \texttt{results/LITERATURE\_SURVEY.md}. The surveyed papers' code, most of which has
 no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
 at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
 recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, the correction sequences of all fourteen
