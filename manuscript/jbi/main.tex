@@ -140,7 +140,13 @@ Interaction Graphs}
 
 \textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
 
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs: 0.879--0.992 fell to 0.612--0.633. Of the heuristics' 0.34--0.46 AUROC loss on five published graphs, negative sampling accounted for 0.30--0.45. On those graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. The joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}. Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs, and thirteen of the fourteen codebases held a flaw their text omits. \texttt{protocheck} flagged every seeded leak and mismatch in our controls with no false alarm, and its edge check failed on six of seven published evaluations wherever the encoder's input was available.
+\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs. 
+Run in place of the trained model, untrained heuristics lost 0.34--0.46 AUROC on five published graphs, of which uniform negatives accounted for 0.30--0.45. 
+On those graphs the model-free floor sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. 
+The joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}. 
+Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs, and thirteen of the fourteen codebases 
+held a flaw their text omits. \texttt{protocheck} flagged every seeded leak and mismatch in our controls with no false alarm, and its edge check failed on six of seven 
+published evaluations wherever the encoder's input was available.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
 \end{abstract}
@@ -688,7 +694,10 @@ near 1: recomputed on a logit scale it keeps its sign on D2--D5 and reverses on 
 graphs whose conventional cell exceeds 0.98. We report it on the AUROC scale, the one this literature
 reports, and do not read it as an interaction on a latent discriminability scale. On this graph the edge-split axis moves the whole
 conventional arm at once, supervision and scored pairs included (\S\ref{sec:protocol}); E1's external
-graphs, where only the encoder's view changes, isolate that one factor and still inflate by 0.26--0.38.
+graphs, where only the encoder's view changes, isolate that one factor: holding edges out costs 0.007 to
+0.024 there on its own, so the total inflation of 0.26--0.38 is almost all the negative sampler. The edge
+split's own cost rises to 0.087--0.105 once the negatives are matched, the same excess read from the other
+axis.
 
 \begin{figure}[h!]
 \centering
