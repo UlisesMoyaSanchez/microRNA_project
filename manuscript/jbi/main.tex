@@ -148,8 +148,7 @@ and present \texttt{protocheck}, a tool that runs those checks automatically.
 On the five published graphs the model-free floor sat 1.6 AUROC points below the papers' best reported score on average, and above it on one; 
 empty candidate columns alone raised it from 0.86 to 0.98. 
 The joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}. 
-Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs, and thirteen of the fourteen codebases 
-held a flaw their text omits. \texttt{protocheck} flagged every seeded leak and mismatch in our controls with no false alarm, and its edge check failed on six of seven 
+Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs. \texttt{protocheck} flagged every seeded leak and mismatch in our controls with no false alarm, and its edge check flagged six of seven 
 published evaluations wherever the encoder's input was available.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
