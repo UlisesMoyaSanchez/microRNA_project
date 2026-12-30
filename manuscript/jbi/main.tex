@@ -148,7 +148,7 @@ and present \texttt{protocheck}, a tool that runs those checks automatically.
 On the five published graphs the model-free floor sat 1.6 AUROC points below the papers' best reported score on average, and above it on one; 
 empty candidate columns alone raised it from 0.86 to 0.98. 
 The joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}. 
-Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs. \texttt{protocheck} flagged every seeded leak and mismatch in our controls with no false alarm, and its edge check flagged six of seven 
+Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs. \texttt{protocheck} flagged every seeded leak and mismatch in our controls, and its edge check flagged six of seven 
 published evaluations wherever the encoder's input was available.
 
 \textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
@@ -278,27 +278,24 @@ li2025couplemda,zeng2025gonnmda,liu2024digamn,lu2024dgnmda,yu2022hlgnnmda,
 huang2022meahne,li2022cksnpgnn,liang2023hmcda,wang2026higldp,xiong2025gpsdti,
 zhang2025saegraphdti,yang2025dtimhapr,sun2024ingnndti,jia2024modulepred}; however, the broader
 link-prediction literature has shown that common evaluation protocols inflate GNN link-prediction
-scores \cite{zhu2023pitfalls,li2023evaluating}. We read the methods section of each of 21 such papers, which we call the
-\emph{surveyed papers}, and find three gaps (Data availability). Two of them inflate the score: popularity-biased negative sampling
-and transductive edge leakage, neither of them novel (\S\ref{sec:related}). The third inflates nothing;
-it is what leaves the other two unseen. Most of them report no \emph{model-free baseline}, a comparator with no trained
-parameters, such as node degree, whose score is the \emph{floor} a trained model must clear, the model's
-score minus that floor being its \emph{margin} (\S\ref{sec:baselines}). The checks exist; most of these
-papers do not apply them.
+scores \cite{zhu2023pitfalls,li2023evaluating}. Two common causes of AUROC inflation are popularity-biased negative sampling
+and transductive edge leakage. We read 21 such papers, which we call the \emph{surveyed papers}, and most of them
+report no \emph{model-free baseline}, a comparator with no trained parameters, such as node degree.
 
 
 
-This paper asks whether these high numbers are inflated by the evaluation protocol rather than
-reflecting any one model or dataset, and whether the joint AUROC drop exceeds the sum of the separate drops.
-Eight experiments measure what these two failures cost, and how far the reported margins survive
+This paper investigates where AUROC inflation comes from and how it arises. To this end, we conduct
+eight experiments to measure what these failures cost and how much of the reported performance survives
 (Table~\ref{tab:experiments}): one architecture retrained under both protocols on six graphs, our own and
 five taken from the surveyed papers (\textbf{E1}), with the two failure modes separated on each by
-model-free heuristics (\textbf{E2}); seven surveyed papers read against a model-free floor on their own
+model-free heuristics (\textbf{E2}); seven surveyed papers read against a model-free baseline on their own
 data (\textbf{E3}); fourteen surveyed papers rerun from their own released code, as released and then
-corrected (\textbf{E4}); two public benchmarks read against that same floor (\textbf{E5}); and an analysis of why the
-floor is high on some graphs (\textbf{E6}). Our graph is one of the six, and because we built it, it is also where
+corrected (\textbf{E4}); two public benchmarks read against that same baseline (\textbf{E5}); and an analysis of why the
+baseline is high on some graphs (\textbf{E6}). Our graph is one of the six, and because we built it, it is also where
 the mechanism is dissected in full (\textbf{E7}); and \texttt{protocheck} is validated on audits whose
-ground truth is known by construction (\textbf{E8}). 
+ground truth is known by construction (\textbf{E8}). The main finding is that inflation
+follows the evaluation protocol rather than any particular model or dataset, and that the joint
+AUROC drop exceeds the sum of the separate drops.
 
 This paper makes six contributions.
 \begin{enumerate}
@@ -309,15 +306,15 @@ This paper makes six contributions.
 relative weight depends on the graph, and shows that on all six the joint drop is
 super-additive on the AUROC scale, an interaction we call \emph{compounded evaluation inflation}: auditing for one
 failure and not the other can still leave a headline inflated. It also shows that candidate columns (the diseases or genes a row
-can be paired with) that can never be positive raise the model-free floor on their own (\S\ref{sec:collapse_general},
+can be paired with) that can never be positive raise the model-free baseline on their own (\S\ref{sec:collapse_general},
 \S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
-\item It measures the model-free floor on other papers' own data, for seven surveyed papers and
+\item It measures the model-free baseline on other papers' own data, for seven surveyed papers and
 two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
 \item It reruns fourteen surveyed papers' own models from their released code, first as released
 and then with the protocol corrected step by step. Thirteen of the fourteen codebases hold a flaw their text does
 not describe, such as test edges left in the graph or an epoch chosen on the test set; once it is
 removed and negatives are matched, only one
-clears its floor by more than 3.0 points, and only on a fully labelled benchmark whose matched
+clears its baseline by more than 3.0 points, and only on a fully labelled benchmark whose matched
 negatives are measured non-binding pairs rather than unknown ones (\S\ref{sec:own_code}).
 \item On our own graph, it shows the effect follows the
 protocol and not the model. It recurs across four trained models, a graph-free MLP
@@ -329,10 +326,6 @@ runs these checks on a user's own train and held-out pairs before a number is re
 construction it flagged every seeded leak and negative mismatch, with no false alarm
 (\S\ref{sec:standard}).
 \end{enumerate}
-
-Sections~\ref{sec:related} and~\ref{sec:methods} give the background and the experimental design,
-Section~\ref{sec:results} reports E1--E8, and Section~\ref{sec:discussion} discusses the reporting
-standard and limitations.
 
 \input{tables/table_significance.tex}
 \FloatBarrier
@@ -518,7 +511,8 @@ $v$ and 0 otherwise.
 
 The \emph{floor} is the best of the four on the same pairs and negatives as the model under evaluation: the
 highest score an untrained heuristic reaches under a stated protocol, maximised over the four scores
-and, where a pair's two ends can be exchanged, over both orientations. It is an empirical reference,
+and, where a pair's two ends can be exchanged, over both orientations. A model's \emph{margin} is its score
+minus that floor. The floor is an empirical reference,
 not a theoretical lower bound on what a model must reach. The maximum is taken on the pairs being
 scored rather than selected on a separate split, which favours the comparator, and a global heuristic
 may sit higher still (\S\ref{sec:limitations}). The
@@ -574,10 +568,6 @@ whose true state is known by construction.
 
 \section{Results}
 \label{sec:results}
-Each subsection below reports one experiment, in the order of
-Table~\ref{tab:experiments}, which summarises the main result of each
-alongside the design.
-
 \subsection{Inflation across six graphs (E1, E2)}
 \label{sec:collapse_general}
 We retrain our architecture from scratch under both protocols on six graphs
@@ -721,7 +711,8 @@ and the heuristics carry no seed, so the transformer's 0.812 here is the single-
 
 A model trained with uniform negatives and scored against degree-matched ones falls to AUROC
 $0.5352 \pm 0.0202$, indistinguishable from what gene in-degree scores alone (0.513), so
-uniform-negative training teaches popularity rather than miRNA-specific target information. The same
+uniform-negative training teaches popularity rather than miRNA-specific target information, the
+signature of shortcut learning~\cite{geirhos2020shortcut}. The same
 fall occurs in every trained architecture, while under uniform negatives the heuristics outscore every
 trained model (Figure~\ref{fig:negative_sampler_collapse}b).
 
@@ -776,12 +767,6 @@ inflated headline standing. We have not found this compounding reported in the l
 usually studied in isolation (Section~\ref{sec:related}): the joint drop exceeds the sum of the
 separate drops, the \emph{compounded evaluation inflation} of \S\ref{sec:intro}, and how the total
 divides depends on the graph.
-
-The inflation tracks the protocol rather than the data or the model. The five external graphs share no
-data with ours, yet retraining our architecture on each lands every one in the same narrow band (E1,
-\S\ref{sec:collapse_general}, Table~\ref{tab:discrimination}), and on our own graph it recurs across
-four trained models, a graph-free MLP included, which collapse to chance once gene in-degree is closed
-off, the signature of shortcut learning~\cite{geirhos2020shortcut} (E7, \S\ref{sec:mechanism}).
 
 Nor is the floor a fixed number to beat. It moves with the sampler: keeping each positive's miRNA
 instead of drawing over every unknown pair puts it 2.9--4.7 points lower (E3,
@@ -853,10 +838,6 @@ measured; SaeGraphDTI's fully labelled Davis matrix is the only case free of it 
 \item Correcting the protocol leaves the trained model further above its floor than the conventional arm
 does on the five external graphs, but closer to it on ours, 3.6 points against 5.3 (E1,
 Table~\ref{tab:discrimination}). We have no explanation for the difference.
-\item On our graph the conventional arm does more than let the encoder see the test edges: it also trains
-on them and scores all of them, as published work does. Its 0.359 inflation (E7, \S\ref{sec:mechanism}) is
-therefore the cost of that whole protocol, not of the edge split alone; the external graphs, where only
-the encoder's view changes, are the controlled comparison.
 \end{enumerate}
 
 \section{Conclusion}
@@ -867,14 +848,10 @@ scored on, and the evaluation negatives are drawn uniformly over unknown pairs, 
 separates the classes. The joint AUROC drop exceeds the sum of the separate drops by 0.120 on our graph and
 0.067--0.091 on the five external graphs. Auditing only one convention can leave reported performance inflated.
 
-Correcting both drops a trained link predictor from 0.879--0.992 to 0.612--0.633 on six graphs, five of
-them other groups' published matrices (E1); most of that loss needs no trained model at all (E2), and
-none of it is specific to one architecture (E7). Against the surveyed papers' own numbers, trained models
-beat the model-free floor by 1.6 points on average (E3), a floor that empty candidate columns can raise
-on their own (E6); rerun from their released code, fourteen papers' models end no more than 3.0 points
-above their floors on unknown pairs, and thirteen of the fourteen codebases hold a flaw their text does
-not describe (E4). The gap is not confined to this subfield: on OGB the best heuristic still ranks 30th
-of 32 on ogbl-ddi (E5).
+Correcting both drops a trained link predictor from 0.879--0.992 to 0.612--0.633 on six graphs (E1), and
+none of that loss is specific to one architecture (E7). Rerun from their released code, fourteen papers'
+models end no more than 3.0 points above their floors on unknown pairs, and thirteen of the fourteen
+codebases hold a flaw their text does not describe (E4).
 
 A leak-free edge split, matched negative sampling and a model-free baseline with its margin stated would
 have caught every inflated result we measured, and \texttt{protocheck} checks the first two on a group's
