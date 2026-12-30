@@ -138,11 +138,15 @@ Interaction Graphs}
 \begin{abstract}
 \textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, which protocol choices contribute, and whether a reporting standard and \texttt{protocheck} detect it.
 
-\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one (held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, and reruns of the papers' own released code, among others. We also present \texttt{protocheck}, a tool that checks an evaluation for the problem automatically.
+\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one 
+(held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, 
+and reruns of the papers' own released code, among others. 
+We also measure a model-free floor, the best of four untrained heuristics on the same pairs, as the baseline a trained model must beat, 
+and present \texttt{protocheck}, a tool that runs those checks automatically.
 
 \textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs. 
-Untrained heuristics lost 0.34--0.46 AUROC on five published graphs, of which uniform negatives accounted for 0.30--0.45. 
-On those graphs the same heuristics, read as a model-free floor, sat 1.6 points below their best reported AUROC on average, and above it on one; empty candidate columns alone raised it from 0.86 to 0.98. 
+On the five published graphs the model-free floor sat 1.6 AUROC points below the papers' best reported score on average, and above it on one; 
+empty candidate columns alone raised it from 0.86 to 0.98. 
 The joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}. 
 Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs, and thirteen of the fourteen codebases 
 held a flaw their text omits. \texttt{protocheck} flagged every seeded leak and mismatch in our controls with no false alarm, and its edge check failed on six of seven 
