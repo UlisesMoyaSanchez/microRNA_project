@@ -55,6 +55,7 @@
 %% `tabular`/`tikz` (none applied; no JBI-specific rule surfaced in any search attempt).
 
 \documentclass[review]{elsarticle}
+\biboptions{sort&compress}
 
 \usepackage{cmap}
 \usepackage{lmodern}
@@ -136,22 +137,20 @@ Interaction Graphs}
 %% affiliations). Keep Moya S\'anchez as last author unless told otherwise.
 
 \begin{abstract}
-\textbf{Objective:} We test whether conventional evaluation inflates reported performance for graph neural network link predictors on biomedical interaction graphs, which protocol choices contribute, and whether a reporting standard and \texttt{protocheck} detect it.
-
-\textbf{Methods:} We compared a conventional protocol (edges seen in message passing, uniform negatives) with a corrected one 
-(held-out edges, degree-matched negatives) in eight experiments: the same model on different data, the same data under different models, 
-and reruns of the papers' own released code, among others. 
-We also measure a model-free floor, the best of four untrained heuristics on the same pairs, as the baseline a trained model must beat, 
-and present \texttt{protocheck}, a tool that runs those checks automatically.
-
-\textbf{Results:} The conventional protocol overstated the Area Under the Receiver Operating Characteristic curve (AUROC) by 0.26--0.38 on six graphs. 
-On the five published graphs the model-free floor sat 1.6 AUROC points below the papers' best reported score on average, and above it on one; 
-empty candidate columns alone raised it from 0.86 to 0.98. 
-The joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}. 
-Rerun with their own released code, fourteen papers' models fell from 0.78--1.00 to 0.50--0.90, at most 3.0 points above that floor on unknown pairs. \texttt{protocheck} flagged every seeded leak and mismatch in our controls, and its edge check flagged six of seven 
+\textbf{Objective:} We assessed how evaluation protocols affect the reported performance of graph neural networks in biomedical link prediction.
+\textbf{Methods:} Eight experiments compared conventional evaluation (visible test edges, uniform negatives)
+with held-out edges and degree-matched negatives. We used the best of four untrained heuristics on the same pairs as the model-free floor,
+reran published models and tested \texttt{protocheck}, an open-source tool for auditing evaluation protocols.
+\textbf{Results:} The conventional protocol overstated the area under the receiver operating characteristic curve (AUROC) by 0.26--0.38 on six graphs.
+On the five published graphs the model-free floor sat 1.6 AUROC points below the papers' best reported score on average, and above it on one;
+empty candidate columns alone raised it from 0.86 to 0.98.
+The joint drop exceeded the sum of the separate drops by 0.120 AUROC on our graph and 0.067--0.091 on five published ones, an interaction we call \emph{compounded evaluation inflation}.
+Across fourteen reruns, AUROC ranged from 0.78 to 1.00 as released and from 0.50 to 0.90 with degree-matched negatives.
+The largest margin over the floor on matched unknown pairs
+was approximately 3.0 AUROC points. One rerun retained train--test overlap. \texttt{protocheck} flagged every seeded leak and mismatch in our controls, and its edge check flagged six of seven
 published evaluations wherever the encoder's input was available.
-
-\textbf{Conclusion:} The inflation follows the evaluation protocol, not the model or dataset. We propose a reporting standard (a leak-free edge split, matched negative sampling, and a model-free baseline with its margin stated); \texttt{protocheck} verifies it.
+\textbf{Conclusion:} Evaluation protocols substantially influenced performance across graphs and architectures.
+We recommend leak-free edge splits, degree-matched negatives and reporting the margin over a model-free baseline.
 \end{abstract}
 %% 2026-10-12: Abstract rewritten to follow the five contributions (C1 six graphs, C2 sources,
 %% C3 floor on other papers' data, C4 protocol not model, C5 standard + protocheck) and the
@@ -170,7 +169,7 @@ published evaluations wherever the encoder's input was available.
 \begin{highlights}
 \item Correcting the protocol drops AUROC from 0.88--0.99 to 0.61--0.63 on six graphs.
 \item Negative sampling, not leakage, carries most of that loss on five of them.
-\item On matched unknown pairs, 14 papers' models score at most 3.0 pts above the floor.
+\item The largest margin on matched unknown pairs was about 3.0 AUROC points.
 \item The two failures compound; empty candidate columns lift the floor from 0.86 to 0.98.
 \item Standard: leak-free split, matched negatives, baseline with margin; tool: \texttt{protocheck}.
 \end{highlights}
@@ -289,42 +288,35 @@ eight experiments to measure what these failures cost and how much of the report
 (Table~\ref{tab:experiments}): one architecture retrained under both protocols on six graphs, our own and
 five taken from the surveyed papers (\textbf{E1}), with the two failure modes separated on each by
 model-free heuristics (\textbf{E2}); seven surveyed papers read against a model-free baseline on their own
-data (\textbf{E3}); fourteen surveyed papers rerun from their own released code, as released and then
-corrected (\textbf{E4}); two public benchmarks read against that same baseline (\textbf{E5}); and an analysis of why the
+data (\textbf{E3}); fourteen surveyed papers rerun from their own released code, under the released and
+revised protocols (\textbf{E4}); two public benchmarks read against that same baseline (\textbf{E5}); and an analysis of why the
 baseline is high on some graphs (\textbf{E6}). Our graph is one of the six, and because we built it, it is also where
 the mechanism is dissected in full (\textbf{E7}); and \texttt{protocheck} is validated on audits whose
-ground truth is known by construction (\textbf{E8}). The main finding is that inflation
-follows the evaluation protocol rather than any particular model or dataset, and that the joint
-AUROC drop exceeds the sum of the separate drops.
+ground truth is known by construction (\textbf{E8}). Inflation recurs across graphs and architectures.
+The joint AUROC drop exceeds the sum of the separate drops.
 
-This paper makes six contributions.
+This paper makes four contributions.
 \begin{enumerate}
-\item It quantifies the inflation on six graphs. The conventional protocol overstates AUROC by
-0.26--0.38 on every one of them, and the corrected protocol leaves all six at 0.612--0.633
-(\S\ref{sec:collapse_general}).
-\item It explains where the inflation comes from. It separates the two failure modes, whose
-relative weight depends on the graph, and shows that on all six the joint drop is
-super-additive on the AUROC scale, an interaction we call \emph{compounded evaluation inflation}: auditing for one
-failure and not the other can still leave a headline inflated. It also shows that candidate columns (the diseases or genes a row
-can be paired with) that can never be positive raise the model-free baseline on their own (\S\ref{sec:collapse_general},
-\S\ref{sec:dead_columns}, \S\ref{sec:mechanism}).
-\item It measures the model-free baseline on other papers' own data, for seven surveyed papers and
-two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}, \S\ref{sec:ogb}).
-\item It reruns fourteen surveyed papers' own models from their released code, first as released
-and then with the protocol corrected step by step. Thirteen of the fourteen codebases hold a flaw their text does
-not describe, such as test edges left in the graph or an epoch chosen on the test set; once it is
-removed and negatives are matched, only one
-clears its baseline by more than 3.0 points, and only on a fully labelled benchmark whose matched
-negatives are measured non-binding pairs rather than unknown ones (\S\ref{sec:own_code}).
-\item On our own graph, it shows the effect follows the
-protocol and not the model. It recurs across four trained models, a graph-free MLP
-included (\S\ref{sec:mechanism}).
+\item It identifies and quantifies \emph{compounded evaluation inflation}. On all six graphs,
+correcting popularity-biased negative sampling and transductive edge leakage together reduces
+AUROC by more than the sum of the two separate reductions. The relative contribution of each
+failure varies by graph, but the conventional protocol overstates AUROC by 0.26--0.38,
+leaving scores of 0.612--0.633 after correction (\S\ref{sec:collapse_general}, \S\ref{sec:mechanism}).
+It also shows how candidate columns with no positive pairs raise the model-free baseline
+(\S\ref{sec:dead_columns}) and measures this baseline on the datasets of seven surveyed papers and
+two Open Graph Benchmark (OGB) datasets \cite{hu2020ogb} (\S\ref{sec:generalization}).
+\item It audits fourteen studies using their released code. Thirteen codebases contain
+undocumented evaluation flaws. With degree-matched negatives, the largest margin was
+approximately 3.0 AUROC points on unknown pairs and 13.0 points on Davis, where negatives
+are measured non-binding pairs (\S\ref{sec:own_code}).
+\item It shows that protocol-induced inflation recurs across four trained architectures
+on our graph, including a graph-free MLP (\S\ref{sec:mechanism}).
 \item It proposes a minimum reporting standard with three requirements (a leak-free edge
 split, matched negative sampling, and a model-free baseline with its margin stated;
 Table~\ref{tab:correct_protocol}) and releases \texttt{protocheck}, an open-source tool that
 runs these checks on a user's own train and held-out pairs before a number is reported. On 80 audits whose ground truth is known by
 construction it flagged every seeded leak and negative mismatch, with no false alarm
-(\S\ref{sec:standard}).
+(\S\ref{sec:protocheck_validation}).
 \end{enumerate}
 
 \input{tables/table_significance.tex}
@@ -332,7 +324,7 @@ construction it flagged every seeded leak and negative mismatch, with no false a
 
 \section{Related Work}
 \label{sec:related}
-Both failure modes have a history outside this subfield.
+Both failure modes have a history outside biomedical fields.
 Transductive edge leakage traces at least to the inverse-relation leak
 documented in FB15k, a Freebase-derived knowledge-graph benchmark \cite{toutanova2015observed}, and is
 actively being re-examined in the broader link-prediction literature
@@ -347,7 +339,7 @@ Popularity-biased negative sampling is a known, quantified bias in link predicti
 aiyappa2024implicit}, and has been documented specifically in network biology
 \cite{yilmaz2025biasaware}, the domain our graph is drawn from. It likely descends from
 recommender-systems evaluation, where sampling few negatives per positive was adopted for convenience and
-only later shown to distort ranking metrics \cite{krichene2020sampled}. The third element of the reporting standard, the model-free baseline, is a reporting omission rather than a failure mode. It has precedent too: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured below.
+only later shown to distort ranking metrics \cite{krichene2020sampled}. Omitting a model-free baseline makes inflation harder to detect. Such comparisons have precedent: topology-only methods can outperform GNN link predictors \cite{huang2023gelato}, Common Neighbours is competitive with graph-embedding methods on small or sparse biomedical graphs \cite{crichton2018realistic}, and OGB's leaderboards list heuristic entries \cite{ogb2026leaderboard}; its prevalence in this subfield is measured below.
 
 
 \section{Data and methods}
@@ -363,21 +355,23 @@ compare against. Its last block summarises the data of E4's fourteen papers, whi
 \input{tables/table_datasets.tex}
 
 
-\paragraph{Our graph} We combine miRDB's miRNA--target interactions with CELLxGENE single-cell RNA-seq
-data on multiple sclerosis. The miRNAs, the genes and 110,798 cells are joined by regulatory, expression
-and co-expression edges, each with a reverse relation; the miRNA$\to$gene edges are the links to
-predict. Node features are a learnable embedding (miRNAs), mean expression (genes) and a PCA of
-expression (cells); none carries label information, and the disease labels never enter the graph or the
-model. The script that builds it, \path{data/03_build_graph/build_heterograph.py}, is in the analysis
-repository (Data availability).
+\paragraph{Our graph} We combine miRNA--target interactions from miRDB~\cite{chen2020mirdb} with CELLxGENE~\cite{czi2025cellxgene} scRNA-seq data
+on multiple sclerosis (110,798 cells) to predict miRNA$\to$gene links. Regulatory, expression and
+co-expression edges each have a reverse relation. Node features are learnable miRNA embeddings,
+mean expression per gene and expression PCA scores per cell. None encodes labels.
+Disease labels enter neither the graph nor the model.
 
 \paragraph{External graphs} We took each matrix from its paper's repository, or from a shared mirror for
 CKSNP-GNN~\cite{li2022cksnpgnn}, and checked it against the counts the paper reports. The three papers that
 share the canonical HMDD~\cite{li2014hmdd} matrix release byte-identical copies.
 
 
-\subsection{The two evaluation protocols}
+\subsection{Conventional and corrected evaluation protocols}
 \label{sec:protocol}
+We compare two evaluation protocols, conventional and corrected, that differ in two key aspects:
+how target edges are split and how negative examples are sampled. We also evaluate both choices
+independently to quantify their individual and joint effects.
+
 \paragraph{Target edges} Link prediction scores node pairs $(u,v)$. The target edges $E$ are the links to
 predict: miRNA$\to$gene in our graph, miRNA--disease in the external graphs, and the benchmark's own edges
 in OGB; other edge types are never held out. Each $u$ is scored against its \emph{candidate columns}, the
@@ -385,20 +379,15 @@ genes or diseases it can be paired with. A column is \emph{empty} when it has no
 can never hold a positive. The Gini coefficient of the column degrees measures how unevenly associations
 are spread (0, evenly; 1, all on one column).
 
-\paragraph{Edge split} The \emph{conventional} protocol holds nothing out: every target edge stays in the
-message-passing graph, the scored ones included (``edges seen''). On our graph this is the arm as
-published work runs it, so it also trains on the scored edges, bins degrees over all of $E$ and scores
-every positive; on the external graphs only the encoder's view changes, and the supervision and the
-scored pairs are identical in both arms. We call this leak
-\emph{transductive edge leakage}: the encoder can observe the edge it is asked to predict
-(Figure~\ref{fig:edge_split}a). The \emph{corrected} protocol holds out 10\% of $E$ for validation and
-10\% for testing, at random, and removes them and their reverse relations from the message-passing graph.
-Within the training edges, 30\% are likewise withheld and used only as supervision. On our graph
-these supervision edges are also kept out of the encoder's view; on the external graphs they re-enter
-it, so that supervision, the split and the scored pairs stay identical between the two arms and the
-only difference is whether the scored edges are visible. Held-out test edges enter the encoder in
-neither case, and giving the corrected arm those extra training edges can only narrow the gap we
-report.
+\paragraph{Edge split} The \emph{conventional} protocol retains all target edges in the message-passing
+graph, allowing the encoder to observe the links it must predict (\emph{transductive edge leakage},
+Figure~\ref{fig:edge_split}a). The \emph{corrected} protocol randomly holds out 10\% of $E$ for validation
+and 10\% for testing, removing these edges and their reverse relations from message passing.
+We use 30\% of the remaining training edges for supervision. On our graph, the corrected protocol
+excludes these supervision edges from message passing, whereas the conventional protocol trains on
+scored edges, bins degrees over all of $E$ and scores every positive. On the external graphs,
+supervision edges remain visible under both protocols. Keeping supervision and scored pairs identical
+isolates the effect of test-edge visibility.
 
 \begin{figure}[h!]
 \centering
@@ -454,33 +443,26 @@ uniform negative almost for free but only ties a degree-matched one.}
 \end{figure}
 
 \phantomsection\label{sec:methods_negatives}%
-\paragraph{Negative sampling} The conventional protocol pairs $u$ with a target drawn uniformly at
-random. On the external graphs, and in \texttt{protocheck}, $u$ is kept fixed, so that the matched
-sampler differs from it in the target alone; on our graph the conventional arm instead draws both ends
-freely over unknown pairs, so source popularity can separate the classes there as well. That arm was
-not rerun with $u$ fixed, so E7's inflation on our graph may carry part of that difference; the
-external graphs, where $u$ stays fixed throughout, inflate by 0.26--0.38, a range that covers it.
-The two samplers answer different questions. Degree-matched negatives ask whether a score discriminates
-beyond the popularity of the pair's endpoints; uniform ones suit a task that really does draw its
-candidates uniformly from the same unknown pairs, such as an unranked screen of a whole matrix. What
-uniform negatives cannot support is the comparison this literature draws with them, between a trained
-model and a baseline that popularity alone already satisfies (\S\ref{sec:standard}).
-The corrected one draws a \emph{degree-matched} negative: targets fall in eight log-spaced bins $b(\cdot)$
-of training in-degree, and $(u,v)$ receives a non-target $v'$ of $u$ with $b(v')=b(v)$
-(Figure~\ref{fig:neg_sampling_mechanism}b). Evaluation negatives are enumerated, not sampled
-(\ref{app:sampler}). Training and evaluation use the same type of negative; mixing them produces the
-``mismatch trap'', an apparent difficulty that is an artifact of the distribution mismatch. In E3,
-negatives follow each paper's released code, or its text for MEAHNE~\cite{huang2022meahne}: uniform over
-every unknown pair rather than over $u$'s own, except that CoupleMDA~\cite{li2025couplemda} keeps the
-disease and draws the miRNA. Where we
-generate the split, the floor averages four splits.
+\paragraph{Negative sampling} The conventional protocol samples negatives uniformly.
+On external graphs and in \texttt{protocheck}, it fixes $u$ and varies only the target.
+On our graph, both endpoints vary across unknown pairs. Without a fixed-$u$ rerun, we cannot
+isolate how much source popularity contributes to E7's inflation, which falls within the external
+range (0.26--0.38). The corrected protocol tests discrimination beyond popularity by grouping
+targets into eight log-spaced bins $b(\cdot)$ by training in-degree. For each positive $(u,v)$,
+it pairs $u$ with a non-target $v'$ such that $b(v')=b(v)$ (Figure~\ref{fig:neg_sampling_mechanism}b).
+Uniform negatives suit uniformly drawn candidates but can reward popularity alone (\S\ref{sec:standard}).
+We enumerate matched evaluation negatives (\ref{app:sampler}). E1 aligns training and evaluation
+samplers. E4 and E7 also rescore fixed models under different sampling regimes.
 %% STAGE (2026-11-03): evaluation sampler changed to the exact, nearest-bin one after the
 %%   independent audit traced its 0.011-0.019 lower floor to our 16-draw uniform fallback
 %%   (BITACORA 2026-11-02/03; jobs 566-659, 670). Own graph unaffected (fallback 0%).
 
-\paragraph{Protocol grid} Crossing the two choices gives a $2\times2$ \emph{protocol grid}, which attributes
-the inflation to each failure separately. Data, labels, model and metric are the same in every cell, and
-each cell has its own model-free floor (\S\ref{sec:baselines}). We report AUROC averaged over four seeds
+\paragraph{Protocol grid} We cross edge visibility and negative sampling in a $2\times2$ grid.
+Let $A$, $B$, $C$ and $D$ denote AUROC under conventional evaluation, degree matching alone,
+edge holdout alone and both corrections, respectively. For each seed, we compute
+$I=(A-D)-[(A-B)+(A-C)]=B+C-A-D$. Positive $I$ indicates a super-additive AUROC drop.
+Each cell has its own model-free floor (\S\ref{sec:baselines}).
+We report AUROC averaged over four seeds
 where feasible; the model grid is a single run per model (\S\ref{sec:mechanism}). Dispersions are
 standard deviations over seeds, with the divisor $n$ in the six-graph grid and the padding sweep
 (E1, E2, E6) and $n-1$ in the multi-seed runs on our own graph (E7); at four or five seeds the two
@@ -509,60 +491,64 @@ Here, over those visible edges, $d(\cdot)$ is the degree of a node and $N(u)$ th
 other source nodes, $w$ over the targets that $u$ and $u'$ share, and $A_{u'v}$ is 1 if $u'$ is linked to
 $v$ and 0 otherwise.
 
-The \emph{floor} is the best of the four on the same pairs and negatives as the model under evaluation: the
-highest score an untrained heuristic reaches under a stated protocol, maximised over the four scores
-and, where a pair's two ends can be exchanged, over both orientations. A model's \emph{margin} is its score
-minus that floor. The floor is an empirical reference,
-not a theoretical lower bound on what a model must reach. The maximum is taken on the pairs being
-scored rather than selected on a separate split, which favours the comparator, and a global heuristic
-may sit higher still (\S\ref{sec:limitations}). The
-heuristics serve as that floor (E1, E3--E5, E7) and, in place of a trained model, show what the protocol or
-the graph does to a score without any learning (E2, E6). On OGB, whose graphs are homogeneous, we use
-one-hop forms of the same scores plus Resource Allocation~\cite{zhou2009local}, with OGB's official
-negatives and metric, Hits@$K$.
+The \emph{floor} is the highest of the four heuristic scores on the model's evaluation pairs,
+considering both orientations when endpoints are interchangeable. A model's \emph{margin} is
+its score minus this floor. For E1 margins on D2--D6, we average the floor over four splits.
+D1 uses a fixed test split. E2 reports one split per graph and protocol.
+Selecting the maximum on evaluation pairs favours the baseline. This empirical benchmark
+provides no theoretical lower bound, and global heuristics may score higher (\S\ref{sec:limitations}).
 
-\paragraph{Models we train} Our architecture is a heterogeneous graph transformer~\cite{hu2020hgt} (four layers, eight
-heads, 512 hidden units) with an MLP that scores each pair; its epoch is chosen on validation. We train it
-on all six graphs (E1) and over the whole protocol grid on ours (E7). On our graph, every trained model
-also learns to classify cell types, a secondary objective whose results we do not report. E7 adds a
-homogeneous GCN, the transformer without co-expression edges, a graph-free MLP, and a random scorer that
-marks chance (Table~S1). The surveyed papers' own models are rerun separately, in E4
-(\S\ref{sec:methods_own_code}).
+The heuristics provide baselines in E1, E3--E5 and E7 and reveal protocol and graph effects
+without training in E2 and E6. On OGB, we use one-hop variants plus Resource
+Allocation~\cite{zhou2009local}, with official negatives and Hits@$K$.
+
+\paragraph{Trained models} We train a heterogeneous graph transformer~\cite{hu2020hgt}
+(four layers, eight heads, 512 hidden units) with an MLP pair scorer on six graphs (E1),
+selecting the epoch by validation. On our graph, E7 covers the full protocol grid and adds
+a homogeneous GCN, the transformer without co-expression edges, a graph-free MLP and a
+random baseline (Table~S1). All models trained on our graph also classify cell types
+(results omitted). E4 reruns published models (\S\ref{sec:methods_own_code}).
 
 \subsection{Experimental design}
 \label{sec:comparison_design}
-Table~\ref{tab:experiments} lists the eight experiments, with the question, data and main result of each.
-E1--E5 ask whether the inflation holds across graphs and papers, E6 and E7 where it comes from, and E8
-whether \texttt{protocheck} detects it. E4 and E8 need more detail.
+Table~\ref{tab:experiments} summarises the eight experiments. E1--E5 assess inflation across
+graphs and papers, E6--E7 examine its causes, and E8 tests detection.
+
+\paragraph{Reconstruction of published evaluation protocols (E3)}
+We use the original test splits (Tier~1) when available. Otherwise, we generate new splits
+from the original association matrices at the reported ratios (Tier~2). We reproduce each
+study's negative sampling strategy from its released code or, for
+MEAHNE~\cite{huang2022meahne}, its published description. All studies sample uniformly over
+unknown pairs except CoupleMDA~\cite{li2025couplemda}, which fixes the disease and samples the miRNA.
+For CoupleMDA, Tier~1/2 denotes the original positive split with regenerated negatives.
+For D6 (MEAHNE), sampling uniformly over all unknown pairs yields a model-free
+AUROC of 0.9838 (Table~\ref{tab:validation_cases}), compared with 0.9848 when the source node
+is fixed (Table~\ref{tab:protocol_grid}).
 
 \paragraph{Rerunning the papers' code (E4)}
 \label{sec:methods_own_code}
-We rerun every surveyed paper whose released code can be run, changing only what it needs to run. Seven
-papers are excluded: Orro~\cite{orro2026mirnadisease} and DGNMDA~\cite{lu2024dgnmda} release no code, the
-links of GONNMDA~\cite{zeng2025gonnmda} and GPS-DTI~\cite{xiong2025gpsdti} are empty or broken, and
-MEAHNE~\cite{huang2022meahne}, iNGNN-DTI~\cite{sun2024ingnndti} and ModulePred~\cite{jia2024modulepred} do
-not release inputs their code needs. The other fourteen go through three cumulative steps, the columns of
-Table~\ref{tab:own_code}:
+We rerun 14 of 21 studies with minimal changes for execution. Seven lacked code
+(Orro~\cite{orro2026mirnadisease}, DGNMDA~\cite{lu2024dgnmda}), working links
+(GONNMDA~\cite{zeng2025gonnmda}, GPS-DTI~\cite{xiong2025gpsdti}) or required inputs
+(MEAHNE~\cite{huang2022meahne}, iNGNN-DTI~\cite{sun2024ingnndti}, ModulePred~\cite{jia2024modulepred}).
+Each rerun uses three to five seeds and three cumulative steps (Table~\ref{tab:own_code}):
 \begin{enumerate}
-\item \emph{As released:} the paper's own pipeline, with its data, split, negatives and epoch selection.
-\item \emph{Corrected:} each leak is removed, and the epoch is chosen on validation pairs cut from the
-training set where the code chose it on the test set.
-\item \emph{Matched:} the corrected model, without retraining, is scored against degree-matched negatives,
-replacing either end of the pair. This asks whether what the model learned goes beyond popularity, not what
-it could reach if trained on matched negatives.
+\item \emph{As released:} retain the original data, split, negatives and epoch selection.
+\item \emph{Corrected:} address leakage and replace test-based epoch selection with validation
+on pairs withheld from training. CoupleMDA retains its original split in all steps, with
+42 of 1,523 test positives also present in training (Table~S2).
+\item \emph{Matched:} rescore without retraining against degree-matched negatives generated
+by replacing either endpoint. This tests whether the model learned more than popularity.
 \end{enumerate}
-Each paper is run with three to five seeds, and each floor is \texttt{protocheck}'s best model-free score
-on the same pairs as the model, the higher of the two orientations, which where a leak is present includes
-the encoder's input handed back. Table~S5 gives each rerun's repository and commit, its licence, how many runs it was given and how
-faithful it is to the release; some
-reruns are approximations (\S\ref{sec:limitations}, \ref{lim:approx}), and the analysis repository records what was changed
-in each.
+On the same pairs, \texttt{protocheck} takes the highest model-free score across both orientations,
+including direct lookup in the encoder's input when edges leak. Table~S5 lists repositories,
+commits, licences, run counts and fidelity to each release. The analysis repository documents
+changes, including approximations (\S\ref{sec:limitations}, \ref{lim:approx}).
 
-\paragraph{\texttt{protocheck} (E8)} The checker reads an experiment's saved pairs and negatives, not its
-model, and reports whether each requirement of the standard (\S\ref{sec:standard}) holds, fails or could
-not be checked. It also flags empty candidate columns (\S\ref{sec:dead_columns}). It cannot see leaks that
-do not pass through the edges, such as features derived from held-out labels. E8 validates it on audits
-whose true state is known by construction.
+\paragraph{\texttt{protocheck} (E8)} Using saved pairs and negatives, \texttt{protocheck} marks
+each requirement (\S\ref{sec:standard}) as met, violated or unverifiable and flags empty candidate
+columns (\S\ref{sec:dead_columns}). It cannot detect non-edge leakage, such as features derived
+from held-out labels. E8 tests these checks on audits with known outcomes by construction.
 
 \input{tables/table_experiments.tex}
 
@@ -570,294 +556,218 @@ whose true state is known by construction.
 \label{sec:results}
 \subsection{Inflation across six graphs (E1, E2)}
 \label{sec:collapse_general}
-We retrain our architecture from scratch under both protocols on six graphs
-(Table~\ref{tab:discrimination}). AUROC falls from
-0.879--0.992 under the conventional protocol to 0.612--0.633 once test edges are held out
-and negatives are degree-matched, an inflation of 0.263 to 0.380 on every graph. Six graphs
-that differ in size, density and source, one of them with different node types, land in the same 0.022-wide band. 
+Table~\ref{tab:discrimination} shows the AUROC of our architecture under both evaluation protocols
+across six graphs. Model-free heuristics provide a baseline for assessing how much predictive
+performance comes from graph structure alone. Gini coefficients range from 0.712 to 0.979, indicating a highly uneven
+distribution of associations. Empty candidate columns, present in three graphs, further elevate
+the model-free baseline. Despite these structural differences, AUROC falls from 0.879--0.992
+under the conventional protocol to 0.612--0.633 under the corrected protocol, revealing limited
+discrimination beyond node popularity.
 
 \input{tables/table6_protocol_grid.tex}
 
-Run with the four model-free heuristics instead of a trained model, the same grid inflates by $+0.335$
-to $+0.464$ across the six graphs (Table~\ref{tab:protocol_grid}). Within a row only the adjacency the
-heuristics may see changes, so the inflation is attributable to the protocol alone, and it is not
-something only a trained model produces. On the five published graphs the best of the four in every
-uniform cell is the target's in-degree, popularity alone; under degree-matched negatives Adamic--Adar
-wins instead and all four fall between 0.52 and 0.57. Popularity drops to 0.51--0.54 on all six once the
-degrees are matched, so the sampler does not merely lower the floor, it changes which signal scores best.
-On ours, where shared neighbours carry more, Adamic--Adar wins three of the four cells.
+The model-free heuristics confirm that evaluation protocols alone can inflate AUROC.
+On the five published graphs, target in-degree performs best under uniform negatives,
+whereas Adamic--Adar performs best under degree-matched negatives. Popularity alone drops
+to 0.51--0.54 on all six graphs after degree matching, indicating that negative sampling
+changes which signal is most predictive. On our graph, Adamic--Adar performs best in three
+of the four cells.
 
-\subsection{Published results against a model-free floor (E3)}
+\subsection{Published models against model-free baselines (E3, E5)}
 \label{sec:generalization}
-Table~\ref{tab:validation_cases} reads ten cases against the model-free floor: the seven surveyed
-papers (E3), the two OGB benchmarks (E5, \S\ref{sec:ogb}) and our own graph, for reference. Tier~1
-means the paper's own test splits, Tier~2 an exact association matrix with a split we generate at its
-stated ratio.
+Table~\ref{tab:validation_cases} compares seven studies' best reported AUROCs with model-free
+baselines on their own datasets. Across five distinct graphs, the mean margin was just 1.6 AUROC
+points. This small margin suggests that graph structure alone accounts for much of the reported
+discrimination. For MEAHNE~\cite{huang2022meahne}, the heuristic outperformed the published model
+(0.9838 vs.\ 0.9520). Averaging by study gives a larger margin (2.5 points) because three studies
+share D2.
 
-Averaged over the five distinct graphs, the papers' best reported AUROC exceeds the floor by 1.6
-points, and only on MEAHNE's~\cite{huang2022meahne} does the heuristic win outright. The seven-paper
-mean of 2.5 points is the looser figure, since three of the papers share D2 and it counts that graph
-three times.
+Our heuristics match or exceed the untrained baselines reported by NIMGSA~\cite{jin2022nimgsa},
+HLGNN-MDA~\cite{yu2022hlgnnmda} and CKSNP-GNN~\cite{li2022cksnpgnn}.\footnote{CKSNP-GNN
+adopted its baseline from earlier studies without evaluating it on its own data.}
 
-What the table cannot show is whether the floor itself is right. It replicates: the untrained
-comparators that NIMGSA~\cite{jin2022nimgsa}, HLGNN-MDA~\cite{yu2022hlgnnmda} and
-CKSNP-GNN~\cite{li2022cksnpgnn} report (0.8960, 0.8565 and 0.9190) sit at or below the 0.897 and 0.924
-that our best heuristic reaches on their matrices with test edges held out, and CKSNP-GNN's is a
-number transferred from other papers, not measured on its own data.
+On the two OGB benchmarks, heuristic performance varies considerably. The best heuristic
+ranks 30th of 32 on ogbl-ddi but 14th of 27 on ogbl-ppa~\cite{ogb2026leaderboard},
+nearly matching BUDDY~\cite{chamberlain2023buddy} on ogbl-ppa (0.4933 vs.\ 0.4934 Hits@100).
 
 \input{tables/table5_hmdd_survey_audit.tex}
 
-\subsection{The papers' own models, with their protocols corrected (E4)}
+\subsection{Performance under corrected evaluation protocols (E4)}
 \label{sec:own_code}
-Each corrected floor is E3's (\S\ref{sec:generalization}) recomputed on the pairs that paper's own
-corrected run scores, so the six papers in both tables differ where the correction moves those pairs,
-by up to 4.5 points for NIMGSA~\cite{jin2022nimgsa}. Three results follow.
+Table~\ref{tab:own_code} summarises our reruns of fourteen published models using their original
+code. In thirteen studies, rerun AUROC was within 0.005 of the published value or higher.
+HMCDA was the exception (0.832 vs.\ 0.9135). Thirteen codebases
+contained evaluation flaws undocumented in the corresponding papers. For example, the SaeGraphDTI
+paper~\cite{zhang2025saegraphdti} warns against constructing similarity networks from all
+interactions, yet the released code includes test interactions in those networks.
 
-First, the released code reproduces or exceeds the published number in thirteen of the fourteen,
-within 0.5 points in eight; HMCDA's~\cite{liang2023hmcda} is the exception, because its own early
-stopping keeps the first epoch in seven of ten runs.
+Before degree matching, five models exceeded their baselines by more than one AUROC point
+on every dataset in the corrected column. The largest margin was 5.6 points (SaeGraphDTI on IC).
+CoupleMDA retained train--test overlap
+and its scores require caution (Table~S2).
 
-Second, thirteen hold a flaw their text does not describe, and the texts give no warning of it: read
-alone, six describe a clean split, seven leave it unclear and only MGCNSS's~\cite{tian2024mgcnss} shows
-a leak. SaeGraphDTI's~\cite{zhang2025saegraphdti} is the plainest contradiction: its text builds the
-similarity networks from a subset of the interactions ``since including all interaction pairs \ldots
-could result in the model's performance being artificially inflated'', and its code builds them from
-all of them. Removing the leak costs 8 to 46 points where the evaluation graph or the features carry
-the test positives, 4.7 to 9.3 where SaeGraphDTI's folds split the two directions of a pair, and 18.5
-where HLGNN-MDA's~\cite{yu2022hlgnnmda} model separates the classes by the order of the pair's two
-nodes, which its sampler sets differently for positives and negatives.
+With degree-matched negatives drawn from unknown pairs, eleven of fourteen models had
+maximum margins of at most one AUROC point across the settings in Table~\ref{tab:own_code}.
+The remaining maxima were 2.05 points for HMCDA, 2.80 for NGCN and 3.01 for SaeGraphDTI.
+These margins compare each score with its own baseline on the same pairs.
 
-Third, once corrected five of the fourteen papers clear their floor by 1.2 to 5.5 points and the rest
-sit at or under it; the widest is SaeGraphDTI's 5.5 on its IC benchmark. MGCNSS's 3.9, the widest among the
-miRNA--disease papers, is measured on the negatives its own selector picks, and against uniform ones it
-falls 1.9 points under its floor. With degree-matched negatives twelve of the fourteen end
-under or within a point of their floor, and NGCN~\cite{cao2024ngcn} and SaeGraphDTI clear it by 2.8 and
-3.0 points at most. SaeGraphDTI's Davis benchmark is the one place where a corrected model keeps a wide
-margin, 12.3 to 13.0 points, and it is not comparable with the rest: that matrix is fully labelled, so
-its matched negatives are measured non-binding pairs rather than unknown ones (analysis repository;
-Data availability).
+SaeGraphDTI retained a substantially larger margin (12.4--13.0 points) on Davis, a fully labelled
+benchmark where matched negatives are experimentally measured non-binding pairs.
 
 \input{tables/table_own_code.tex}
 
-\subsection{The model-free floor outside this literature (E5)}
-\label{sec:ogb}
-E5 asks whether the model-free floor (\S\ref{sec:baselines}) behaves the same on benchmarks whose
-leaderboards already list model-free entries. On OGB it is Hits@$K$ against the official negatives
-rather than an AUROC; the heuristics reproduce the leaderboards exactly, and the floor is not uniform: on ogbl-ddi the
-best heuristic ranks 30th of 32~\cite{ogb2026leaderboard}, while on ogbl-ppa a zero-parameter formula ranks 14th of 27,
-essentially tied with the entry just above it, BUDDY \cite{chamberlain2023buddy} (0.4933 vs.\
-0.4934 Hits@100).
-
 \subsection{Empty candidate columns raise the model-free floor (E6)}
 \label{sec:dead_columns}
-Adding empty candidate columns (\S\ref{sec:protocol}) to D2, which has none, and changing nothing else
-raises its model-free floor from $0.859 \pm 0.014$ to $0.982 \pm 0.006$; at 92.9\% empty columns it
-reaches 0.979, the 0.9848 that MEAHNE's~\cite{huang2022meahne} own graph (D6) gives under the same
-negatives. Columns that can never hold a positive are therefore enough, on their own, to put the floor
-as high as the highest we measure.
+Under uniform negative sampling, adding empty candidate columns to D2 increased the model-free
+AUROC by 0.123, from $0.859 \pm 0.014$ to $0.982 \pm 0.006$ (mean $\pm$ SD across five seeds).
+The fraction of empty columns rose from 0 to 96.7\%, while all 5,430 known associations remained
+unchanged. Reducing density by retaining only 10\% of known associations instead lowered the
+baseline on all five external graphs (D2--D6). On D2, the two interventions therefore reduced
+density but had opposite effects on the baseline.
 
-No descriptor we examined separates the six graphs significantly. Sparsity does not: thinning the positives of each graph lowers the
-floor on all five instead of raising it (Spearman $\rho = +0.60$ to $+1.00$ against density). Nor does
-any descriptive statistic separate the six significantly (empty-column fraction $\rho = +0.70$,
-$p = 0.12$; column-degree Gini $\rho = +0.77$, $p = 0.07$), and our own graph is a counterexample, with
-47.5\% empty columns and a floor indistinguishable from the graphs with none. These correlations over six
-graphs are exploratory: they carry no multiplicity adjustment and too little power to rule an association
-out, so they are reported to show what the empty-column result is not confounded with, not as tests.
+Across six graphs, correlations between the baseline and either the empty-column fraction
+(Spearman $\rho = 0.70$, $p = 0.12$) or the column-degree Gini coefficient
+($\rho = 0.77$, $p = 0.07$) were exploratory, with limited power and unadjusted $p$-values.
 
-
-\subsection{Attributing the inflation on our graph (E7)}
+\subsection{Compounded evaluation inflation and model architecture (E7)}
 \label{sec:mechanism}
-Holding test edges out of the message-passing graph and drawing degree-matched negatives, the two
-changes the corrected protocol makes (\S\ref{sec:protocol}), are not redundant. Matched negatives alone
-lower AUROC by 0.062 and held-out edges alone by 0.177, a sum of 0.239, while together they lower it by
-0.359 (Figure~\ref{fig:protocol_grid}a): on this scale the pair is super-additive. How the total divides depends on
-which is applied first, the negatives costing 0.182 once the edges are held out, so we report the total
-rather than a decomposition. The arithmetic is exact, but the grid is not a clean two-factor
-experiment: between its four cells the supervision, the scored pairs and the training negatives all
-move with the axes, so the super-additivity is a property of the two protocols as they are run, not an
-interaction between two causes measured in isolation.
-
-Writing $A$ for the conventional cell, $B$ for matched negatives alone, $C$ for held-out edges alone
-and $D$ for both, the excess of the joint drop over the sum of the separate ones is
-$I = (A-D) - [(A-B)+(A-C)] = B+C-A-D$. It is $+0.120$ AUROC over the four seeds, positive in each
-(0.113 to 0.127). In the grid as published, cell $D$ is trained on matched negatives and the other
-three on uniform ones; scoring the uniform-trained model against matched negatives on held-out edges
-instead, so that one training arm fills all four cells, puts the excess at $+0.212$ (0.184 to 0.234).
-The contrast is also positive on each of the five external graphs, from $+0.067$ to $+0.091$ and in
-all twenty of their seed-level comparisons, where training follows the evaluation sampler in both
-rows of the grid (Table~S4). With four seeds per graph we read the spread as computational
-variability rather than as a test. The excess is a statement about the AUROC scale, which compresses
-near 1: recomputed on a logit scale it keeps its sign on D2--D5 and reverses on D1 and D6, the two
-graphs whose conventional cell exceeds 0.98. We report it on the AUROC scale, the one this literature
-reports, and do not read it as an interaction on a latent discriminability scale. On this graph the edge-split axis moves the whole
-conventional arm at once, supervision and scored pairs included (\S\ref{sec:protocol}); E1's external
-graphs, where only the encoder's view changes, isolate that one factor: holding edges out costs 0.007 to
-0.024 there on its own, so the total inflation of 0.26--0.38 is almost all the negative sampler. The edge
-split's own cost rises to 0.087--0.105 once the negatives are matched, the same excess read from the other
-axis.
+On D1, correcting both failures reduced AUROC by 0.359, exceeding the sum of the separate
+drops for degree matching (0.062) and edge holdout (0.177) by 0.120 (Figure~\ref{fig:protocol_grid}a).
+This \emph{compounded evaluation inflation} was positive across all four seeds on D1
+($I=0.113$--$0.127$) and all twenty runs on D2--D6 (graph means 0.067--0.091, Table~S4).
+Using uniform training negatives throughout the D1 grid increased mean $I$ to 0.212.
+On the external graphs, holding out edges reduced AUROC by 0.007--0.024 with uniform
+negatives and by 0.087--0.105 with degree-matched negatives.
 
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.86\textwidth]{../../results/figures/manuscript/fig_e7_protocol_and_collapse.pdf}
-\caption{E7 on our graph. (a)~The protocol grid: AUROC (mean $\pm$ std, 4 seeds) by edge split and
-negative sampler. The edges-seen row reports the uniform-negative-trained model under both evaluation
-regimes; the edges-held-out row reports each model scored with the negative type it was trained on.
-(b)~Every trained model, and the two strongest heuristics, computed with uniform negatives and scored
-under both regimes; the heuristics see the training edges only. The trained rows are one run per model
-and the heuristics carry no seed, so the transformer's 0.812 here is the single-run counterpart of the
-0.8096 of panel~(a) (Table~S1).}
+\caption{AUROC on D1 (E7). (a)~Transformer performance by protocol (mean $\pm$ SD, four seeds).
+Only the held-out, degree-matched cell uses degree-matched training negatives.
+(b)~We evaluate models trained with uniform negatives (one run each) and two
+heuristics based on training edges alone under both sampling regimes (Table~S1).}
 \label{fig:protocol_grid}\label{fig:negative_sampler_collapse}
 \end{figure}
 
-A model trained with uniform negatives and scored against degree-matched ones falls to AUROC
-$0.5352 \pm 0.0202$, indistinguishable from what gene in-degree scores alone (0.513), so
-uniform-negative training teaches popularity rather than miRNA-specific target information, the
-signature of shortcut learning~\cite{geirhos2020shortcut}. The same
-fall occurs in every trained architecture, while under uniform negatives the heuristics outscore every
-trained model (Figure~\ref{fig:negative_sampler_collapse}b).
+On D1, the transformer trained with uniform negatives scored $0.5352 \pm 0.0202$ AUROC
+under degree-matched evaluation, close to gene in-degree alone (0.513). This pattern is
+consistent with shortcut learning based on target popularity~\cite{geirhos2020shortcut}
+(Figure~\ref{fig:negative_sampler_collapse}b).
 
-Nor is the inflation specific to one model. Four trained models inflate by 0.24--0.31 AUROC between
-the two protocols, the graph-free MLP included, while a random scorer stays at chance in every cell.
-Left untrained, the same transformer and GCN also stay at chance over five initialisations
+Across four trained architectures, including a graph-free MLP, conventional evaluation
+inflated AUROC by 0.24--0.31 in single runs. The random scorer remained near chance,
+as did the untrained transformer and GCN across five initialisations (Table~S1).
 %% STAGE (2026-11-02): the untrained rows are cited HERE ONLY (the "minimal" option chosen by the
 %%   author). Abstract, highlights, contributions, discussion and conclusion rest on the MLP. We do
 %%   not know why our untrained models miss degree while the independent audit's bipartite GCN
 %%   picks it up (BITACORA 2026-11-02), so do not promote this to the abstract without that answer.
-(Table~S1), so on our graph the inflation comes with training under the
-protocol; this is architecture-specific, since an untrained GCN with a dot-product decoder over a
-bipartite association matrix can already rank by degree.
 
-
-\subsection{\texttt{protocheck} on published evaluations and on controls (E8)}
+\subsection{Evaluation of \texttt{protocheck} (E8)}
 \label{sec:protocheck_validation}
-Run on published work rather than on controls, \texttt{protocheck} audits seven evaluations scenario by
-scenario, each scenario being what someone holding a given set of files could check
-(Table~S2). Where the encoder's own input is among
-those files, the edge check fails on six of the seven; the one that passes, NGCN~\cite{cao2024ngcn}, is
-also the only paper E4 records no flaw for, so the two routes agree. The negative check warns in every
-scenario: on the papers' evaluation negatives as released and, once those are corrected, on the uniform
-negatives their models are still trained with. Once negatives are degree-matched the per-fold margins
-are at or below zero in every case but NGCN's 1:10 arm, which clears its floor in all five folds, and
-NIMGSA's corrected row, which clears it in three of five by at most 1.2 points.
+With access to encoder inputs, \texttt{protocheck} detected edge leakage in six of seven
+published evaluations (Table~S2). Only NGCN~\cite{cao2024ngcn} passed the edge check,
+consistent with our code audit (E4). The tool flagged negative sampling discrepancies
+in every scenario, including mismatches between training and evaluation negatives.
 
-On controls whose true state is known by construction, the tool flagged all 40 leaked and all 40
-mismatched cells of the 80 audits of D2--D6, with no false alarm in the 40 clean ones of either kind;
-on D7 it was 2/2 of each.
-
-That shows the implementation reproduces our audit scripts, not that its thresholds are right: no
-model was trained, so the margin check was exercised only as a floor computation, and the
-empty-column check is not independently validated. The criterion we had fixed in advance for
-agreement with our earlier floor measurement also failed on two graphs, because it compared a
-four-split mean with a single-split spread; we replaced it with a Welch comparison after seeing it
-fail.
+We evaluated the first two checks in Table~\ref{tab:correct_protocol} across 80 controlled
+audits on D2--D6 (five graphs $\times$ four protocol configurations $\times$ four random seeds).
+\texttt{protocheck} detected all 40 instances of
+edge leakage and all 40 negative sampling mismatches. Neither check produced false positives
+in its 40 clean cases. On D7, each check detected both corresponding violations.
 
 \section{Discussion}
 \label{sec:discussion}
 
-Taken together the experiments show that a reported AUROC on these graphs is not by itself evidence of
-learning: most of it is what the evaluation protocol supplies, not what the model found (E3--E5). The
-corrected protocol is not merely a harder test; it is the arm that can tell a trained model from a
-degree count (E1).
+Prior studies documented leakage in miRNA--disease prediction~\cite{dong2020mirnaleakage}
+and sampling bias in biological networks~\cite{yilmaz2025biasaware}. Across six graphs,
+we found that correcting both reduced AUROC more than the sum of the separate reductions
+(Table~S4). On the five external graphs, holding out test edges reduced AUROC by
+0.007--0.024 with uniform negatives but by 0.087--0.105 with degree-matched negatives
+(\S\ref{sec:mechanism}). Thus, uniform sampling can mask the contribution of leakage
+because target popularity remains predictive after test edges are removed.
 
-An exam makes the pair concrete. Transductive leakage leaves the answer key on the desk, and uniform
-negatives make the wrong options absurd. The model-free floor is the score of a candidate who has
-studied nothing and uses both. Marking the paper again with the key taken away, but the options left
-absurd, still returns a high score: that is why auditing for one failure and not the other can leave an
-inflated headline standing. We have not found this compounding reported in the literature, where the two are
-usually studied in isolation (Section~\ref{sec:related}): the joint drop exceeds the sum of the
-separate drops, the \emph{compounded evaluation inflation} of \S\ref{sec:intro}, and how the total
-divides depends on the graph.
-
-Nor is the floor a fixed number to beat. It moves with the sampler: keeping each positive's miRNA
-instead of drawing over every unknown pair puts it 2.9--4.7 points lower (E3,
-\S\ref{sec:generalization}, Table~\ref{tab:protocol_grid}), and empty candidate columns raise it from
-0.859 to 0.982 with no learning at all (E6, \S\ref{sec:dead_columns}). Beating a baseline is therefore
-not a protocol-independent claim.
-
-Finally, reading the texts does not substitute for running the code:
-SaeGraphDTI's~\cite{zhang2025saegraphdti} text warns against the very inflation its own code produces,
-and it is not the exception (E4, \S\ref{sec:own_code}).
+The candidate set also shapes the model-free baseline. Adding empty columns to D2
+increased AUROC by 0.123 without changing any known association (\S\ref{sec:dead_columns}).
+Under uniform sampling, these columns introduce negatives that degree alone can identify.
+For studies seeking evidence of pair-specific prediction, the relevant comparison is
+therefore the margin over a structural baseline evaluated on the same pairs.
 
 \subsection{A minimum reporting standard and \texttt{protocheck}}
 \label{sec:standard}
-Every inflated result we measured fails at least one of three checks: a leak-free edge split, matched
-negative sampling, and a model-free baseline \emph{whose margin is stated}.
-Table~\ref{tab:correct_protocol} gives each with the failure it prevents and the check that verifies it.
-The third is where this literature falls short, and not for want of tooling: six of the surveyed papers
-report such a comparator and none reads its own margin, and OGB's leaderboards list the heuristics
-beside the models while the gap persists (E5, \S\ref{sec:ogb}). Reporting a baseline is not the same as
-being held to it.
+We recommend reporting a leak-free edge split, degree-matched negatives and the model's
+margin over a model-free baseline (Table~\ref{tab:correct_protocol}). Six of 21 surveyed
+papers reported such a baseline, but none quantified the margin. The discrepancies between
+published methods and released code (\S\ref{sec:own_code}) also support auditing the
+actual evaluation inputs.
 
 \input{tables/table5_correct_protocol_checklist.tex}
 
-A check is not a guarantee either. \texttt{protocheck} (\S\ref{sec:protocheck_validation}) verifies the
-first two on the user's own splits; it does not certify a result. A leak-free claim needs the encoder's
-features as well as its edges: on NIMGSA~\cite{jin2022nimgsa} the tool passes every edge check once
-only the held-out rows are scored, yet rebuilding its similarity graph without those rows removes 6.5
-points of its margin (\S\ref{sec:own_code}), because that leak runs through a node feature, which the
-tool cannot see (Table~S2).
+\texttt{protocheck} detects edge leakage and sampling discrepancies
+(\S\ref{sec:protocheck_validation}). Feature construction requires a separate audit.
+For NIMGSA~\cite{jin2022nimgsa}, restricting evaluation to held-out rows passed the edge
+check, yet rebuilding similarity features without those rows reduced mean AUROC
+from 0.921 to 0.856 (Table~S2).
 \FloatBarrier
 
 \subsection{Limitations}
 \label{sec:limitations}
 \begin{enumerate}[label=(\roman*), ref=\roman*, leftmargin=*, itemsep=1pt, topsep=2pt]
-\item The cross-architecture grid is one run per model; the inflation is an order of magnitude above the
-seed spread, but a repeated grid would strengthen it.
-\item Our heuristics are local; global ones (Katz~\cite{katz1953status}, rooted
-PageRank~\cite{liben2007link}) may sit higher, so the 3.6 points by which our architecture exceeds its
-floor on our graph under the corrected protocol (E1, Table~\ref{tab:discrimination}) is an upper bound on
-how far a model exceeds a floor.
-\item That margin is no ceiling either: none of the four architectures E7 trains
-(\S\ref{sec:mechanism}) encodes pairwise structure as SEAL~\cite{zhang2018seal},
-NBFNet~\cite{zhu2021nbfnet} or BUDDY~\cite{chamberlain2023buddy} do, and whether one that does can clear
-a floor by more is open.
-\item\label{lim:retrained} The six-graph experiment retrains our architecture on each paper's graph, not
-each paper's model, and six of the seven audited protocols are reconstructed from the paper's matrix and
-stated negative ratio. It shows that the conventional protocol inflates a trained model on those graphs,
-not that those papers' figures are inflated by that amount; E4's fourteen reruns are what address the
-papers themselves (\S\ref{sec:own_code}).
-\item\label{lim:approx} Seven of those fourteen reruns are approximations, or follow the released code
-where it departs from the text and so measure one of the two versions their paper offers; the analysis
-code gives every case (Data availability).
-\item One audited scenario runs against our reading: scored against every remaining unlabeled pair, the
-negatives kmerPMTF's~\cite{zhang2024kmerpmtf} text describes but its code does not use, a leak-free
-evaluation leaves its model well above its floor.
-\item The two-rater reading of the surveyed papers, which motivates the study, is an instrument, not
-itself a result. Before adjudication the raters agreed on 71.4\% and 76.2\% of the 21 papers on the two
-dimensions the survey rests on, the edge split and the negative sampler (Cohen's $\kappa$ 0.44 and 0.49),
-and on 85.7\% and 95.2\% on cross-validation over edges and on whether a model-free baseline is reported,
-where $\kappa$ is $-0.05$ and 0.00: almost every paper falls in one category there, and the statistic
-degenerates at that prevalence (prevalence-adjusted $\kappa$ 0.79 and 0.91). Every disagreement was
-adjudicated against the paper's own text (Data availability).
-\item\label{lim:labelnoise} Unlabeled pairs are not all true negatives, and the associations not yet
-recorded concentrate on the popular columns where degree-matched negatives are drawn, so part of what we
-attribute to negative sampling is label noise. On the canonical HMDD matrix, the one that can be matched
-against a later release, they explain about a sixth of the uniform-to-matched drop, and that is a lower
-bound (\ref{app:sampler}); on our own graph, whose labels are themselves miRDB predictions, it cannot be
-measured; SaeGraphDTI's fully labelled Davis matrix is the only case free of it (\S\ref{sec:own_code}).
-\item Correcting the protocol leaves the trained model further above its floor than the conventional arm
-does on the five external graphs, but closer to it on ours, 3.6 points against 5.3 (E1,
-Table~\ref{tab:discrimination}). We have no explanation for the difference.
+\item \emph{Model coverage.} The E7 architecture comparison used one run per model (Table~S1). The near-chance
+scores of our untrained models may depend on the decoder. An untrained GCN with a dot-product
+decoder can rank nodes by degree on bipartite graphs. Global heuristics such as Katz~\cite{katz1953status}
+or rooted PageRank~\cite{liben2007link} could raise the baseline. Whether pairwise models
+such as SEAL~\cite{zhang2018seal}, NBFNet~\cite{zhu2021nbfnet} or BUDDY~\cite{chamberlain2023buddy}
+achieve larger margins remains open.
+
+\item \emph{Protocol effects.} On D1, supervision, scored pairs and training negatives vary
+across cells, limiting causal interpretation. Correction narrowed the margin on D1
+(from 5.3 to 3.6 points) but widened it on D2--D6 for reasons we cannot establish.
+The contrast $I$ reverses sign on the logit scale for D1 and D6, where conventional AUROC
+exceeds 0.98 (Table~S4). Four seeds per graph quantify computational variability.
+
+\item\label{lim:retrained} \emph{Generalisation.} E1 estimates inflation for one architecture
+across six graphs. We reconstructed six of seven audited protocols from published matrices
+and negative ratios. Estimates for the original models come from E4.
+
+\item\label{lim:approx} \emph{Reproduction fidelity.} Seven of fourteen reruns required
+approximations or followed code that diverged from published methods (Table~S5).
+In a leak-free evaluation against all remaining unlabelled pairs, as described by
+kmerPMTF~\cite{zhang2024kmerpmtf}, its model substantially exceeded the baseline (Table~S2).
+
+\item \emph{Survey reliability.} Before adjudication, agreement on edge splits and negative
+sampling was 71.4\% and 76.2\% (Cohen's $\kappa=0.44$ and 0.49). For edge cross-validation
+and baseline reporting, agreement reached 85.7\% and 95.2\%, respectively, but category
+imbalance depressed $\kappa$ ($-0.05$ and 0.00, prevalence-adjusted 0.79 and 0.91).
+We resolved disagreements against the original texts.
+
+\item\label{lim:labelnoise} \emph{Label uncertainty.} Degree matching can sample unrecorded
+positives among popular targets. On canonical HMDD, later annotations explain about
+one sixth of the AUROC drop after matching, a lower-bound estimate (\ref{app:sampler}). We cannot estimate this
+effect for D1's predicted miRDB labels. Only Davis provides fully labelled pairs.
+
+\item \emph{Tool validation.} E8 assessed agreement with our audit scripts. The thresholds
+and empty-column check lack independent validation. Without trained models, the controls
+tested only the baseline component of the margin check. Our prespecified agreement criterion
+compared a four-split mean with single-split variability. After it failed on two graphs,
+we replaced it with a Welch comparison.
 \end{enumerate}
 
 \section{Conclusion}
 \label{sec:conclusion}
-This work shows that on biomedical interaction graphs a reported AUROC is set more by the evaluation
-protocol than by the model or the dataset. Two conventions produce it: the encoder sees the edges it is
-scored on, and the evaluation negatives are drawn uniformly over unknown pairs, so node popularity alone
-separates the classes. The joint AUROC drop exceeds the sum of the separate drops by 0.120 on our graph and
-0.067--0.091 on the five external graphs. Auditing only one convention can leave reported performance inflated.
+Across six biomedical graphs, conventional evaluation overstated AUROC by 0.26--0.38.
+We identified \emph{compounded evaluation inflation}, a super-additive interaction between
+transductive edge leakage and popularity-biased negative sampling on the AUROC scale.
+Correcting either failure alone can therefore leave performance substantially inflated.
 
-Correcting both drops a trained link predictor from 0.879--0.992 to 0.612--0.633 on six graphs (E1), and
-none of that loss is specific to one architecture (E7). Rerun from their released code, fourteen papers'
-models end no more than 3.0 points above their floors on unknown pairs, and thirteen of the fourteen
-codebases hold a flaw their text does not describe (E4).
+Across fourteen published models, the largest margin over a model-free baseline on
+degree-matched unknown pairs was approximately 3.0 AUROC points. The CoupleMDA rerun
+retained train--test overlap. These findings highlight the importance of measuring how much predictive
+value a trained model adds beyond what simple graph heuristics capture.
 
-A leak-free edge split, matched negative sampling and a model-free baseline with its margin stated would
-have caught every inflated result we measured, and \texttt{protocheck} checks the first two on a group's
-own splits and negatives before a headline number is reported (E8). What remains open is whether an
-architecture that encodes pairwise structure can clear a floor by more than a few points once both
-conventions are corrected.
+We propose a minimum reporting standard comprising leak-free edge splits, degree-matched
+negative sampling and explicit reporting of the margin over a model-free baseline.
+Our open-source tool, \texttt{protocheck}, supports reproducible evaluation and auditing
+of biomedical link prediction.
 
 \appendix
 \setcounter{table}{0}
@@ -877,25 +787,22 @@ enumerated from that set instead of sampled; when it is empty, because $u$ alrea
 the bin, they come from the nearest bin that is not. On our graph the bins never run out, but on the five
 external graphs 3--4\% of held-out positives hit an exhausted bin, and a uniform fallback for those few
 raises the model-free floor by 0.016--0.046 AUROC; the test that measures this is released with our
-analysis code (Data availability).
+analysis code.
 
-How much of the uniform-to-matched drop is label noise rather than difficulty
-(Section~\ref{sec:limitations}, \ref{lim:labelnoise}) is measurable on the canonical HMDD matrix alone, because the release
-its papers use (v2.0) has a later one (v3.2) that its names can be matched against. Over 21 seeds, on the 201
-of 380 diseases whose names match, v3.2 records 25\% of the degree-matched negatives as associations against
-10\% of the uniform ones. Dropping those negatives lowers the heuristics' held-out drop from uniform to
+We assessed label uncertainty (\S\ref{sec:limitations}, \ref{lim:labelnoise}) by comparing
+canonical HMDD v2.0 with v3.2. The 383 columns in D2 correspond to 380 distinct normalised
+disease names, of which 201 matched v3.2. Across 21 seeds, v3.2 identified 25\% of degree-matched
+negatives and 10\% of uniform negatives as known associations among the matched diseases.
+Dropping those negatives lowers the heuristics' held-out drop from uniform to
 degree-matched negatives (Table~\ref{tab:protocol_grid}) from 0.31 to 0.26, so the associations known today
 explain about a sixth of it. This is a lower bound: v3.2 is itself incomplete, and the hidden positives it
 records score above the held-out positives on average, so a larger share cannot be ruled out.
 \FloatBarrier
 
 \section*{Supplementary material}
-Five tables are provided as supplementary material rather than in the article: Table~S1, the AUROC of each
-architecture under the protocol grid; Table~S2, \texttt{protocheck} 0.2.0 on seven published evaluations,
-scenario by scenario; Table~S3, the data each of E4's fourteen papers runs on; Table~S4, the
-super-additivity contrast per graph and seed on both the AUROC and the logit scale; and Table~S5, the
-provenance and fidelity of each of the fourteen reruns. All three are cited
-where the article uses them, and are generated by the analysis code (Data availability).
+Tables~S1--S5 report, respectively, architecture comparisons, \texttt{protocheck} audits,
+datasets for the fourteen reruns, graph-level super-additivity contrasts across seeds
+on the AUROC and logit scales, and rerun provenance and fidelity.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal
@@ -930,29 +837,25 @@ relationships that could have appeared to influence the work reported in this pa
 %%   Funding acquisition.
 
 \section*{Data availability}
-Two repositories accompany this paper. The \emph{\texttt{protocheck} repository} holds the checker for the
-reporting standard, released as an open-source Python package under the MIT license at
-\url{https://github.com/UlisesMoyaSanchez/protocheck}; this paper uses version 0.2.0, and the tool's
-installation and command-line documentation is there. It depends only on numpy, scipy and scikit-learn, installs with \texttt{pip}, and
-includes a Colab notebook for running it on one's own files. The \emph{analysis repository}, including a frozen
-copy of \texttt{protocheck} 0.2.0 so the reported numbers can be regenerated without a separate
-install, is at \url{https://github.com/UlisesMoyaSanchez/microRNA_project}. Everything below, and every
-reference to the analysis code elsewhere in this paper, is in that second repository. Large data and
-checkpoints are intentionally untracked: the public sources (a CZ CELLxGENE Census query, release
-2025-11-08, retrieved 2026-05-28; miRDB v6.0; and the published matrices of the surveyed papers)
-and the exact build scripts are documented so every graph is reconstructible, rather than
-distributing large binaries in the repository. An independent rebuild of our graph gave
-44,158 rather than 44,186 target edges, because gene identifiers are mapped through a live service
-(mygene.info); the model-free floors moved by at most 0.005. The two-rater reading of the 21 surveyed papers, with the passage each
-cell rests on, is there, as \texttt{results/literature\_survey\_final.tsv}, the rule and evidence behind every adjudicated
-disagreement as \texttt{results/literature\_survey\_adjudication.tsv}, and the counts of what the texts say as a table in \texttt{results/LITERATURE\_SURVEY.md}. The surveyed papers' code, most of which has
-no licence, is not redistributed; the rerun scripts fetch HGDTI's from its authors' shared folder and the others
-at pinned commits. The source, commit and licence of each, and what had to be bridged for it to run, are
-recorded beside those scripts as \texttt{analysis/E4\_RERUNS.md}, the correction sequences of all fourteen
-reruns, step by step, as \texttt{analysis/E4\_STEP\_RESULTS.md}, and the case-by-case account behind
-Table~S2 of the supplementary material as \texttt{analysis/PROTOCHECK\_AUDITS.md}.
-[STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
-analysis-code URL at the release tag that matches the submitted manuscript.]
+The MIT-licensed \texttt{protocheck} package (v0.2.0), documentation and Colab notebook
+are available at \url{https://github.com/UlisesMoyaSanchez/protocheck}.
+
+The analysis repository at \url{https://github.com/UlisesMoyaSanchez/microRNA_project}
+includes a frozen copy of this version, graph construction scripts, survey evidence and
+adjudications (\path{results/}), and documentation of the fourteen reruns and seven audits
+(\path{analysis/E4_RERUNS.md}, \path{analysis/E4_STEP_RESULTS.md} and
+\path{analysis/PROTOCHECK_AUDITS.md}).
+
+The scripts reconstruct the graphs from miRDB v6.0, CZ CELLxGENE Census (release 2025-11-08,
+retrieved 2026-05-28) and the surveyed studies' association matrices. The repository excludes
+large datasets, checkpoints and third-party model code. Rerun scripts retrieve the original
+code at pinned commits, except for HGDTI, obtained from the authors' shared folder.
+
+Gene identifiers are mapped through the live mygene.info service. An independent rebuild
+yielded 44,158 target edges versus the original 44,186, changing model-free AUROC baselines
+by at most 0.005.
+%% [STAGE: replace the two GitHub URLs with archived DOIs (Zenodo) before submission, and point the
+%% analysis-code URL at the release tag that matches the submitted manuscript.]
 %% STAGE (2026-11-03): protocheck split into its own repository (MIT, v0.1.0, CI on Python
 %%   3.9-3.12); the copy in this repo is frozen at v0.1.0 (protocheck/README.md). The previous text
 %%   pointed readers at protocheck/ and notebooks/ inside this repository on a feature branch.
@@ -976,7 +879,7 @@ the use of the DGX system on which these experiments were run.
 \section*{Ethics statement}
 This study is a secondary analysis of data that are already public and de-identified: a CZ CELLxGENE
 Census query of published human single-cell RNA-seq, miRDB v6.0 target predictions, and the association
-matrices released by the surveyed papers (Data availability). No human or animal subjects were recruited,
+matrices released by the surveyed papers. No human or animal subjects were recruited,
 no identifiable personal data were accessed, and no new data were collected, so no ethics approval was
 sought.
 %% STAGE: whether JBI requires this section at all for secondary analysis of public data is still

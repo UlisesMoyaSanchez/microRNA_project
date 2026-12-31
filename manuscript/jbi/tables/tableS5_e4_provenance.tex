@@ -1,15 +1,13 @@
-\captionof{table}{Provenance of the fourteen E4 reruns: where each code came from, under what licence, how many
-runs it was given, and how faithful the rerun is to the release. No third-party code is redistributed:
-each rerun imports the released modules from a separate clone at the commit given, and no released module
-was modified, so where a repository did not import as published the missing piece is supplied in memory by
-the rerun script. ``Repository'' names a GitHub owner and project unless stated otherwise. The rerun
-script of each paper, the full account of what had to be bridged, and the step-by-step result of each
-correction are in the analysis repository, as \texttt{analysis/E4\_RERUNS.md} and
-\texttt{analysis/E4\_STEP\_RESULTS.md} (Data availability); the flaw each rerun exposes is Table~1 of the
-article, and the floors are \texttt{protocheck}'s on the same pairs.}
+\begingroup
+\captionsetup{hypcap=false}
+\captionof{table}{Provenance and fidelity of the fourteen E4 reruns (\S3.4).
+Repositories are GitHub owner/project pairs unless indicated otherwise.
+Rerun scripts supply compatibility fixes in memory. Original modules remain unchanged
+and third-party code is excluded from redistribution. Table~5 of the article reports
+the evaluation flaws and corresponding model-free baselines.}
 
 \noindent
-\scriptsize
+\footnotesize
 \begin{xltabular}{\textwidth}{@{}l>{\hsize=0.95\hsize}L l>{\hsize=0.80\hsize}L>{\hsize=1.25\hsize}L@{}}
 \hline
 Paper & Repository, commit & Licence & Runs & Fidelity of the rerun \\
@@ -39,4 +37,4 @@ NGCN~\cite{cao2024ngcn} & \texttt{Junyue28/}\allowbreak\texttt{NGCN}, \texttt{79
 kmerPMTF~\cite{zhang2024kmerpmtf} & \texttt{Weihankk/}\allowbreak\texttt{kmerPMTF}, \texttt{c4f9a3e}; data on figshare (24916023, CC BY 4.0) & none & 3 seeds $\times$ 5 folds per species, 3{,}000 epochs & Its $k$-mer counting reimplemented vectorised, which its own training script reproduces to within 0.009 AUROC per fold; model and training unmodified \\
 \hline
 \end{xltabular}
-
+\endgroup

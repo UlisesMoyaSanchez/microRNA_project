@@ -1,9 +1,8 @@
 \begin{table}[!htbp]
-\caption{AUROC by edge split and negative sampler: the model-free heuristics (best of four per cell, one
-split per graph) and our architecture (mean of 4 seeds) under the conventional and the corrected protocol
-(\S\ref{sec:protocol}). Inflation is the seen, uniform cell minus the held-out, degree-matched one, and
-margin the corrected score minus the model-free floor over the same four splits. \emph{Empty} and
-\emph{Gini}: fraction of empty candidate columns and their degree Gini. A dash marks a cell not run, so MGCNSS's bundled split carries no inflation: its two uniform cells differ by the edge split alone (0.045), which is not the quantity this column reports for the other rows. D2 appears twice because MGCNSS is scored on its own bundled split. Uniform negatives keep each positive's source node and draw its target over that source's unknown pairs, as the degree-matched sampler does within a degree bin (\ref{app:sampler}); Table~\ref{tab:validation_cases} instead follows each paper's own sampler, which is why D6 reads 0.9848 here and 0.9838 there.}
+\caption{AUROC by evaluation protocol (\S\ref{sec:protocol}). Each heuristic cell reports the best
+of four methods on one split. Model scores average four seeds. \emph{Inflation} is the drop in
+heuristic AUROC from conventional to corrected evaluation. \emph{Margin} uses the corrected
+model-free floor on a fixed split for D1 and averaged over four splits for D2--D6 (\S\ref{sec:baselines}). Dashes indicate unavailable results.}
 \label{tab:protocol_grid}\label{tab:discrimination}
 \footnotesize
 \setlength{\tabcolsep}{3pt}

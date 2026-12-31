@@ -10,7 +10,7 @@ Graph neural networks for biomolecular associations report high AUROC, but two e
 \textbf{What is Already Known} &
 Both failures are documented in general link prediction. Unknown are their cost on biomedical graphs, their origin, whether they compound, and whether this subfield checks for them. \\[5pt]
 \textbf{What this Paper Adds} &
-We trace the inflation mostly to negative sampling, and show that on all six graphs the joint drop exceeds the sum of the separate drops. It follows the protocol, not the data or the model: it recurs across architectures and in untrained heuristics, and fourteen published models rerun from their own code fall from 0.78--1.00 to 0.50--0.90, at most 3.0 points above a model-free floor. We release \texttt{protocheck} to check a reporting standard. \\[5pt]
+We identify and quantify \emph{compounded evaluation inflation}. Across six biomedical graphs, conventional evaluation overstates AUROC by 0.26--0.38. On each graph, correcting both failures together reduces AUROC by more than the sum of the separate reductions. Inflation recurs across four model architectures on our graph. Across fourteen reruns, the largest margin over a model-free baseline on degree-matched unknown pairs was approximately 3.0 AUROC points. We propose a minimum reporting standard and release \texttt{protocheck} to support its adoption. \\[5pt]
 \textbf{Who would benefit from the new knowledge in this paper} &
 Authors can audit an evaluation with \texttt{protocheck} before reporting a number; readers can see how far an AUROC exceeds a model-free baseline. \\
 \hline

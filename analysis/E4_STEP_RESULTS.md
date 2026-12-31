@@ -1,8 +1,8 @@
 # E4: step-by-step results of the fourteen reruns
 
 The full correction sequence for every paper of experiment E4. The manuscript reports each paper's
-endpoints (published, as released, corrected, and against degree-matched negatives) in its Table 8, and
-the `protocheck` audits of seven published evaluations in its Table D.1; these are the intermediate steps
+endpoints (published, as released, corrected, and against degree-matched negatives) in its Table 5, and
+the `protocheck` audits of seven published evaluations in supplementary Table S2; these are the intermediate steps
 behind both.
 
 Each table reads top to bottom: steps are cumulative unless a row says otherwise. "As released" is the
@@ -41,7 +41,7 @@ Step | HybridGNN | Floor | HybridGNN | Floor |
 | 3. Graph, kernel and factorisation features from training edges only | 0.9302 | 0.9225 | 0.8643 | 0.8919 |
 | 4. Degree-matched test negatives | 0.5180 | 0.5230 | 0.5357 | 0.5334 |
 
-HybridGNN rerun with the paper's hyper-parameters, AUROC as the mean over five seeds of the five-fold mean (seed SD ≤ 0.0076). Step~4 scores the step-3 model. Released data: the HMDD v4.0 file in the repository (1,911 × 2,360, 31,461 associations); canonical: the HMDD matrix of Table~ref{tab:datasets} (495 × 383). The paper reports 0.9765, and 0.9625 on the canonical matrix.
+HybridGNN rerun with the paper's hyper-parameters, AUROC as the mean over five seeds of the five-fold mean (seed SD ≤ 0.0076). Step~4 scores the step-3 model. Released data: the HMDD v4.0 file in the repository (1,911 × 2,360, 31,461 associations); canonical: the HMDD matrix of Table 1 (495 × 383). The paper reports 0.9765, and 0.9625 on the canonical matrix.
 
 ### CoupleMDA
 
@@ -52,7 +52,7 @@ HybridGNN rerun with the paper's hyper-parameters, AUROC as the mean over five s
 | Disease kept, miRNA degree-matched | 0.525 ± 0.003 | 0.537 | miRNA degree |
 | miRNA kept, disease degree-matched | 0.515 ± 0.004 | 0.538 | Adamic–Adar |
 
-CoupleMDA rerun as released, AUROC as the mean ± SD over three seeds of one model per seed, trained and selected on validation and scored on the same 1,523 test positives against four sets of test negatives. Its own negatives keep each positive's disease, which already matches disease popularity. Because 42 test positives are also training edges, the floor in rows 1 and 3 is the input handed back with miRNA degree as tie-breaker, in effect miRNA degree. The paper reports 0.9536 ± 0.0035.
+CoupleMDA rerun as released, AUROC as the mean ± SD over three seeds of one model per seed, trained and selected on validation and scored on the same 1,523 test positives against four sets of test negatives. Its own negatives keep each positive's disease, which already matches disease popularity. The original split remains unchanged throughout, including both matched evaluations. Because 42 test positives are also training edges, the floor in rows 1 and 3 is the input handed back with miRNA degree as tie-breaker, in effect miRNA degree. The paper reports 0.9536 ± 0.0035.
 
 ### DiGAMN
 

@@ -1,7 +1,7 @@
 # `protocheck`: implementation notes and seven published evaluations
 
-Companion to the manuscript's Appendix D, which reports the validation and gives every scenario fold by
-fold in its Table D.1. This file holds the implementation notes and the case-by-case account of what each
+Section 4.6 of the manuscript reports the validation results. Supplementary Table S2 summarises
+the scenarios for each published evaluation. This file holds the implementation notes and the case-by-case account of what each
 audit rests on, and which choices behind a published number the tool cannot see.
 
 All seven cases use `protocheck` 0.2.0; the audit script for each is in this repository.

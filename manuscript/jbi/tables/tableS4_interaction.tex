@@ -1,19 +1,14 @@
 \begin{table}[!htbp]
-\caption{The super-additivity contrast of \S4.6 of the article, per graph. For the four protocol
-cells $A$ (seen edges, uniform negatives), $B$ (seen, degree-matched), $C$ (held out, uniform) and
-$D$ (held out, degree-matched), $I = (A-D) - [(A-B)+(A-C)] = B+C-A-D$ is the amount by which the
-joint AUROC drop exceeds the sum of the two separate drops. It is computed per seed, over the same
-four seeds as Table~1 of the article, and then averaged. On our own graph the published grid trains
-cell $D$ on degree-matched negatives and the other three on uniform ones; the second row instead
-scores the uniform-trained model against degree-matched negatives on held-out edges, so that all
-four cells come from one training arm. On the five external graphs training follows the evaluation
-sampler in both rows of the grid. The last two columns repeat the contrast on a logit scale,
-$\log\frac{p}{1-p}$, which does not compress near 1: it keeps the same sign on D2--D5 and changes it
-on D1 and D6, the two graphs whose cell $A$ exceeds 0.98. The contrast is therefore reported on the
-AUROC scale, the one this literature reports, and is not read as an interaction on a latent
-discriminability scale. Computed by \texttt{analysis/interaction\_contrast.py}.}
+\caption{Super-additivity by graph (\S\S3.2 and 4.5).
+For conventional evaluation ($A$), degree matching alone ($B$), edge holdout alone ($C$)
+and both corrections ($D$), $I=B+C-A-D$ measures the excess joint drop.
+We report means and positive counts over four seeds on the AUROC and logit scales.
+On D1, only $D$ uses matched training negatives in the primary analysis. The sensitivity
+analysis uses uniform training negatives throughout. On D2--D6, training follows the evaluation
+sampler. The logit transformation reverses the sign on D1 and D6
+(\texttt{analysis/interaction\_contrast.py}).}
 \label{tab:interaction}
-\footnotesize
+\small
 \begin{tabularx}{\textwidth}{@{}Lccccc@{}}
 \hline
  & \multicolumn{3}{c}{AUROC scale} & \multicolumn{2}{c}{Logit scale} \\

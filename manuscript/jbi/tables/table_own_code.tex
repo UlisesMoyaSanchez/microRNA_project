@@ -1,5 +1,9 @@
 \begin{table}[!t]
-\caption{E4: fourteen surveyed papers rerun with their own released code, in the steps \S\ref{sec:methods_own_code} defines. Every value is AUROC; ranges span the two orientations, kmerPMTF's species and SaeGraphDTI's and DTI-MHAPR's datasets. Each parenthesis is that column's own floor (\S\ref{sec:baselines}). SaeGraphDTI's matched column excludes its fully labelled Davis matrix, for the reason the text gives. Seeds, provenance and fidelity of each rerun are in Table~S5; every intermediate step is in the analysis repository (Data availability).}
+\caption{AUROC for fourteen reruns (E4, \S\ref{sec:methods_own_code}). Parentheses give model-free
+baselines. Ranges span sampling orientations, negative ratios, species or datasets. Model and
+baseline extrema may come from different runs. $^{*}$CoupleMDA retains 42 overlapping positives
+throughout. SaeGraphDTI's matched range excludes Davis, reported separately in \S\ref{sec:own_code}.
+Table~S5 documents the reruns.}
 \label{tab:own_code}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -10,7 +14,7 @@ Paper & Flaw in the released code & Published & As released & Corrected (floor) 
 \multicolumn{6}{l}{\emph{miRNA--disease}} \\
 NIMGSA~\cite{jin2022nimgsa} & full-matrix similarity; training rows scored & 0.9354 & 0.937 & 0.856 (0.852) & 0.526 (0.525) \\
 HybridGNN~\cite{ahmad2026hybridgnn} & full-matrix graph and features; test epoch & 0.9765 & 0.976 & 0.930 (0.923) & 0.518 (0.523) \\
-CoupleMDA~\cite{li2025couplemda} & 2.8\% of test pairs in training & 0.9536 & 0.949 & 0.949 (0.946) & 0.515--0.525 (0.537--0.538) \\
+CoupleMDA~\cite{li2025couplemda}$^{*}$ & 2.8\% of test positives in training & 0.9536 & 0.949 & 0.949 (0.946) & 0.515--0.525 (0.537--0.538) \\
 DiGAMN~\cite{liu2024digamn} & test edges left in the graph; test checkpoint & 0.9635 & 0.961 & 0.942 (0.918) & 0.517 (0.526) \\
 HLGNN-MDA~\cite{yu2022hlgnnmda} & pair order separates the classes (4 hops) & 0.9309 & 0.968 & 0.783 (0.891) & 0.500--0.513 (0.524--0.539) \\
 CKSNP-GNN~\cite{li2022cksnpgnn} & full-matrix disease kernel & 0.9371 & 0.935 & 0.935 (0.923) & 0.516--0.520 (0.525--0.528) \\

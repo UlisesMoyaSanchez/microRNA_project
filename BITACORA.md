@@ -2605,3 +2605,70 @@ se repite.** Se revirtió y se rehizo; nada de eso llegó a un commit.
 `[STAGE]` con las URLs de GitHub); octavo autor con su CRediT; registrar la verificación de
 `hu2020hgt` en `references_review.csv`; decidir si `audit_result/` y `author_guiade/` entran al
 repositorio. Fusionar a `main` se pospuso a propósito hasta el envío: la rama va 455 commits adelante.
+
+## 2026-12-23 — Respuesta a la revisión de coautores (metodología y software)
+
+Los cinco puntos se verificaron contra el código y contra protocheck 0.2.0; los cinco eran reales y
+ninguno cambia un número, una tabla ni una figura (`6c054cb`).
+
+- **Aristas de supervisión.** El 30% vuelve a la vista del encoder en los cinco grafos externos
+  (`train_survey_bipartite.py:176`), pero no en el nuestro (`train.py:294`). Methods ahora dice ambas cosas.
+- **Muestreador uniforme.** Mantiene fija la fuente en los externos y en protocheck, pero no en el brazo
+  convencional de nuestro grafo. Se declara; ese brazo no se volvió a correr.
+- **E4 y E8.** El margen corregido más ancho es el de SaeGraphDTI (+5.5, IC), no el de MGCNSS (+3.9). La
+  frase sobre márgenes por fold ahora nombra sus dos excepciones, NGCN 1:10 y NIMGSA corregido.
+
+Se agregó `REPRODUCTION.md`, que lleva cada experimento E1–E8 a su script, semillas y tabla (`fdb5b44`).
+
+## 2026-12-27 — Respuesta a la revisión previa al envío
+
+Contestada punto por punto en `review/RECOMENDACIONES.md` (sin versionar) (`3aaf9fc`).
+
+- **E7:** la superaditividad ya tiene definición y número, `I = B + C - A - D` = +0.120 AUROC en nuestro
+  grafo y +0.067 a +0.091 en los cinco externos (Tabla S4, `analysis/interaction_contrast.py`).
+  **En escala logit se invierte en D1 y D6**, así que se afirma solo en escala AUROC.
+- El tercer highlight ya no dice que los catorce papers superan su piso: nueve quedan en él o debajo.
+- El +0.045 de MGCNSS pasa a guion, porque sus celdas emparejadas nunca se corrieron.
+- Aiyappa et al. se cita como ICML 2025; nueva Tabla S5 con repositorio, commit, licencia y fidelidad.
+
+## 2026-12-29 — Abstract frase por frase
+
+- **«Compounded» es la caída conjunta, no una afirmación de independencia** (`5a60353`).
+- La limitación (vii) reporta los cuatro acuerdos entre evaluadores, no solo dos; las correlaciones de E6
+  se declaran exploratorias (`b9874ad`).
+- **La inflación de los grafos externos es casi toda del muestreador:** retener aristas cuesta ahí
+  0.007–0.024 por sí solo, y 0.087–0.105 con negativos emparejados (`03ea64f`).
+- Se añade qué heurística gana según el muestreador, con D1 como excepción (`bb3ced2`).
+- **El piso sin modelo se define una sola vez en el abstract, en Methods, y E2 sale de él:** las mismas
+  heurísticas aparecían en dos papeles distintos (`b41c439`).
+- Sale del abstract «trece de los catorce códigos…», por decisión del autor. Sigue en la contribución 4,
+  en E4, en la Discusión y en la Conclusión (`665942a`).
+
+## 2026-12-30 — Reducción del texto
+
+**Objetivo del autor: reducir el texto.** El cuerpo había quedado en 4,994 palabras el 19-dic y volvió a
+crecer al contestar las dos revisiones; el último conteo registrado es 5,929 sin pies de figura y 6,107
+con ellos. La guía de JBI no aclara si los pies cuentan.
+
+- El autor quitó «no false alarm» del abstract; el dato sigue en la contribución 6 y en E8. Se
+  corrigió el «with» que quedó suelto.
+- **Cinco recortes en el cuerpo, 233 palabras menos** (unas 5,700 sin pies de figura, 5,875 con ellos; PDF
+  de 35 a 34 páginas): segundo párrafo de la Conclusión condensado; fuera el párrafo «The inflation tracks
+  the protocol…» de la Discusión, la limitación (x), la entrada de Resultados y el mapa de secciones de la
+  Introducción. Todo repetía E1, E7 o §3.2. La cita de *shortcut learning* pasó a E7.
+
+**Pendiente.** Seguir recortando si se quiere (§3.2 y E7 son las más largas); DOIs de Zenodo y etiqueta de release (el bloque `[STAGE]` de *Data
+availability* se imprime en el PDF); octavo autor con su CRediT; `hu2020hgt` en `references_review.csv`;
+decidir si `review/`, `audit_result/` y `author_guiade/` entran al repositorio.
+
+## 2026-12-30 — Revisión de la introducción, las tablas y los métodos de JBI
+
+- La introducción pasa de seis contribuciones a cuatro. La primera reúne la cuantificación,
+  la interacción superaditiva y el análisis de los baselines. El Statement of Significance
+  destaca esa interacción y limita los 3.0 puntos de AUROC a los pares desconocidos.
+- La tabla 1 distribuye D1 y D2 en varias líneas para ampliar la letra.
+- En Related work se cambió «outside this subfield» por «outside biomedical fields»,
+  lo que amplía el alcance de la afirmación.
+- Se acortó Our graph y se retiró del párrafo la referencia directa a
+  `data/03_build_graph/build_heterograph.py`. Data availability conserva la descripción
+  del repositorio de análisis.
